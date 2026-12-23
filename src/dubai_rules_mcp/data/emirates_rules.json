@@ -1,0 +1,3746 @@
+{
+ "emirates": [
+  {
+   "id": "abu_dhabi",
+   "iso": "AE-AZ",
+   "name_en": "Abu Dhabi",
+   "name_ar": "أبوظبي"
+  },
+  {
+   "id": "dubai",
+   "iso": "AE-DU",
+   "name_en": "Dubai",
+   "name_ar": "دبي"
+  },
+  {
+   "id": "sharjah",
+   "iso": "AE-SH",
+   "name_en": "Sharjah",
+   "name_ar": "الشارقة"
+  },
+  {
+   "id": "ajman",
+   "iso": "AE-AJ",
+   "name_en": "Ajman",
+   "name_ar": "عجمان"
+  },
+  {
+   "id": "umm_al_quwain",
+   "iso": "AE-UQ",
+   "name_en": "Umm Al Quwain",
+   "name_ar": "أم القيوين"
+  },
+  {
+   "id": "ras_al_khaimah",
+   "iso": "AE-RK",
+   "name_en": "Ras Al Khaimah",
+   "name_ar": "رأس الخيمة"
+  },
+  {
+   "id": "fujairah",
+   "iso": "AE-FU",
+   "name_en": "Fujairah",
+   "name_ar": "الفجيرة"
+  }
+ ],
+ "topics": [
+  {
+   "id": "own.foreigners",
+   "title_en": "Who may own, and where",
+   "title_ar": "من يحق له التملك وأين",
+   "question_en": "Can a foreigner own a home here, and in which areas?"
+  },
+  {
+   "id": "fee.sale_registration",
+   "title_en": "Fee to register a sale",
+   "title_ar": "رسم تسجيل البيع",
+   "question_en": "What does the land registry charge to register a purchase?"
+  },
+  {
+   "id": "fee.mortgage_registration",
+   "title_en": "Fee to register a mortgage",
+   "title_ar": "رسم تسجيل الرهن",
+   "question_en": "What does it charge to register a mortgage?"
+  },
+  {
+   "id": "rent.increase",
+   "title_en": "Rent increase at renewal",
+   "title_ar": "زيادة الإيجار عند التجديد",
+   "question_en": "How far may a landlord raise the rent?"
+  },
+  {
+   "id": "rent.change_notice",
+   "title_en": "Notice to change the rent or terms",
+   "title_ar": "مهلة الإخطار بتعديل الإيجار أو الشروط",
+   "question_en": "How early must a change be announced?"
+  },
+  {
+   "id": "rent.eviction_notice",
+   "title_en": "Notice to end a lease for the owner's reasons",
+   "title_ar": "مهلة الإخطار بالإخلاء عند انتهاء العقد",
+   "question_en": "How early must a tenant be told to leave for sale, own use or demolition?"
+  },
+  {
+   "id": "rent.registration",
+   "title_en": "Registering a tenancy contract",
+   "title_ar": "تسجيل عقد الإيجار",
+   "question_en": "Where is a lease registered, and for what fee?"
+  },
+  {
+   "id": "body.register",
+   "title_en": "Property register",
+   "title_ar": "جهة تسجيل العقارات",
+   "question_en": "Which authority keeps the property register?"
+  },
+  {
+   "id": "body.disputes",
+   "title_en": "Rent disputes go to",
+   "title_ar": "جهة فض المنازعات الإيجارية",
+   "question_en": "Where does a landlord or tenant file a rent dispute?"
+  }
+ ],
+ "federal_topics": [
+  {
+   "id": "fed.ownership_by_emirate",
+   "title_en": "Ownership is an emirate matter",
+   "title_ar": "التملك شأن محلي لكل إمارة"
+  },
+  {
+   "id": "fed.mortgage_ltv",
+   "title_en": "Mortgage loan caps",
+   "title_ar": "حدود التمويل العقاري"
+  },
+  {
+   "id": "fed.golden_visa",
+   "title_en": "Residence through property",
+   "title_ar": "الإقامة عبر العقار"
+  }
+ ],
+ "records": [
+  {
+   "id": "uae.ownership_by_emirate",
+   "emirate": "uae",
+   "level": "federal",
+   "topic": "fed.ownership_by_emirate",
+   "status": "current",
+   "summary_en": "No single UAE-wide rule on who may own property: each emirate sets its own, so Dubai's rules do not carry over",
+   "summary_ar": "لا توجد قاعدة اتحادية واحدة لتملك العقارات: كل إمارة تضع قواعدها، فلا تنطبق قواعد دبي على غيرها",
+   "value": null,
+   "unit": null,
+   "conditions": "Ownership, registration and tenancy are set by each emirate's own laws and authorities.",
+   "effective_from": null,
+   "effective_from_basis": "statement on the federal portal; in force when read",
+   "effective_to": null,
+   "law": null,
+   "article": null,
+   "sources": [
+    {
+     "id": "uae_buying_page",
+     "where": "opening paragraph"
+    }
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "id": "uae.mortgage_ltv",
+   "emirate": "uae",
+   "level": "federal",
+   "topic": "fed.mortgage_ltv",
+   "status": "current",
+   "summary_en": "Bank loan caps are federal (Central Bank): expatriate first home up to 80% of value (70% above AED 5M), second home 60%, off-plan 50%",
+   "summary_ar": "حدود التمويل العقاري اتحادية (المصرف المركزي): للوافد حتى 80% من قيمة المسكن الأول (70% فوق 5 ملايين درهم)، و60% للثاني، و50% لما على الخريطة",
+   "value": {
+    "expatriate": {
+     "first_home_upto_5m": 0.8,
+     "first_home_above_5m": 0.7,
+     "further_homes": 0.6
+    },
+    "national": {
+     "first_home_upto_5m": 0.85,
+     "first_home_above_5m": 0.75,
+     "further_homes": 0.65
+    },
+    "off_plan_any_buyer": 0.5
+   },
+   "unit": "largest loan as a share of the property value",
+   "conditions": "Applies to mortgage loans by banks licensed by the Central Bank of the UAE, whatever the emirate.",
+   "effective_from": "2020-04-08",
+   "effective_from_basis": "current version of the consolidated regulations (see taza-ae/dubai-property-rules, cbuae.ltv)",
+   "effective_to": null,
+   "law": "CBUAE Regulations Regarding Mortgage Loans",
+   "article": "Article 3",
+   "sources": [
+    {
+     "id": "uae_cbuae_mortgage",
+     "where": "Article 3(2)"
+    }
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "id": "uae.golden_visa_property",
+   "emirate": "uae",
+   "level": "federal",
+   "topic": "fed.golden_visa",
+   "status": "current",
+   "summary_en": "Residence through property is a federal route: at least AED 2 million; u.ae lists it as 5 years, while the DLD and GDRFA pages say 10",
+   "summary_ar": "الإقامة عبر العقار مسار اتحادي: مليونا درهم على الأقل؛ تذكر بوابة الحكومة 5 سنوات بينما تذكر صفحات دبي 10 سنوات",
+   "value": {
+    "min_value_aed": 2000000
+   },
+   "unit": "AED",
+   "conditions": "Real estate investors; the visa itself is issued federally (and by the GDRFA in Dubai).",
+   "effective_from": null,
+   "effective_from_basis": "in force when read",
+   "effective_to": null,
+   "law": null,
+   "article": null,
+   "sources": [
+    {
+     "id": "uae_golden_visa",
+     "where": "table of categories, real estate investments"
+    }
+   ],
+   "checked": "2026-12-17",
+   "note": "Validity differs between official pages: u.ae says 5 years for real estate investments; the DLD and GDRFA pages say 10 years (see taza-ae/dubai-property-rules, golden_visa.validity)."
+  },
+  {
+   "id": "abu_dhabi.own.foreigners.before",
+   "topic": "own.foreigners",
+   "status": "replaced",
+   "summary_en": "In investment zones non-GCC foreigners could own floors without the land, usufruct up to 99 years or musataha up to 50",
+   "summary_ar": "في المناطق الاستثمارية كان لغير الخليجيين تملك الطوابق دون الأرض والانتفاع حتى 99 عاماً والمساطحة حتى 50",
+   "value": {
+    "gcc_nationals": "could own land and buildings in investment zones",
+    "other_non_nationals": "ownership of floors without the land in investment zones; usufruct up to 99 years or musataha up to 50 years (renewable by agreement) in investment zones"
+   },
+   "effective_from": "2007-02-06",
+   "effective_to": "2019-04-16",
+   "replaced_by": "abu_dhabi.own.foreigners",
+   "law": "Law No. (2) of 2007 amending Law No. (19) of 2005 (Arts. 3 and 4)",
+   "article": "Articles 3 and 4 (as replaced in 2007)",
+   "sources": [
+    {
+     "id": "auh_law2_2007",
+     "where": "Article 2 (new Arts 3 and 4)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "Arabic text of Law 2/2007 is listed on adrec.gov.ae (arabic/2--2007------19--2005.pdf) but blocked (403)."
+  },
+  {
+   "id": "abu_dhabi.own.foreigners",
+   "topic": "own.foreigners",
+   "status": "current",
+   "summary_en": "Citizens anywhere; since 2019 non-citizens may own all property rights, freehold included, inside investment zones",
+   "summary_ar": "المواطنون في كل مكان؛ ومنذ 2019 يجوز لغير المواطنين تملك جميع الحقوق العينية بما فيها التملك الحر داخل المناطق الاستثمارية",
+   "value": {
+    "may_own_anywhere": [
+     "UAE citizens and persons treated as citizens (natural and legal; per Law 2/2007 definition: UAE nationals and companies wholly owned by them, the federal government and other emirates' governments, Abu Dhabi government entities)",
+     "public joint-stock companies with non-citizen shareholding not above 49%",
+     "any person named in a decision of the Crown Prince / Chairman of the Executive Council"
+    ],
+    "non_citizens": "may own and acquire all original and accessory real rights (freehold ownership, usufruct, musataha, mortgage...) over property inside investment zones, and dispose of it",
+    "investment_zones": {
+     "designated_by": "individual Executive Council (formerly Chairman of the Executive Council) decisions, starting with Chairman of the Executive Council Resolution No. (23) of 2005 'on designating some investment zones' (zone 1 = Al Raha)",
+     "count_known": "at least 50 (50th zone designated by EC Resolution No. (88) of 2026, 20 May 2026)",
+     "examples_from_gazette": [
+      "Zone 1 Al Raha (Res. 23/2005; boundaries extended by EC Res. 124/2026, 06.08.2026)",
+      "Zone 18 Al Jubail Island (Res. 53/2018; extended by EC Res. 125/2026, 05.08.2026)",
+      "Zone 40 Ghantoot plot C11 (EC Res. 122/2024, 28.10.2024; non-citizen ownership capped at 60% of units)",
+      "Zone 48 Al Raha Beach East (1) plots 12-a, 12-b (EC Res. 86/2026, 20.05.2026)",
+      "Zone 49 Al Reem East Island plot 1 (EC Res. 87/2026, 20.05.2026)",
+      "Zone 50 Khalifa City plot 6 (EC Res. 88/2026, 20.05.2026)"
+     ],
+     "u.ae_list_of_nine": [
+      "Yas Island",
+      "Saadiyat",
+      "Reem",
+      "Mariya (Al Maryah)",
+      "Lulu",
+      "Al Raha Beach",
+      "Sayh Al Sedairah",
+      "Al Reef",
+      "Masdar City"
+     ]
+    },
+    "usufruct_musataha": "holder of usufruct or musataha for more than 10 years may dispose of it, incl. mortgage, without the owner's consent; the owner may mortgage only with the holder's consent (parties may agree otherwise). The 2019 text sets no maximum term."
+   },
+   "unit": "rule",
+   "conditions": "Emirate-wide (Abu Dhabi city, Al Ain, Al Dhafra). Some zone decisions cap the share of units non-citizens may own (e.g. 60% in zone 40). GCC nationals are no longer named separately after 2019: outside the 'citizens and equivalent' definition they fall under the investment-zone rule.",
+   "effective_from": "2019-04-16",
+   "effective_from_basis": "Law 13/2019 Art. 3: in force from date of issuance; issued 16 April 2019 (10 Shaaban 1440)",
+   "effective_to": null,
+   "law": "Law No. (19) of 2005 on Real Estate Ownership, Arts. 3-4 as replaced by Law No. (13) of 2019; Investment Areas defined in Art. 1 as areas designated by Executive Council decision",
+   "article": "Law 19/2005 Art. 3 (1)-(2) and Art. 4, as replaced by Law 13/2019 Art. 1",
+   "sources": [
+    {
+     "id": "auh_law13_2019_ar",
+     "where": "Article One, new Art. 3(2), gazette p.5",
+     "quote_ar": "لغير المواطنين من أشخاص طبيعية أو اعتبارية تملك واكتساب كافة الحقوق العينية الأصلية والتبعية على العقارات الواقعة داخل المناطق الاستثمارية، ولهم إجراء أي تصرف على هذه العقارات."
+    },
+    {
+     "id": "auh_law13_2019_en",
+     "where": "Article One, new Art. 3(2)"
+    },
+    {
+     "id": "auh_gazette_2024_10",
+     "where": "p.9",
+     "quote_ar": "على أن لا تتجاوز نسبة تملك غير المواطنين للوحدات العقارية في هذه المنطقة (60%)."
+    },
+    {
+     "id": "auh_gazette_2026_05",
+     "where": "pp.13-21; Res. 88/2026 p.19",
+     "quote_ar": "الموافقة على اعتبار الأرض رقم (6) في منطقة مدينة خليفة في مدينة أبوظبي، المحددة أبعادها في المخطط (المرفق) المنطقة الاستثمارية الخمسون في إمارة أبوظبي."
+    },
+    {
+     "id": "auh_gazette_2026_08",
+     "where": "p.13 (preamble cites the 2005 base instrument)",
+     "quote_ar": "بعد الاطلاع على قرار رئيس المجلس التنفيذي رقم (23) لسنة 2005 في شأن تحديد بعض المناطق الاستثمارية بإمارة أبوظبي، قرر المجلس التنفيذي ما يلي:"
+    },
+    {
+     "id": "uae_buying_page",
+     "where": "section 'Designated areas for ownership in Abu Dhabi' (page updated 02 Nov 2026)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "Arabic quotes copied with decorative tatweel (ـ) removed. The zone list is not one instrument: each zone has its own EC decision with a plot plan. The u.ae list of nine areas is stale (gazette shows zone 50 by May 2026); u.ae EN/AR also still says expatriates own 'floors and apartments only, not lands' and that ownership deeds run for 99 years, which describes the 2007 regime, not Law 13/2019. Zones 41-47 and the full list of zones 1-39 were not collected (would need the gazette issues for each decision; Res. 23/2005 itself not found online). Arabic Law 19/2005 consolidated text on adrec.gov.ae is blocked (403)."
+  },
+  {
+   "id": "abu_dhabi.fee.sale_registration",
+   "topic": "fee.sale_registration",
+   "status": "current",
+   "summary_en": "2% of the contract value (Dari), split equally between seller and buyer unless agreed otherwise; the resolution allows 1-4%",
+   "summary_ar": "2% من قيمة العقد (منصة داري) مناصفة بين البائع والمشتري ما لم يتفقا على غير ذلك؛ والقرار يجيز من 1% إلى 4%",
+   "value": {
+    "current_service_fee": "2% of the contract value",
+    "instrument_range": "1% to 4% set by the Executive Committee",
+    "split": "equally between seller and buyer unless they agree otherwise",
+    "off_plan": "2% of the value, split equally, maximum AED 2,000,000 per transaction (initial register)",
+    "extra_fixed": "Dari e-services fee AED 875 (ready property sale page); AED 450 'Electronic Administrative Services Allowance' on off-plan sale registration"
+   },
+   "unit": "percent of contract value",
+   "conditions": "Sale of land or real estate registered in the real estate register; off-plan sales in the initial register under Law 3/2015 and Administrative Decision 247/2015. Gift between close relatives: fixed fees (AED 3,000 residential ... AED 10,000 commercial).",
+   "effective_from": "2018-05-27",
+   "effective_from_basis": "Resolution 49/2018 Art. 11: in force from issuance, issued 27 May 2018; the 2% figure is from the live Dari service page (published 21 May 2025)",
+   "effective_to": null,
+   "law": "Chairman of the Executive Council Resolution No. (49) of 2018 on Municipal Services Fees, Schedule 1 item 1 (sale); Administrative Decision No. (247) of 2015 item 34 (off-plan)",
+   "article": "Schedule (1) Property registration fees, item 1",
+   "sources": [
+    {
+     "id": "auh_adrec_rules_ar",
+     "where": "Schedule (1), item 1 البيع",
+     "quote_ar": "تحدد اللجنة التنفيذية نسبة الرسم على أن لا يقل عن 1% ولا يزيد على 4% لكل معاملة تدفع مناصفة بين البائع والمشتري ما لم يتفقا على غير ذلك."
+    },
+    {
+     "id": "auh_ecr49_2018_en",
+     "where": "Schedule 1, item 1 Sale"
+    },
+    {
+     "id": "auh_dari_sale",
+     "where": "Cost"
+    },
+    {
+     "id": "auh_admin247_2015_en",
+     "where": "fee table, item on registering off-plan dispositions in the Initial Real Estate Register"
+    },
+    {
+     "id": "auh_dari_offplan_sale",
+     "where": "Cost"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "The Executive Committee decision that fixes the sale fee at 2% within the 1-4% range was not found; 2% comes from the Dari service pages and AD 247/2015 (off-plan). Who pays: the resolution says split equally unless agreed; the Dari page does not say. Resolution 49/2018 repealed Resolution 72/2015 (earlier fee resolution, in Gazette issue 6 of 2015, not read: OCR of those pages failed). A second ADREC copy of AD 247/2015 (adrec.gov.ae/-/media/48ACCFF2C65446CF9AE0FE8EC5AC9219.ashx, seen only in search) uses a different English wording for the same item."
+  },
+  {
+   "id": "abu_dhabi.fee.mortgage_registration",
+   "topic": "fee.mortgage_registration",
+   "status": "current",
+   "summary_en": "0.1% of the mortgage value, max AED 1 million; 0.05% when it secures a housing loan",
+   "summary_ar": "1 من الألف من قيمة الرهن بحد أقصى مليون درهم؛ و0.5 من الألف إذا كان ضماناً لقرض سكني",
+   "value": {
+    "standard": "0.1% (1 per thousand) of the mortgage value, max AED 1,000,000 per transaction",
+    "housing_loan_security": "0.05% (0.5 per thousand), max AED 1,000,000",
+    "extra_fixed": "Dari e-service allowance AED 450 (+5% VAT on it per Dari)",
+    "release": "AED 1,000 administrative fee for redemption/replacement (Res. 49/2018); Dari sale page lists mortgage release AED 900 + AED 55 e-fee"
+   },
+   "unit": "percent of mortgage amount",
+   "conditions": "Mortgage of land or registered units; the reduced rate applies where the property secures a (government) housing loan.",
+   "effective_from": "2018-05-27",
+   "effective_from_basis": "Resolution 49/2018 issued 27 May 2018, in force from issuance",
+   "effective_to": null,
+   "law": "Chairman of the Executive Council Resolution No. (49) of 2018, Schedule 1 items 5 and 10",
+   "article": "Schedule (1), items 5 (mortgage) and 10 (mortgage securing housing loans)",
+   "sources": [
+    {
+     "id": "auh_adrec_rules_ar",
+     "where": "Schedule (1), item 5 الرهن",
+     "quote_ar": "1 من الألف من قيمة الرهن وبحد أقصى مقداره مليون درهم لكل معاملة"
+    },
+    {
+     "id": "auh_ecr49_2018_en",
+     "where": "Schedule 1, item 5"
+    },
+    {
+     "id": "auh_dari_mortgage",
+     "where": "Cost"
+    },
+    {
+     "id": "auh_dari_unit_mortgage",
+     "where": "Service Fees"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "Dari pages disagree: property mortgage 0.1% (matches Res. 49/2018) vs 'Register Unit Mortgage' 0.09% (max 1,000,000). Off-plan/initial-register mortgages may follow AD 249/2015 or AD 247/2015 schedules (not checked in detail). Res. 49/2018 item 9 has a translation slip in English ('Division among partners ... whatever the value of the mortgage')."
+  },
+  {
+   "id": "abu_dhabi.rent.increase.before",
+   "topic": "rent.increase",
+   "status": "replaced",
+   "summary_en": "At most one rise a year of up to 5% of the rent (Law 20/2006 art. 16, as amended)",
+   "summary_ar": "زيادة واحدة في السنة بحد أقصى 5% من الأجرة (المادة 16 من القانون 20 لسنة 2006 وتعديلاته)",
+   "value": 5,
+   "conditions": "cap on the annual increase over the contract rent, counted from the last lease or last increase; Committee may cut excess and fine the landlord up to one year's rent",
+   "effective_from": null,
+   "effective_to": "2026-06-03",
+   "replaced_by": "abu_dhabi.rent.increase",
+   "law": "Law No. (20) of 2006, Art. 16(2) as amended by Law No. (6) of 2009",
+   "article": "Article 16(2)",
+   "sources": [
+    {
+     "id": "auh_law20_2006_dari_ar",
+     "where": "Article 16(2), note: amended by Law 6/2009",
+     "quote_ar": "لا يجوز للمؤجر زيادة الأجرة المحددة في العقد إلا مرة واحدة كل سنة بنسبة لا تزيد على خمسة في المائة ( 5%) من تلك الأجرة، ويجوز بقرار من رئيس المجلس التنفيذي زيادة أو إنقاص أو إلغاء هذه النسبة بحسب ما يراه مناسباً، ويجوز لصاحب المصلحة اللجوء"
+    },
+    {
+     "id": "auh_law20_2006_adjd_ar",
+     "where": "p.4, Article 16"
+    },
+    {
+     "id": "auh_law20_2006_en",
+     "where": "Article 16(2)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "History is not clean: per WAM (state news agency) and press of 21-22 Nov 2013, an Executive Council (Chairman) decision cancelled the 5% annual increase and the extension of leases from 10 Nov 2013 (instrument number not found; WAM page is a JS shell and firecrawl failed). No official instrument was found that re-imposed 5% after 2013, yet the ADREC 2026 release calls 5% the rate in force before the freeze, and the law text (ADJD 2020, Dari 2023) still carries 5%. Treat the 2013-2026 period as unresolved."
+  },
+  {
+   "id": "abu_dhabi.rent.increase",
+   "topic": "rent.increase",
+   "status": "current",
+   "summary_en": "0%: renewals at no increase since 3 June 2026, temporarily and until further notice (was 5% a year)",
+   "summary_ar": "صفر بالمائة: تجدد العقود دون زيادة منذ 3 يونيو 2026 مؤقتاً وحتى إشعار آخر (كانت 5% سنوياً)",
+   "value": 0,
+   "unit": "percent per year",
+   "formula": "renewals and new agreements reference the rent in the property's last registered Tawtheeq contract; increase 0%",
+   "conditions": "Residential, commercial and industrial tenancies across the emirate; temporary, 'until further notice'. Law 20/2006 excludes e.g. hotel/furnished apartments, government-owned housing, ADNOC land, staff housing (Art. 2).",
+   "effective_from": "2026-06-03",
+   "effective_from_basis": "ADREC press release dated 3 June 2026; Arabic text says the measure applies with immediate effect (بأثر فوري). Some secondary sources say 2 June.",
+   "effective_to": null,
+   "law": "Government of Abu Dhabi measure announced by ADREC (no instrument number published); legal basis presumably Law No. (20) of 2006 Art. 16(2), which lets the Chairman of the Executive Council raise, lower or cancel the 5%",
+   "sources": [
+    {
+     "id": "auh_adrec_freeze_ar",
+     "where": "press release, 3 June 2026, bullet",
+     "quote_ar": "تُجدَّد جميع عقود الإيجار السكنية والتجارية والصناعية بنسبة زيادة صفر بالمائة طوال فترة سريان الإجراء."
+    },
+    {
+     "id": "auh_adrec_freeze_en",
+     "where": "press release, 3 June 2026, para 2"
+    },
+    {
+     "id": "auh_mediaoffice_2026",
+     "where": "paragraph on ADREC, 3 June 2026"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "Value 0% is certain from ADREC; the instrument is not. Official Gazette issues 5, 6, 7 and 8 of 2026 (May-Aug) contain no rent decision. EN says the rate was 'updated from 5% to 0%'; AR calls it a freeze (تجميد) with immediate effect and says it was a decision (القرار). 'New agreements' are also tied to the last Tawtheeq rent, i.e. the freeze covers a new tenant of the same unit. A secondary source mentions 'Rental Index rules from 30 January 2027' with tiered caps: no official source found for that."
+  },
+  {
+   "id": "abu_dhabi.rent.change_notice",
+   "topic": "rent.change_notice",
+   "status": "current",
+   "summary_en": "Written notice 2 months before the lease ends (residential) or 3 months (commercial, industrial, professional)",
+   "summary_ar": "إخطار كتابي قبل شهرين من نهاية العقد (سكني) أو 3 أشهر (تجاري وصناعي ومهني)",
+   "value": {
+    "residential": "2 months before expiry",
+    "commercial_industrial_professional": "3 months before expiry"
+   },
+   "unit": "months, written notice",
+   "conditions": "Either party who does not want to renew or wants to change the terms (incl. rent) must notify the other in writing; otherwise the lease renews for the same term on the same terms if the tenant stays with the landlord's knowledge.",
+   "effective_from": null,
+   "effective_from_basis": "Art. 20 text replaced by Law No. (4) of 2010; issue date of Law 4/2010 not read",
+   "effective_to": null,
+   "law": "Law No. (20) of 2006, Art. 20(3), as replaced by Law No. (4) of 2010",
+   "article": "Article 20(3)",
+   "sources": [
+    {
+     "id": "auh_law20_2006_dari_ar",
+     "where": "Article 20(3)",
+     "quote_ar": "إذا رغب أحد الطرفين في عدم تجديد العقد أو تعديل شروطه، يتعين عليه أن يخطر الطرف الآخر كتابة وذلك قبل شهرين من تاريخ نهاية العقد بالنسبة للأماكن المؤجرة للسكنى وقبل ثلاثة أشهر من تاريخ نهاية العقد بالنسبة للأماكن المؤجرة لغرض تجاري أو صناعي"
+    },
+    {
+     "id": "auh_law20_2006_en",
+     "where": "Article 20(3)"
+    },
+    {
+     "id": "auh_law20_2006_adjd_ar",
+     "where": "p.5, Article 20"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "During the 2026 freeze a notice cannot raise rent above the last Tawtheeq rent."
+  },
+  {
+   "id": "abu_dhabi.rent.eviction_notice",
+   "topic": "rent.eviction_notice",
+   "status": "current",
+   "summary_en": "Owner's own use: 6 months' notice before the lease ends; demolition of a building over 15 years old: 6 months from the permits",
+   "summary_ar": "سكن المالك: إخطار قبل 6 أشهر من نهاية العقد؛ هدم مبنى عمره أكثر من 15 سنة: 6 أشهر من صدور التراخيص",
+   "value": {
+    "non_renewal_at_expiry": "written notice 2 months (residential) / 3 months (commercial etc.) before expiry (Art. 20(3))",
+    "owner_own_use": "notice 6 months before expiry; owner must not own another suitable home in the same municipality and must occupy for 1 uninterrupted year (Art. 23(7))",
+    "demolition_rebuild_alteration": "building older than 15 years for demolition/rebuild, permits obtained; tenant gets 6 months from issue of permits; former tenant has priority to re-lease (Art. 23(6))",
+    "committee_grace": "Committee may give up to 6 months to vacate"
+   },
+   "unit": "months",
+   "conditions": "Art. 23 lists the only grounds on which the landlord may seek eviction (non-payment, unauthorised sublet, overcrowding, misuse, nuisance, demolition/rebuilding, owner's own use), 'subject to Art. 20'. Wrongful use of the own-use or rebuild ground: return and/or compensation up to one year's rent.",
+   "effective_from": null,
+   "effective_from_basis": "Art. 23 original 2006 text (Law 20/2006 published in Gazette 9.11.2006, in force from publication)",
+   "effective_to": null,
+   "law": "Law No. (20) of 2006, Arts. 20 and 23",
+   "article": "Article 23(6)-(7); Article 20(3)",
+   "sources": [
+    {
+     "id": "auh_law20_2006_dari_ar",
+     "where": "Article 23(7), first condition",
+     "quote_ar": "إخطار المستأجر قبل ستة أشهر من تاريخ انتهاء عقد الإيجار."
+    },
+    {
+     "id": "auh_law20_2006_en",
+     "where": "Article 23(7)"
+    },
+    {
+     "id": "auh_law20_2006_adjd_ar",
+     "where": "pp.5-6, Articles 20 and 23"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "Whether plain non-renewal with 2/3 months' notice is enough for eviction, or a ground in Art. 23 is required, depends on reading 'subject to Art. 20' and on the status of the 2010 moratorium; the law text alone does not settle it. Sale of the property is not an eviction ground: Art. 18 says the lease binds the new owner.",
+   "replaced_note": "Law 20/2006 Art. 20(4) as replaced by Law 4/2010 Text still in the law; per WAM/press (Nov 2013, not instrument) the extension of leases was cancelled from 10 Nov 2013. Not verified on an official instrument."
+  },
+  {
+   "id": "abu_dhabi.rent.registration",
+   "topic": "rent.registration",
+   "status": "current",
+   "summary_en": "Landlord registers every lease in Tawtheeq (via Dari); tenant also pays a yearly municipal fee of 5% of rent, min AED 450",
+   "summary_ar": "يسجل المؤجر كل عقد في نظام توثيق (عبر داري)؛ ويدفع المستأجر رسماً بلدياً سنوياً 5% من الأجرة بحد أدنى 450 درهماً",
+   "value": {
+    "system": "Tawtheeq (توثيق), now run through the Dari platform / TAMM under ADREC",
+    "who_registers": "the landlord (lessor) must register property data and every lease, renewal and amendment; if the landlord fails, the tenant may ask the Rent Dispute Committee to order registration, landlord bears the fees",
+    "deadline": "no per-contract deadline in Res. 4/2011 (six months from 2011 for existing contracts); unregistered leases are not accepted by government entities and utilities",
+    "fees_instrument": "AED 100 registration, AED 100 renewal, AED 50 amendment (Res. 49/2018 schedule 3); leases over 4 years are registered in the real estate register at 1% of one year's rent",
+    "fees_dari_live": "AED 50 new lease, AED 50 renewal; >4 years 1%",
+    "annual_municipal_fee": "tenant pays an annual municipality fee for lease attestation of 5% of the rent (min AED 450), added to the water/electricity bill in monthly parts; UAE citizens renting homes are exempt; villas on granted national land 2.5%-10%"
+   },
+   "unit": "AED / percent",
+   "conditions": "Leases of up to 4 years go to the Register of Lease Contracts (Tawtheeq); leases over 4 years must be registered in the real estate register (Law 3/2005 Art. 6).",
+   "effective_from": "2011-01-13",
+   "effective_from_basis": "Res. 4/2011 issued 13 Jan 2011, effective from publication in the Gazette (publication date not read); fees per Res. 49/2018 from 27 May 2018",
+   "effective_to": null,
+   "law": "Chairman of the Executive Council Resolution No. (4) of 2011 on the rules and procedures for registration of lease contracts; Resolution No. (49) of 2018 Art. 4 and Schedule 3; Law 20/2006 Art. 20(6)",
+   "article": "Res. 4/2011 Arts. 4-6, 8; Res. 49/2018 Art. 4 and Schedule (3)",
+   "sources": [
+    {
+     "id": "auh_adrec_rules_ar",
+     "where": "Article 4",
+     "quote_ar": "يحصل رسوم بلدي سنوي من المستأجر مقابل رسوم توثيق وتسجيل العقود الإيجارية وبحد أدنى (450) درهم حسب الآتي:"
+    },
+    {
+     "id": "auh_ecr4_2011_en",
+     "where": "Article 5"
+    },
+    {
+     "id": "auh_law20_2006_dari_ar",
+     "where": "Article 20(6)",
+     "quote_ar": "تصدر بقرار من رئيس المجلس التنفيذي قواعد وإجراءات تسجيل عقود الإيجار المتعلقة بالعقارات الموجودة في الإمارة."
+    },
+    {
+     "id": "auh_dari_lease_registration",
+     "where": "Cost"
+    },
+    {
+     "id": "auh_dari_lease_renewal",
+     "where": "Cost / Terms of Service"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "Fee mismatch: Res. 49/2018 schedule says AED 100 to register or renew, Dari charges AED 50; no amending instrument found. The 5% annual municipal fee in Res. 49/2018 Art. 4 (AR and EN agree) is a separate tenant charge, not the Tawtheeq registration fee. Arabic text of Res. 4/2011 is listed on adrec.gov.ae but blocked (403)."
+  },
+  {
+   "id": "abu_dhabi.body.register",
+   "topic": "body.register",
+   "status": "current",
+   "summary_en": "Abu Dhabi Real Estate Centre (ADREC), Department of Municipalities and Transport; services on Dari",
+   "summary_ar": "مركز أبوظبي العقاري، دائرة البلديات والنقل؛ والخدمات عبر منصة داري",
+   "value": {
+    "name_en": "Abu Dhabi Real Estate Centre (ADREC), part of the Department of Municipalities and Transport (DMT)",
+    "name_ar": "مركز أبوظبي العقاري – دائرة البلديات والنقل",
+    "website": "https://adrec.gov.ae",
+    "platform": "Dari (services.dari.ae), also via TAMM",
+    "legal_register": "Real estate register under Law No. (3) of 2005 (Real Estate Registration Department of the competent entity); initial register (off-plan) and development register under Law No. (3) of 2015"
+   },
+   "conditions": "One register for the whole emirate; ADREC has branches in Abu Dhabi, Al Ain and Al Dhafra.",
+   "effective_from": "2023-11-01",
+   "effective_from_basis": "ADREC about page: established in November 2023 by DMT (exact day not given); founding instrument Executive Council Resolution No. (223) of 2023 cited in DMT decisions",
+   "effective_to": null,
+   "law": "Executive Council Resolution No. (223) of 2023 concerning the establishment of the Abu Dhabi Real Estate Centre (text not found); Law No. (3) of 2005 on Real Estate Registration; Law No. (3) of 2015 as amended by Law No. (2) of 2025",
+   "sources": [
+    {
+     "id": "auh_adrec_rules_ar",
+     "where": "preamble of DMT decision adopting Owners' Committee bylaws",
+     "quote_ar": "وعلى قرار المجلس التنفيذي رقم (223) لسنة 2023 بشأن إنشاء مركز أبوظبي العقاري"
+    },
+    {
+     "id": "auh_adrec_about",
+     "where": "About"
+    },
+    {
+     "id": "auh_adrec_launch_news",
+     "where": "news"
+    },
+    {
+     "id": "auh_gazette_2025_11",
+     "where": "table of contents"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "Text of EC Res. 223/2023 not found (2023 gazette issues not fetched). DMT decision (jointly owned property, 2025) speaks of 'registering the transfer of right with the Centre', i.e. ADREC handles registration in practice. Exact quote from About page is cut at a line break in the source.",
+   "replaced_note": "Law 3/2005 names 'Municipalities and Agriculture Department or any municipality'; Res. 49/2018 names DUPM; Law 30/2019 created DMT."
+  },
+  {
+   "id": "abu_dhabi.body.disputes",
+   "topic": "body.disputes",
+   "status": "current",
+   "summary_en": "Rental Dispute Settlement Committees of the Abu Dhabi Judicial Department",
+   "summary_ar": "لجان فض المنازعات الإيجارية في دائرة القضاء أبوظبي",
+   "value": {
+    "name_en": "Rental Dispute Settlement Committees, Abu Dhabi Judicial Department (ADJD); appeals to Appeal Committees, then Cassation Committee",
+    "name_ar": "لجان فض المنازعات الإيجارية – دائرة القضاء أبوظبي",
+    "website": "https://www.adjd.gov.ae/EN/Pages/courts/Rental-Dispute-Settlement-Committees.aspx",
+    "thresholds": "final if value ≤ AED 50,000; appeal within 15 days above that; cassation if value > AED 300,000 (within 30 days)",
+    "amicable_track": "ADREC Real Estate Settlement Centre 'Taswea' (مركز تسوية المنازعات العقارية) mediates real estate disputes incl. leasing; cases registered via ADJD Enjazi; unresolved ones go to court"
+   },
+   "conditions": "Each committee: a chair judge and two judge members (ADJD page). Covers all landlord-tenant disputes under Law 20/2006 across the emirate.",
+   "effective_from": null,
+   "effective_from_basis": "Committees under ADJD since Law 4/2010 (date not read); thresholds per Law 16/2017 (issued 22.11.2017 per eastlaws listing, not official)",
+   "effective_to": null,
+   "law": "Law No. (20) of 2006 Arts. 24-28 as amended by Law No. (4) of 2010 and Law No. (16) of 2017",
+   "article": "Articles 24, 26, 28",
+   "sources": [
+    {
+     "id": "auh_law20_2006_dari_ar",
+     "where": "Article 24",
+     "quote_ar": "تنشأ لجنة محلية أو أكثر، تسمى\" لجنة فض المنازعات الإيجارية \"تتبع دائرة القضاء في إمارة أبو ظبي، وتكون برئاسة قاض، ويصدر بتشكيلها وتحديد مقارها ومكافآت أعضائها قرار من رئيس دائرة القضاء."
+    },
+    {
+     "id": "auh_adjd_rdc_ar",
+     "where": "page body"
+    },
+    {
+     "id": "auh_adjd_rdc_en",
+     "where": "page body"
+    },
+    {
+     "id": "auh_adrec_taswea",
+     "where": "FAQ"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "abu_dhabi",
+   "note": "ADJD procedural decision on the committees (Decision No. 25 of 2018, per a law-firm note) not checked."
+  },
+  {
+   "id": "dubai.own.foreigners",
+   "topic": "own.foreigners",
+   "status": "current",
+   "summary_en": "UAE and GCC nationals anywhere; other foreigners only in areas set by the Ruler: freehold, or usufruct/lease up to 99 years",
+   "value": {
+    "anywhere": [
+     "UAE nationals",
+     "GCC nationals",
+     "companies wholly owned by them",
+     "public joint stock companies"
+    ],
+    "non_nationals": {
+     "where": "areas determined by the Ruler (Regulation No. 3 of 2006 and the resolutions that add land to it)",
+     "rights": [
+      "freehold without time limit",
+      "usufruct or leasehold up to 99 years"
+     ]
+    }
+   },
+   "unit": null,
+   "conditions": "Ownership by non-nationals needs the Ruler's approval and is limited to the designated areas.",
+   "effective_from": "2006-03-13",
+   "effective_from_basis": "date of issue of Law No. (7) of 2006; art. 4 has not been amended (Law No. (7) of 2019 replaced art. 9 only)",
+   "effective_to": null,
+   "law": "Dubai Law No. (7) of 2006 Concerning Real Property Registration",
+   "article": "Article 4",
+   "sources": [
+    {
+     "id": "dxb_law7_2006_ar",
+     "where": "المادة (4)",
+     "quote_ar": "يقتصر حق تملك العقارات في الإمارة على مواطني الدولة ومواطني دول مجلس التعاون لدول الخليج العربية وعلى الشركات المملوكة لهم بالكامل وكذلك على الشركات المساهمة العامة"
+    },
+    {
+     "id": "dxb_law7_2006_en",
+     "where": "Article (4)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "dubai",
+   "summary_ar": "مواطنو الدولة ودول الخليج في كل مكان؛ وغيرهم في المناطق التي يحددها الحاكم فقط: تملك حر أو انتفاع أو إيجار حتى 99 عاماً"
+  },
+  {
+   "id": "dubai.fee.sale_registration",
+   "topic": "fee.sale_registration",
+   "status": "current",
+   "summary_en": "4% of the price, shared equally by seller and buyer unless they agree otherwise; plus AED 250 title deed and trustee fees",
+   "value": 0.04,
+   "unit": "share of the sale price",
+   "formula": "price × 4%; the DLD page shows seller 2% + buyer 2%",
+   "conditions": "Registration of a sale of land or property in the Dubai Land Department register. Trustee (service partner) fees and AED 10 knowledge + AED 10 innovation fees come on top.",
+   "effective_from": "2013",
+   "effective_from_basis": "Executive Council Resolution No. (30) of 2013 (issued 18.09.2013); exact start not restated on the DLD page",
+   "effective_to": null,
+   "law": "Dubai Executive Council Resolution No. (30) of 2013 Approving Fees of the Land Department",
+   "article": "Schedule, item 1; Article 3(1)",
+   "sources": [
+    {
+     "id": "dxb_ecr30_2013",
+     "where": "fee schedule, item 1"
+    },
+    {
+     "id": "dxb_dld_sale",
+     "where": "Fees"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "dubai",
+   "summary_ar": "4% من الثمن مناصفة بين البائع والمشتري ما لم يتفقا على غير ذلك؛ و250 درهماً لسند الملكية ورسوم أمين التسجيل"
+  },
+  {
+   "id": "dubai.fee.mortgage_registration",
+   "topic": "fee.mortgage_registration",
+   "status": "current",
+   "summary_en": "0.25% of the loan, plus trustee and title deed fees",
+   "value": 0.0025,
+   "unit": "share of the mortgage (debt) amount",
+   "conditions": "Registration of a mortgage with the Dubai Land Department.",
+   "effective_from": "2013",
+   "effective_from_basis": "Executive Council Resolution No. (30) of 2013",
+   "effective_to": null,
+   "law": "Dubai Executive Council Resolution No. (30) of 2013",
+   "article": "Schedule, item 10",
+   "sources": [
+    {
+     "id": "dxb_ecr30_2013",
+     "where": "fee schedule, mortgage"
+    },
+    {
+     "id": "dxb_dld_mortgage",
+     "where": "Fees"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "dubai",
+   "summary_ar": "0.25% من قيمة الرهن"
+  },
+  {
+   "id": "dubai.rent.increase",
+   "topic": "rent.increase",
+   "status": "current",
+   "summary_en": "Tied to the official rent index: 0% if the rent is under 10% below the average for similar homes, then 5, 10, 15 or 20%",
+   "value": [
+    {
+     "gap_max": 10,
+     "max_increase": 0
+    },
+    {
+     "gap_min": 11,
+     "gap_max": 20,
+     "max_increase": 5
+    },
+    {
+     "gap_min": 21,
+     "gap_max": 30,
+     "max_increase": 10
+    },
+    {
+     "gap_min": 31,
+     "gap_max": 40,
+     "max_increase": 15
+    },
+    {
+     "gap_gt": 40,
+     "max_increase": 20
+    }
+   ],
+   "unit": "gap below the index average and the largest increase, both in percent",
+   "formula": "gap = (index average − current rent) / index average × 100; the band of the gap gives the largest increase at renewal",
+   "conditions": "Renewal of any lease in Dubai, including special development zones and free zones such as the DIFC (art. 2). The average is the RERA rent index (today the DLD Rental Index calculator).",
+   "effective_from": "2013-12-18",
+   "effective_from_basis": "in force on the day of issue (art. 4)",
+   "effective_to": null,
+   "law": "Dubai Decree No. (43) of 2013 Determining Rent Increase for Real Property",
+   "article": "Articles 1–4",
+   "sources": [
+    {
+     "id": "dxb_decree43_2013_ar",
+     "where": "المادة (1)",
+     "quote_ar": "تتحدد نسبة الزيادة القصوى في بدل إيجار العقارات في إمارة دبي عند تجديد عقود إيجار العقارات، على النحو التالي"
+    },
+    {
+     "id": "dxb_decree43_2013_en",
+     "where": "Articles (1) to (4)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "dubai",
+   "summary_ar": "لا زيادة إذا كانت الأجرة أقل من متوسط المثل بأقل من 10%؛ ثم 5% و10% و15% و20% بحسب الفارق عن المؤشر"
+  },
+  {
+   "id": "dubai.rent.change_notice",
+   "topic": "rent.change_notice",
+   "status": "current",
+   "summary_en": "90 days before the lease ends, unless the parties agreed otherwise",
+   "value": 90,
+   "unit": "days before expiry",
+   "conditions": "Either party that wants to change any term of the lease at renewal, the rent included.",
+   "effective_from": "2008-12-01",
+   "effective_from_basis": "date of issue of Law No. (33) of 2008, which replaced art. 14",
+   "effective_to": null,
+   "law": "Dubai Law No. (26) of 2007 as amended by Law No. (33) of 2008",
+   "article": "Article 14",
+   "sources": [
+    {
+     "id": "dxb_law33_2008_ar",
+     "where": "المادة (14)",
+     "quote_ar": "فعليه إخطار الطرف الآخر بذلك قبل مدة لا تقل عن تسعين يوماً من انتهاء العقد"
+    },
+    {
+     "id": "dxb_law33_2008_en",
+     "where": "art. 14 as replaced"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "dubai",
+   "summary_ar": "إخطار قبل 90 يوماً على الأقل من انتهاء العقد لتعديل الأجرة أو أي شرط"
+  },
+  {
+   "id": "dubai.rent.eviction_notice",
+   "topic": "rent.eviction_notice",
+   "status": "current",
+   "summary_en": "12 months' notice, by notary or registered mail, for demolition, major repair, own use or sale",
+   "value": 12,
+   "unit": "months before the eviction date",
+   "conditions": "Eviction at the end of the lease on the grounds of art. 25(2): demolition or rebuilding, renovation that cannot be done with the tenant inside, the owner's own use or use by a first-degree relative, or sale.",
+   "effective_from": "2008-12-01",
+   "effective_from_basis": "date of issue of Law No. (33) of 2008, which replaced art. 25",
+   "effective_to": null,
+   "law": "Dubai Law No. (26) of 2007 as amended by Law No. (33) of 2008",
+   "article": "Article 25(2)",
+   "sources": [
+    {
+     "id": "dxb_law33_2008_ar",
+     "where": "المادة (25) البند (2)",
+     "quote_ar": "يجب أن يقوم المؤجِّر بإخطار المستأجر بأسباب إخلاء العقار قبل اثني عشر شهراً على الأقل"
+    },
+    {
+     "id": "dxb_law33_2008_en",
+     "where": "art. 25(2) as replaced"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "dubai",
+   "summary_ar": "12 شهراً بإخطار عن طريق الكاتب العدل أو البريد المسجل عند انتهاء العقد للبيع أو الاستعمال الشخصي أو الهدم أو التجديد"
+  },
+  {
+   "id": "dubai.rent.registration",
+   "topic": "rent.registration",
+   "status": "current",
+   "summary_en": "Every lease is registered with RERA (Ejari): AED 177.75 online, AED 220 at a trustee centre",
+   "value": {
+    "online_total": 177.75,
+    "trustee_centre_total": 220
+   },
+   "unit": "AED per contract",
+   "conditions": "Art. 4(2): all leases of property under the law and their amendments are registered with RERA. The fee is the DLD e-service fee: AED 100 registration + AED 10 knowledge + AED 10 innovation + service partner fee and VAT.",
+   "effective_from": null,
+   "effective_from_basis": "the obligation dates from Law No. (26) of 2007; the fee page gives no start date (in force when read)",
+   "effective_to": null,
+   "law": "Dubai Law No. (26) of 2007",
+   "article": "Article 4(2)",
+   "sources": [
+    {
+     "id": "dxb_law26_2007_ar",
+     "where": "المادة (4) البند (2)",
+     "quote_ar": "تسجل لدى المؤسسة كافة عقود الإيجار المتعلقة بالعقارات الخاضعة لأحكام هذا القانون وأية تعديلات تطرأ على تلك العقود"
+    },
+    {
+     "id": "dxb_dld_ejari",
+     "where": "Fees"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "dubai",
+   "summary_ar": "تسجيل العقد في نظام إيجاري لدى دائرة الأراضي والأملاك"
+  },
+  {
+   "id": "dubai.body.register",
+   "topic": "body.register",
+   "status": "current",
+   "summary_en": "Dubai Land Department (DLD), the only body allowed to register property rights",
+   "value": {
+    "name_en": "Dubai Land Department",
+    "name_ar": "دائرة الأراضي والأملاك",
+    "url": "https://dubailand.gov.ae/"
+   },
+   "unit": null,
+   "conditions": "Registers property rights and long leases of art. 4; RERA, part of the DLD, registers tenancy contracts.",
+   "effective_from": "2006-03-13",
+   "effective_from_basis": "Law No. (7) of 2006",
+   "effective_to": null,
+   "law": "Dubai Law No. (7) of 2006",
+   "article": "Article 6",
+   "sources": [
+    {
+     "id": "dxb_law7_2006_en",
+     "where": "Article (6)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "dubai",
+   "summary_ar": "دائرة الأراضي والأملاك في دبي"
+  },
+  {
+   "id": "dubai.body.disputes",
+   "topic": "body.disputes",
+   "status": "current",
+   "summary_en": "Rental Dispute Settlement Centre (RDC) at the DLD, free zones included unless they have their own tribunal",
+   "value": {
+    "name_en": "Rental Dispute Settlement Centre",
+    "name_ar": "مركز فض المنازعات الإيجارية",
+    "url": "https://rdc.gov.ae/"
+   },
+   "unit": null,
+   "conditions": "Exclusive jurisdiction over rent disputes in the emirate, free zones included (art. 6(a)); not for free zones with their own tribunals (such as the DIFC), lease-finance contracts or long leases under Law No. (7) of 2006 (art. 6(b)).",
+   "effective_from": "2013-09-18",
+   "effective_from_basis": "Decree No. (26) of 2013, issued 18.09.2013",
+   "effective_to": null,
+   "law": "Dubai Decree No. (26) of 2013 Concerning the Rent Disputes Settlement Centre",
+   "article": "Article 6",
+   "sources": [
+    {
+     "id": "dxb_decree26_2013_ar",
+     "where": "المادة (6)",
+     "quote_ar": "الفصل في جميع المنازعات الإيجارية التي تنشأ بين مؤجري ومستأجري العقارات الواقعة في الإمارة أو في المناطق الحرة"
+    },
+    {
+     "id": "dxb_decree26_2013_en",
+     "where": "Article (6)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "dubai",
+   "summary_ar": "مركز فض المنازعات الإيجارية في دائرة الأراضي والأملاك"
+  },
+  {
+   "id": "sharjah.own.foreigners.before",
+   "topic": "own.foreigners",
+   "status": "replaced",
+   "summary_en": "Only UAE and GCC nationals could own; other foreigners could hold usufruct of up to 100 years",
+   "summary_ar": "كان التملك مقصوراً على مواطني الدولة ودول الخليج؛ ولغيرهم حق انتفاع حتى 100 عام",
+   "value": "ownership limited to UAE and GCC nationals and companies wholly owned by them; exceptions only by Ruler's approval, inheritance or transfer to first-degree relative; foreigners could hold usufruct up to 100 years (ECR 26/2014)",
+   "effective_from": null,
+   "effective_to": "2022-10-27",
+   "replaced_by": "sharjah.own.foreigners",
+   "law": "Law No. (5) of 2010 on Real Estate Registration, original art. 4",
+   "sources": [
+    {
+     "id": "shj_law5_2010",
+     "where": "Article 4 (original text)",
+     "quote_ar": "يقتصر حق تملك العقارات في الإمارة على مواطني الدولة ودول مجلس التعاون لدول الخليج العربية وعلى الشركات والهيئات المملوكة لهم بالكامل"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "sharjah"
+  },
+  {
+   "id": "sharjah.own.foreigners",
+   "topic": "own.foreigners",
+   "status": "current",
+   "summary_en": "UAE and GCC nationals anywhere; since Nov 2022 other nationalities may own freehold in approved development areas and projects, up to 50% of units",
+   "summary_ar": "مواطنو الدولة ودول الخليج في كل مكان؛ ومنذ نوفمبر 2022 يجوز لغيرهم التملك الحر في مناطق ومشاريع التطوير المعتمدة بما لا يتجاوز 50% من الوحدات",
+   "value": {
+    "uae_gcc_nationals": "may own anywhere (Law 5/2010 art. 4)",
+    "other_foreigners_freehold": "full ownership not limited in time, of all property types, only in approved real estate development areas and projects; non-UAE/GCC ownership capped at 50% of the units of a project or area",
+    "other_routes": [
+     "ownership with the Ruler's approval",
+     "inheritance",
+     "transfer from owner to a first-degree relative"
+    ],
+    "usufruct": "up to 100 years, for persons not entitled to own, in areas set by the government; natural persons need a valid UAE residence (ECR 26/2014 arts. 3(2), 6)",
+    "designated_areas_list": null
+   },
+   "unit": "form of right / years",
+   "conditions": "Law 2/2022 replaced art. 4 of Law 5/2010 and opened ownership in development areas and projects 'under controls set by the Executive Council'; ECR 30/2022 set those controls. No list of approved areas/projects is in either instrument: approval is by a committee at the Real Estate Registration Department (ECR 30/2022 arts. 3-4).",
+   "effective_from": "2022-11-01",
+   "effective_from_basis": "ECR 30/2022 dated 1 Nov 2022, in force from issue (art. 5); Law 2/2022 dated 27 Oct 2022 in gazette header, in force from issue (art. 3)",
+   "effective_to": null,
+   "law": "Law No. (5) of 2010 on Real Estate Registration, art. 4 as replaced by Law No. (2) of 2022; Executive Council Resolution No. (30) of 2022 on ownership of real estate by non-UAE and non-GCC nationals; ECR No. (26) of 2014 on usufruct",
+   "article": "Law 2/2022 art. 1 (new art. 4 of Law 5/2010); ECR 30/2022 art. 1; ECR 26/2014 arts. 3, 6",
+   "sources": [
+    {
+     "id": "shj_law2_2022",
+     "where": "Article 1 (new art. 4, item 4)",
+     "quote_ar": "التمليك في مناطق ومشاريع التطوير العقاري وفق الضوابط التي يُحددها المجلس."
+    },
+    {
+     "id": "shj_ecr30_2022",
+     "where": "Article 1",
+     "quote_ar": "يجوز للشخص الطبيعي أو الاعتباري من غير مواطني دولة الإمارات العربية المتحدة أو مواطني دول مجلس التعاون الخليجي، تملك العقارات بكافة أنواعها واستخداماتها ملكية مطلقة غير مقيدة بزمن، وفقاً للضوابط الآتية :"
+    },
+    {
+     "id": "shj_ecr26_2014",
+     "where": "Article 3(2)",
+     "quote_ar": "تكون مدة الانتفاع بحد أقصى (100) مائة عام من تاريخ التوقيع على عقد الانتفاع لدى الدائرة."
+    },
+    {
+     "id": "shj_ec_news_2022",
+     "where": "news of 01 Nov 2022"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "Law 5/2010 is the real estate REGISTRATION law, not an 'ownership law' as some secondary sources call it. Law 2/2022 also replaced art. 7 (companies owning property). Companies: ECR 9/2022 (og.shj.ae I=1753287) regulates ownership/usufruct by companies. The federal u.ae page still describes only usufruct for foreigners (see other_findings). EC news of 1 Nov 2022 says Law 2/2022 was issued 'yesterday' (31 Oct) while the gazette header dates it 27-10-2022."
+  },
+  {
+   "id": "sharjah.fee.sale_registration.before",
+   "topic": "fee.sale_registration",
+   "status": "replaced",
+   "summary_en": "2% of the property value plus AED 500 for the deed (original 2010 fee table)",
+   "summary_ar": "2% من قيمة العقار و500 درهم للسند (جدول رسوم 2010 الأصلي)",
+   "value": "2% of property value + AED 500 deed (sale)",
+   "effective_from": null,
+   "effective_to": "2015-11-10",
+   "replaced_by": "sharjah.fee.sale_registration",
+   "law": "ECR No. (29) of 2010, original fee table (later replaced via ECR 3/2013, then ECR 39/2015)",
+   "sources": [
+    {
+     "id": "shj_ecr29_2010",
+     "where": "attached fee table, first row",
+     "quote_ar": "2% من قيمة العقار + 500 درهم إصدار سند"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "the gazette page of ECR 29/2010 shows the original table; ECR 3/2013 (not fetched) was an intermediate amendment"
+  },
+  {
+   "id": "sharjah.fee.sale_registration",
+   "topic": "fee.sale_registration",
+   "status": "current",
+   "summary_en": "Seller 1%; buyer 2% (UAE/GCC) or 4% (other nationalities) of the value, plus AED 500 deed; a separate 2% ownership fee for foreigners also exists",
+   "summary_ar": "البائع 1%؛ والمشتري 2% (مواطنو الدولة والخليج) أو 4% (الجنسيات الأخرى) من القيمة، و500 درهم للسند؛ وهناك رسم تمليك 2% لغير المواطنين والخليجيين",
+   "value": {
+    "seller_pct": 1,
+    "buyer_pct_uae_gcc": 2,
+    "buyer_pct_other_nationalities": 4,
+    "title_deed_fee_aed": 500,
+    "non_national_ownership_fee_pct": 2,
+    "initial_sale_contract_attestation_aed": 1000
+   },
+   "unit": "% of property value; AED",
+   "formula": "seller 1% of value; buyer 2% (UAE/GCC) or 4% (other nationalities) of value + AED 500 title deed; ECR 30/2022 adds an 'ownership fee' (رسم تمليك) of 2% of the sale contract value for non-UAE/non-GCC buyers",
+   "conditions": "Fee table attached to ECR 39/2015 (replacing the 2013 table of ECR 29/2010). Whether the ECR 30/2022 2% ownership fee is charged on top of the 4% buyer sale fee, or is the whole charge, is not said in the text; art. 2(2) says a buyer who already holds the unit by attested usufruct pays only the ownership fee and is exempt from the sale fee. Late registration fine: AED 2,000 / 4,000 / 8,000 by contract value bands (<=500k / 500k-1M / >1M), item 35. Agency sale between unrelated parties: extra 2% from the agent-seller (item 24).",
+   "effective_from": "2015-11-10",
+   "effective_from_basis": "ECR 39/2015 dated 10 Nov 2015, in force from issue (art. 2); ECR 30/2022 from 1 Nov 2022",
+   "effective_to": null,
+   "law": "ECR No. (29) of 2010 (Executive Regulation of Law 5/2010) fee table as replaced by ECR No. (39) of 2015; ECR No. (30) of 2022 art. 2",
+   "article": "ECR 39/2015 table item 1 (sale); ECR 30/2022 art. 2",
+   "sources": [
+    {
+     "id": "shj_ecr39_2015",
+     "where": "attached fee table, item 1 'البيع'",
+     "quote_ar": "4% من قيمة العقار إذا كان المشتري من غير مواطني الدولة أو دول مجلس التعاون الخليجي + 500 درهم رسوم إصدار سند ملكية."
+    },
+    {
+     "id": "shj_ecr30_2022",
+     "where": "Article 2(1)",
+     "quote_ar": "يُستوفى رسم تمليك العقار لغير المواطنين والخليجيين بنسبة (2%) من قيمة عقد البيع."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "The gazette page of ECR 39/2015 carries a wrong table caption ('Table 3 attached to ECR 36/2015 on violations and fines of hotel establishments and car rental offices') above the real estate fee rows: a gazette labelling error. ECR 52/2026 (6 Oct 2026) amends ECR 29/2010 but only art. 17 (capacity of parties), not fees. The SRERD site, which may carry a current fee list, blocks scripts. Later fee changes between 2015 and today were searched on og.shj.ae and the Executive Council legislation list (2024-2026) and none was found, but the gazette search engine was not queried exhaustively."
+  },
+  {
+   "id": "sharjah.fee.mortgage_registration",
+   "topic": "fee.mortgage_registration",
+   "status": "current",
+   "summary_en": "0.05% of the mortgage amount plus AED 500; release AED 1,000",
+   "summary_ar": "0.05% من قيمة الرهن و500 درهم؛ وفك الرهن 1,000 درهم",
+   "value": {
+    "pct_of_mortgage_value": 0.05,
+    "title_fee_aed": 500,
+    "release_aed": 1000,
+    "release_cap_aed": 100000
+   },
+   "unit": "% of mortgage amount; AED",
+   "formula": "0.05% of mortgage value + AED 500 deed; increase of mortgage 0.05% of the increase + AED 500; release AED 1,000 per transaction (max AED 100,000); transfer to another lender 0.05% of property value + AED 500 if more than 3/4 of the term has passed (treated as new mortgage), else AED 5,000",
+   "conditions": "Mortgagee must be a bank or licensed finance entity, a housing-support body, or an employer lending to staff (ECR 29/2022 art. 4). Fee rates from the ECR 39/2015 table; ECR 29/2022 refers to 'prescribed fees' without amounts.",
+   "effective_from": "2015-11-10",
+   "effective_from_basis": "ECR 39/2015 in force from issue",
+   "effective_to": null,
+   "law": "ECR No. (39) of 2015 fee table; ECR No. (29) of 2022 on insurance mortgage (الرهن التأميني) of real estate",
+   "article": "ECR 39/2015 table items 3, 4, 26, 27; ECR 29/2022 art. 4",
+   "sources": [
+    {
+     "id": "shj_ecr39_2015",
+     "where": "attached fee table, item 3 'الرهن'",
+     "quote_ar": "05% من قيمة الرهن"
+    },
+    {
+     "id": "shj_ecr29_2022",
+     "where": "Article 4",
+     "quote_ar": "أن يكون المرتهن مصرفاً أو جهة تمويل مرخصة لمزاولة نشاط التمويل في الدولة أو أحد جهات الدعم السكني في الدولة أو المؤسسات التي تمنح قروضاً للعاملين لديها."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "Same caveat as fee.sale_registration on possible later fee changes; '0.05%' as printed (the table writes 0,05% for item 27)."
+  },
+  {
+   "id": "sharjah.rent.increase.before",
+   "topic": "rent.increase",
+   "status": "replaced",
+   "summary_en": "No rise for any reason for 3 years from signing, then 2 years between rises, up to the market rent",
+   "summary_ar": "لا زيادة لأي سبب قبل 3 سنوات من التوقيع، ثم سنتان بين كل زيادة، وبحد أجرة المثل",
+   "value": {
+    "freeze_years_from_signing": 3,
+    "between_increases_years": 2,
+    "after_freeze": "market rent (قيمة المثل)"
+   },
+   "conditions": "no increase 'for any reason' before 3 years from signing; no agreement exception in the text",
+   "effective_from": "2007-06-05",
+   "effective_to": "2024-09-19",
+   "replaced_by": "sharjah.rent.increase",
+   "law": "Law No. (2) of 2007 (repealed by Law 5/2024 art. 23)",
+   "article": "Article 13",
+   "sources": [
+    {
+     "id": "shj_law2_2007",
+     "where": "Article 13(a)",
+     "quote_ar": "لا يجوز للمؤجر - ولأي سبب من الأسباب - زيادة بدل الإيجار المتفق عليه قبل انقضاء ثلاث سنوات من تاريخ توقيع عقد الإيجار."
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "gazette page shows the original 2007 text; any later amendments of Law 2/2007 were not checked"
+  },
+  {
+   "id": "sharjah.rent.increase",
+   "topic": "rent.increase",
+   "status": "current",
+   "summary_en": "No rise for 3 years from the start of the tenancy unless both agree; after that the rent may go up to the market rent of similar property",
+   "summary_ar": "لا زيادة قبل 3 سنوات من بداية العلاقة الإيجارية إلا باتفاق الطرفين؛ وبعدها يجوز رفعها إلى أجرة المثل",
+   "value": {
+    "freeze_years_from_start_of_tenancy": 3,
+    "after_agreed_early_increase_freeze_years": 2,
+    "after_freeze": "increase to the market rent of similar property (أجرة المثل)"
+   },
+   "unit": "years",
+   "formula": "no increase before 3 years from the start of the tenancy relationship unless the parties agree; if the tenant accepts an increase within the 3 years, no further increase until 2 years after it; afterwards the rent may be raised to the 'rent of the like', set by the Rental Disputes Centre on dispute using ECR 43/2024 art. 6 criteria",
+   "conditions": "All leases under Law 5/2024 (residential, commercial, industrial, professional); free zones with their own rent tribunals, hotel units, employer-provided free housing, agricultural land and government-granted housing excluded (art. 2). The Executive Council may change the periods (art. 16(3)). New owner cannot raise rent except under the law (art. 17). No percentage cap or rent index found.",
+   "effective_from": "2024-09-19",
+   "effective_from_basis": "Law 5/2024 dated 19 Sep 2024, in force from issue (art. 24)",
+   "effective_to": null,
+   "law": "Law No. (5) of 2024 on Leasing of Real Estate in the Emirate of Sharjah; ECR No. (43) of 2024 (Executive Regulation)",
+   "article": "Law 5/2024 art. 16; ECR 43/2024 art. 6",
+   "sources": [
+    {
+     "id": "shj_law5_2024",
+     "where": "Article 16(1)",
+     "quote_ar": "لا يجوز للمؤجر زيادة بدل الإيجار المتفق عليه قبل انقضاء (3) سنوات من تاريخ بداية العلاقة الإيجارية، ما لم يتفق أطراف عقد الإيجار على غير ذلك، وفي حال قبِل المستأجر بزيادة بدل الإيجار قبل انقضاء الثلاث سنوات، فلا يجوز للمؤجر زيادتها مرة"
+    },
+    {
+     "id": "shj_ecr43_2024",
+     "where": "Article 6",
+     "quote_ar": "أن يكون القياس لتحديد أجرة المثل على عين مماثلة للعين المؤجرة."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "ECR 43/2024 art. 8(2)-(3): leases made before the law apply its rules once the art. 16 protection period ends. Official English text not found."
+  },
+  {
+   "id": "sharjah.rent.change_notice",
+   "topic": "rent.change_notice",
+   "status": "gap",
+   "summary_en": "Not found in an official source: the 2024 lease law and its regulation set no notice period for changing rent at renewal",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: لا يحدد قانون الإيجار لسنة 2024 ولائحته مدة إخطار لتعديل الأجرة عند التجديد",
+   "value": null,
+   "unit": "days",
+   "conditions": "Neither Law 5/2024 nor its Executive Regulation (ECR 43/2024) sets a notice period for a landlord to change rent or terms at renewal; Law 5/2024 only defines how notices (الإخطار) may be served (notary, registered mail, e-mail, SMS, etc., art. 1). The repealed Law 2/2007 had no such period either (checked arts. 12-16).",
+   "effective_from": null,
+   "effective_to": null,
+   "law": "Law No. (5) of 2024; ECR No. (43) of 2024",
+   "sources": [
+    {
+     "id": "shj_law5_2024",
+     "where": "Article 1, definition of الإخطار",
+     "quote_ar": "كافة المراسلات بين طرفي عقد الإيجار طبقاً لأحكام هذا القانون ولائحته التنفيذية، ويجوز أن يتم عن طريق الكاتب العدل أو البريد المسجل بعلم الوصول أو البريد الالكتروني أو الرسائل النصية الهاتفية أو ما يقوم مقامها من وسائل التقنية الحديثة"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "not found in an official source: no specific renewal-change notice in the law or regulation (unlike Dubai's 90 days). A contract term may set one. Federal Civil Transactions law not checked."
+  },
+  {
+   "id": "sharjah.rent.eviction_notice.before",
+   "topic": "rent.eviction_notice",
+   "status": "replaced",
+   "summary_en": "3-year protection from the contract date for all uses; own use or demolition with 3 months' notice",
+   "summary_ar": "حماية 3 سنوات من تاريخ العقد لكل الاستعمالات؛ وللاستعمال الشخصي أو الهدم إخطار 3 أشهر",
+   "value": {
+    "protection_period_years": 3,
+    "own_use_or_demolition_notice_months": 3,
+    "non_payment_days": "15 residential / 30 commercial",
+    "breach_cure_days": 15
+   },
+   "conditions": "3-year protection from the date of the contract for all uses; own use by landlord or adult children only",
+   "effective_from": "2007-06-05",
+   "effective_to": "2024-09-19",
+   "replaced_by": "sharjah.rent.eviction_notice",
+   "law": "Law No. (2) of 2007",
+   "article": "Article 12",
+   "sources": [
+    {
+     "id": "shj_law2_2007",
+     "where": "Article 12, paragraph (a) after item 6",
+     "quote_ar": "إخطار المستأجر بالإخلاء خلال مدة لا تقل عن ثلاثة أشهر سابقة على التاريخ المحدد لإنهاء عقد الإيجار."
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "sharjah"
+  },
+  {
+   "id": "sharjah.rent.eviction_notice",
+   "topic": "rent.eviction_notice",
+   "status": "current",
+   "summary_en": "First 3 years (residential) or 5 (other uses) only on listed grounds; own use or demolition needs at least 3 months' notice",
+   "summary_ar": "خلال أول 3 سنوات (سكني) أو 5 (غير سكني) لا إخلاء إلا لأسباب محددة؛ وللاستعمال الشخصي أو الهدم إخطار لا يقل عن 3 أشهر",
+   "value": {
+    "protection_period_years_residential": 3,
+    "protection_period_years_commercial_industrial_professional": 5,
+    "own_use_notice_months": 3,
+    "demolition_rebuild_major_maintenance_notice_months": 3,
+    "non_payment_days": 15,
+    "breach_cure_days": 30
+   },
+   "unit": "years / months / days",
+   "conditions": "Before 3 years (residential) or 5 years (commercial, industrial, professional) from the start of the tenancy the landlord may seek eviction only on listed grounds: unpaid rent 15 days after due; breach not cured 30 days after notice; unlawful assignment/sublease; misuse; demolition, rebuilding or comprehensive maintenance (licences + notice >= 3 months, no re-letting until works are done, ECR 43/2024 art. 4); own residential use by landlord or adult first-degree relative (no other suitable home in the municipality, notice >= 3 months before the eviction date, occupy within 2 months for at least 1 year). Tenant can claim damages if conditions are breached. The law does not state a notice for ending a lease once the protection period has passed; sale of the property does not end the lease (art. 17).",
+   "effective_from": "2024-09-19",
+   "effective_from_basis": "Law 5/2024 in force from issue (art. 24); ECR 43/2024 dated 26 Nov 2024",
+   "effective_to": null,
+   "law": "Law No. (5) of 2024; ECR No. (43) of 2024",
+   "article": "Law 5/2024 art. 13; ECR 43/2024 art. 4",
+   "sources": [
+    {
+     "id": "shj_law5_2024",
+     "where": "Article 13 (opening)",
+     "quote_ar": "لا يجوز للمؤجر أن يطلب إخلاء المستأجر للعين المؤجرة قبل انقضاء (3) سنوات من تاريخ بداية العلاقة الإيجارية لغرض الاستخدام السكني و (5) سنوات لأغراض الاستخدام التجاري أو الصناعي أو المهني، إلا إذا توافر أحد الأسباب الآتية:"
+    },
+    {
+     "id": "shj_ecr43_2024",
+     "where": "Article 4(2)",
+     "quote_ar": "إخطار المستأجر بطلب الإخلاء خلال مدة لا تقل عن (3) أشهر عن الموعد المُحدد للإخلاء."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "Tenant early termination: only on proof of exceptional unforeseen circumstances, Centre decides, compensation at least 30% of rent for the remaining term unless agreed otherwise (art. 19)."
+  },
+  {
+   "id": "sharjah.rent.registration.before",
+   "topic": "rent.registration",
+   "status": "replaced",
+   "summary_en": "Attestation fee 2% of annual rent, min AED 200 for residential leases (2007 fee resolution)",
+   "summary_ar": "رسم التصديق 2% من الأجرة السنوية بحد أدنى 200 درهم للسكني (قرار رسوم 2007)",
+   "value": {
+    "fee": "2% of annual rent, min AED 200 (residential and renewals); investment 1%, min AED 500",
+    "fine": "three times the attestation fee",
+    "deadline_days": 15,
+    "who": "landlord unless agreed otherwise"
+   },
+   "effective_from": "2007-07-10",
+   "effective_to": null,
+   "replaced_by": "sharjah.rent.registration",
+   "law": "ECR No. (14) of 2007 fee table; Law No. (2) of 2007 art. 3",
+   "sources": [
+    {
+     "id": "shj_ecr14_2007",
+     "where": "fee table item 1",
+     "quote_ar": "2% من بدل الإيجار السنوي بحد أدنى 200 درهم"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "date the 2% was raised to 4% not found; a municipality news item of 16 Nov 2020 says the residential fee was cut from 4% to 2% until 31 Mar 2021 (temporary COVID relief), so 4% applied before Nov 2020"
+  },
+  {
+   "id": "sharjah.rent.registration",
+   "topic": "rent.registration",
+   "status": "current",
+   "summary_en": "Landlord attests the lease at the municipality within 15 days; residential fee 4% of annual rent, min AED 500 (municipality page)",
+   "summary_ar": "يصدق المؤجر العقد لدى البلدية خلال 15 يوماً؛ والرسم للسكني 4% من الأجرة السنوية بحد أدنى 500 درهم (صفحة البلدية)",
+   "value": {
+    "who": "landlord",
+    "deadline_days": 15,
+    "registrar": "the municipality where the property lies (or entities it authorises)",
+    "fee_residential": "4% of annual rent, min AED 500",
+    "fee_commercial": "5% of annual rent, min AED 500",
+    "fee_investment": "3% of annual rent, min AED 1,000",
+    "extra": "AED 100 per extra year of a multi-year lease; AED 100 if more than one housing unit; service fee AED 150 at the municipality or AED 50 at Tas'heel centres + AED 10 scientific research + AED 10.5 collection",
+    "fine_unattested": "double the attestation fee plus the fee",
+    "system_name": null
+   },
+   "unit": "% of annual rent; AED; days",
+   "conditions": "Attestation (تصديق) of every lease and renewal within 15 days of signing; attested leases are enforceable titles for eviction for non-payment (art. 5); government bodies (except the Centre) refuse unattested leases (art. 4(5)); exempt if a party is a federal or local government body (art. 6). Fee figures are from the Sharjah CITY Municipality service directory; other municipalities of the emirate not checked. The instrument that sets the 4/5/3% rates was not located (probably the municipal fees ECR 5/2013 and its amendments, not fetched). Amnesty: ECR 53/2025 gave 50% off attestation fees and a full fine waiver for unattested leases that ended before 19 Sep 2024, 1 Nov-31 Dec 2025.",
+   "effective_from": "2024-09-19",
+   "effective_from_basis": "duty and 15-day deadline: Law 5/2024 art. 4; fine: ECR 43/2024 art. 2(4) of 26 Nov 2024; fee: service page read 2026-12-17 (no date on page)",
+   "effective_to": null,
+   "law": "Law No. (5) of 2024 art. 4; ECR No. (43) of 2024 arts. 2, 8",
+   "article": "Law 5/2024 art. 4; ECR 43/2024 art. 2(4)",
+   "sources": [
+    {
+     "id": "shj_law5_2024",
+     "where": "Article 4(1)",
+     "quote_ar": "يلتزم المؤجر بتصديق عقد الإيجار أو أي تجديد لمدته ودفع الرسوم المستحقة لدى البلدية أو الجهات التي تفوّضها خلال ( 15 ) يوم من تاريخ تحريره."
+    },
+    {
+     "id": "shj_ecr43_2024",
+     "where": "Article 2(4)",
+     "quote_ar": "في حال عدم تصديق عقد الإيجار وأي تجديد له لدى البلدية أو الجهات التي تُفوّضها، تُفرض غرامة إدارية على المؤجر تُعادل قيمتها ضعف قيمة رسم تصديق عقد الإيجار بالإضافة إلى رسوم التصديق المستحقة."
+    },
+    {
+     "id": "shj_mun_lease_service",
+     "where": "Fees tab (Arabic, culture cookie ar-AE)",
+     "quote_ar": "4% من قيمة الإيجار السنوي بحد أدنى 500 درهم للعقود السكنية"
+    },
+    {
+     "id": "shj_mun_lease_service",
+     "where": "Fees tab (English default)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "The English version of the same service page drops the residential percentage ('From the annual rent value of a minimum of 500 dirhams for residential contracts'); Arabic shows 4%. No branded system name (like Ejari/Tawtheeq) found in official texts."
+  },
+  {
+   "id": "sharjah.body.register",
+   "topic": "body.register",
+   "status": "current",
+   "summary_en": "Sharjah Real Estate Registration Department",
+   "summary_ar": "دائرة التسجيل العقاري في الشارقة",
+   "value": {
+    "name_en": "Sharjah Real Estate Registration Department",
+    "name_ar": "دائرة التسجيل العقاري",
+    "website": "https://www.shjrerd.gov.ae"
+   },
+   "conditions": "Established by Amiri Decree No. (29) of 2008; registers ownership, usufruct and mortgages under Law 5/2010; unregistered dispositions do not create real rights (Law 5/2010).",
+   "effective_from": null,
+   "effective_to": null,
+   "law": "Law No. (5) of 2010 on Real Estate Registration; Amiri Decree No. (29) of 2008",
+   "article": "Law 5/2010 art. 1 (definitions)",
+   "sources": [
+    {
+     "id": "shj_law5_2010",
+     "where": "Article 1, definition",
+     "quote_ar": "الدائرة: دائرة التسجيل العقاري ومكاتبها الفرعية."
+    },
+    {
+     "id": "shj_uae_portal_buying",
+     "where": "Buying property in Sharjah"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "Website domain taken from u.ae links; shjrerd.gov.ae answers scripts with a WAF block page, so its content was not read."
+  },
+  {
+   "id": "sharjah.body.disputes.before",
+   "topic": "body.disputes",
+   "status": "replaced",
+   "summary_en": "Rental disputes settlement committees and appeal committees",
+   "summary_ar": "لجان فض المنازعات الإيجارية ولجان الاستئناف",
+   "value": "Rental Disputes Settlement Committees (لجان فض المنازعات الإيجارية) and Appeal Committees",
+   "effective_from": null,
+   "effective_to": "2024-09-19",
+   "replaced_by": "sharjah.body.disputes",
+   "law": "Law No. (2) of 2007, part 8",
+   "sources": [
+    {
+     "id": "shj_law2_2007",
+     "where": "Part 8, committees",
+     "quote_ar": "تنشأ لجنة أو أكثر تسمى لجنة فض المنازعات الإيجارية تشكل برئاسة قاض يندبه وزير العدل وعضوية اثنين من ذوي الخبرة والاختصاص في أي من المجالات القانونية أو الهندسية أو المحاسبية أو رجال الأعمال أو الاقتصاد أو كبار الإداريين ويصدر بتسميتهم قرار"
+    }
+   ],
+   "checked": "2026-12-17",
+   "level": "emirate",
+   "emirate": "sharjah"
+  },
+  {
+   "id": "sharjah.body.disputes",
+   "topic": "body.disputes",
+   "status": "current",
+   "summary_en": "Rental Disputes Centre, part of Sharjah City Municipality (since September 2024)",
+   "summary_ar": "مركز المنازعات الإيجارية التابع لبلدية مدينة الشارقة (منذ سبتمبر 2024)",
+   "value": {
+    "name_en": "Rental Disputes Centre in the Emirate of Sharjah (our translation)",
+    "name_ar": "مركز المنازعات الإيجارية في إمارة الشارقة",
+    "website": null,
+    "affiliation": "Sharjah City Municipality"
+   },
+   "conditions": "Judicial centre with legal personality, part of Sharjah City Municipality; hears disputes arising from leases, bounced cheques, compensation and related brokerage, including in free zones without their own rent tribunals; has first-instance and appeal circuits and enforcement (Law 6/2024 art. 6; ECR 40/2024). It took over all cases pending before the former Rental Disputes Settlement Committees.",
+   "effective_from": "2024-09-19",
+   "effective_from_basis": "Law 6/2024 dated 19 Sep 2024, in force from issue",
+   "effective_to": null,
+   "law": "Law No. (6) of 2024 on Establishing and Regulating the Rental Disputes Centre in the Emirate of Sharjah",
+   "article": "Articles 2, 5",
+   "sources": [
+    {
+     "id": "shj_law6_2024",
+     "where": "Article 2",
+     "quote_ar": "يتمتع بالشخصية الاعتبارية والأهلية القانونية اللازمة لتحقيق أهدافه ومباشرة اختصاصاته، ويتبع بلدية مدينة الشارقة."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "sharjah",
+   "note": "Name differs slightly between instruments: Law 5/2024 art. 1 defines 'مركز فض المنازعات الإيجارية', Law 6/2024 and ECR 43/2024 use 'مركز المنازعات الإيجارية'. Own website not identified on an official source."
+  },
+  {
+   "id": "ajman.own.foreigners",
+   "topic": "own.foreigners",
+   "status": "current",
+   "summary_en": "Nationals and those treated as such anywhere; others only in areas set by Amiri Decree; leases up to 99 years, usufruct up to 50",
+   "summary_ar": "المواطنون ومن في حكمهم في كل مكان؛ وغيرهم في المناطق المحددة بمرسوم أميري فقط؛ والإيجار الطويل حتى 99 عاماً والانتفاع حتى 50",
+   "value": {
+    "general_rule": "Ownership of real property in Ajman is limited to UAE nationals and those treated as such, companies wholly owned by them, and public joint-stock companies.",
+    "non_nationals": "May own only in areas, and for a period, set by an Amiri Decree of the Ruler (the investment / real estate development areas). Law 3/2023 recites Amiri Decree No. 3 of 2022 on determining real estate development areas and lands, and its amendments; that decree was not found on an official site, so the list of areas is not given here.",
+    "rights": {
+     "long_lease_max_years": 99,
+     "usufruct_max_years": 50,
+     "usufruct_note": "unless the instrument creating it says otherwise",
+     "musataha_max_years": 50,
+     "disposal": "Holder of a long lease, usufruct or musataha of more than 10 years may dispose of it, including mortgaging it, without the owner's consent, unless agreed otherwise (Art. 21)."
+    },
+    "title_documents": "Unit ownership certificate (شهادة ملكية وحدة عقارية) issued for completed units in real estate development areas."
+   },
+   "conditions": "Applies to property in the emirate including free zones (Art. 2). GCC nationals are not named in Art. 4 (contrast the fee table, which treats GCC nationals like UAE nationals).",
+   "effective_from": "2023-11-17",
+   "effective_from_basis": "Art. 43: in force 30 days after issue; issued 18 Oct 2023 (signature line); published in Ajman Official Gazette No. 10/2023 on 01.11.2023",
+   "effective_to": null,
+   "law": "Ajman Law No. (3) of 2023 on Real Estate Registration in the Emirate of Ajman",
+   "article": "Art. 4 (ownership), Art. 18-21 (long lease, usufruct, musataha)",
+   "sources": [
+    {
+     "id": "ajm_law3_2023",
+     "where": "page 4, Art. 4; page 8, Arts. 18-21",
+     "quote_ar": "يقتصر حق تملك العقارات في الإمارة على المواطنين ومن في حكمهم وعلى الشركات المملوكة لهم بالكامل وكذلك على الشركات المساهمة العامة."
+    },
+    {
+     "id": "ajm_gazette_2023_10",
+     "where": "index + Art. 43"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ajman",
+   "note": "PDF is a scan; years (99/50/50) read from the page image, OCR garbles them. Article 18 number inferred from sequence (heading on previous page). List of non-national areas: gap (Decree 3/2022 not found on ajmanlegal.gov.ae or ajmanre.gov.ae).",
+   "replaced_note": "Amiri Decree No. 7 of 2008 on acquiring and registering land ownership in Ajman; Amiri Decree No. 8 of 2008 on jointly owned property repealed by Law 3/2023 Art. 40(a); old texts not fetched"
+  },
+  {
+   "id": "ajman.fee.sale_registration",
+   "topic": "fee.sale_registration",
+   "status": "current",
+   "summary_en": "2% (UAE/GCC buyer, min AED 2,500) or 3% of the valuation paid by a non-national buyer (min AED 3,000) plus an ownership fee",
+   "summary_ar": "2% (مشتري مواطن أو خليجي، بحد أدنى 2,500 درهم) أو 3% من التقييم يتحملها المشتري غير المواطن (بحد أدنى 3,000) مع رسوم التمليك",
+   "value": {
+    "uae_gcc_buyer_pct": 2,
+    "uae_gcc_min_aed": 2500,
+    "non_national_buyer_pct": 3,
+    "non_national_min_aed": 3000,
+    "non_national_extra": "plus \"Tamleek\" (ownership) fees (رسوم التمليك)",
+    "base": "value of the sale (GCC) / valuation of the property (non-national) as worded in the table",
+    "warehouse_sale": "no fee if conditions met (industrial area, land ≤600 m², building ≥80% of plot, buyer UAE/GCC national)",
+    "govt_housing_programme": 2000
+   },
+   "unit": "percent of value; AED minimum",
+   "formula": "mixed nationalities: 2% on the UAE/GCC owners' share (min 2,500) + 3% on the other owners' share (min 3,000)",
+   "conditions": "Item 1 of Table 1: sale of real estate other than warehouses. Payer: the table says the 3% is borne by the buyer; the ARRA service page says \"ownership fees to be borne by the buyer\". The table does not set a separate seller share for item 1; the service page lists \"Seller's Fee - 1\" without explanation. Unit sales in development projects (item ~66 \"تسجيل بيع وحدة عقارية\") carry 2% of the unit valuation on the buyer, min 2,500 per OCR; not verified on the page image.",
+   "effective_from": "2025-07-28",
+   "effective_from_basis": "Art. 4: in force 60 days after issue; issued 29 May 2025 (signature line). Computed date.",
+   "effective_to": null,
+   "law": "Amiri Decision No. (9) of 2025 on service fees, violations and fines applied by the Department of Land and Real Estate Regulation in Ajman",
+   "article": "Table 1, items 1-3",
+   "sources": [
+    {
+     "id": "ajm_decision9_2025",
+     "where": "page 3, Table 1 item 1"
+    },
+    {
+     "id": "ajm_arra_sale_service",
+     "where": "Service fees"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ajman",
+   "note": "Tamleek fee amount is not in the table; the service page says non-resident land ownership fee depends on land area and use, minimum AED 10,000, via a scripted calculator (not read). Decision signed by the Crown Prince (Ammar bin Humaid).",
+   "replaced_note": "Amiri Decree No. (1) of 2017 on ARRA service fees and fines repealed by Amiri Decree No. 1 of 2025 (recited in Decision 9/2025); old values not fetched"
+  },
+  {
+   "id": "ajman.fee.mortgage_registration",
+   "topic": "fee.mortgage_registration",
+   "status": "current",
+   "summary_en": "0.5% of the mortgage value, min AED 1,000",
+   "summary_ar": "0.5% من قيمة الرهن بحد أدنى 1,000 درهم",
+   "value": {
+    "pct": 0.5,
+    "min_aed": 1000,
+    "base": "mortgage value"
+   },
+   "unit": "percent; AED minimum",
+   "conditions": "Item 44: registration of mortgage of a property or unit. Increase of mortgage amount: 0.5% of the increase, min 1,000 (item 46); extension of term 500 (item 45); transfer between financiers 1,000 (item 48).",
+   "effective_from": "2025-07-28",
+   "effective_from_basis": "as fee.sale_registration",
+   "effective_to": null,
+   "law": "Amiri Decision No. (9) of 2025",
+   "article": "Table 1, items 44-49",
+   "sources": [
+    {
+     "id": "ajm_decision9_2025",
+     "where": "page 6, Table 1 item 44",
+     "quote_ar": "من قيمة الرهن وبحد أدني 1000 درهم"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ajman",
+   "note": "Payer not stated for item 44."
+  },
+  {
+   "id": "ajman.rent.increase",
+   "topic": "rent.increase",
+   "status": "current",
+   "summary_en": "No rise in the first 3 years; then up to 20% with notice; more than 20% only through the disputes body",
+   "summary_ar": "لا زيادة في أول 3 سنوات؛ ثم حتى 20% بإخطار؛ وما زاد على 20% عن طريق جهة فض المنازعات فقط",
+   "value": {
+    "freeze_years": 3,
+    "cap_pct": 20,
+    "above_cap": "only via the disputes body, after at least 1 year, with proof of costly improvements or market/cost rises, and 3 months' written notice"
+   },
+   "unit": "years; percent of current rent",
+   "formula": "No increase until 3 full years from the start of the lease or from the last increase (whichever later); after that, up to 20% of the current rent with 2 months' written notice before the end of the lease.",
+   "conditions": "Residential, commercial, industrial and professional leases covered by the decree; excludes e.g. agricultural land, guard housing, leases of 8+ years for investment building (Art. 3(2)).",
+   "effective_from": "2017-01-15",
+   "effective_from_basis": "Art. 1 of the decree: in force from 15 January 2017; issued 12 Jan 2017",
+   "effective_to": null,
+   "law": "Amiri Decree No. (2) of 2017 issuing the Real Estate Rent Law in the Emirate of Ajman",
+   "article": "Art. 6(6), 6(7), 6(8)",
+   "sources": [
+    {
+     "id": "ajm_decree2_2017",
+     "where": "page 8, Art. 6(6)-(8)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ajman",
+   "note": "Settles the conflicting secondary claims: the current instrument is Amiri Decree 2/2017 (3-year freeze, then max 20%, 2 months' notice). The \"Law 2/2008, 10%, 90 days\" claim matches no instrument found on official sites. Law 1/2026 repealed only Arts. 15-19 (disputes committee) of Decree 2/2017; Art. 6 still stands as far as found. Cross-references inside Art. 6 are misnumbered in the official text (e.g. \"المادة (٦٦)\" for 6(6)).",
+   "replaced_note": "Amiri Decree No. (3) of 2009 issuing the amended Real Estate Rent Law of Ajman, amended by Amiri Decrees No. 8 of 2014 and No. 3 of 2016 repealed by Decree 2/2017 Art. 22; its rent-increase rule was not read (text not fetched)"
+  },
+  {
+   "id": "ajman.rent.change_notice",
+   "topic": "rent.change_notice",
+   "status": "current",
+   "summary_en": "Written notice at least 2 months before the lease ends (3 months for a rise above 20%)",
+   "summary_ar": "إخطار خطي قبل شهرين على الأقل من نهاية العقد (3 أشهر للزيادة فوق 20%)",
+   "value": {
+    "increase_within_cap_months": 2,
+    "increase_above_cap_months": 3,
+    "tenant_objection_days": 7
+   },
+   "unit": "months before end of lease; days",
+   "conditions": "Up to 20%: written notice delivered at least 2 months before the end of the current lease. Above 20% via the disputes body: written notice 3 months before the end of the lease; tenant may object in writing within 7 days and must file a claim.",
+   "effective_from": "2017-01-15",
+   "effective_from_basis": "Art. 1",
+   "effective_to": null,
+   "law": "Amiri Decree No. (2) of 2017",
+   "article": "Art. 6(7), 6(8)(c)",
+   "sources": [
+    {
+     "id": "ajm_decree2_2017",
+     "where": "page 8, Art. 6(7) clause (1)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ajman",
+   "note": "Notice for changing other terms not found as a separate rule; Art. 12(1)(a) lets the landlord seek eviction if the tenant refuses to sign the new contract offered in the last month, unless the refusal is due to an unlawful increase."
+  },
+  {
+   "id": "ajman.rent.eviction_notice",
+   "topic": "rent.eviction_notice",
+   "status": "current",
+   "summary_en": "Own or family use, demolition or major renovation: written notice at least 3 months before filing",
+   "summary_ar": "للاستعمال الشخصي أو العائلي أو الهدم أو التجديد الجوهري: إخطار خطي قبل 3 أشهر على الأقل من رفع الدعوى",
+   "value": {
+    "owner_or_family_use_months": 3,
+    "demolition_or_major_renovation_months": 3,
+    "government_public_interest_months": 3
+   },
+   "unit": "months",
+   "conditions": "Even at the end of the lease, eviction only on listed grounds. Owner/relative (1st and 2nd degree) use: written notice at least 3 months before filing the claim. Demolition (unsafe/end of life) or major renovation/change of use: Municipality certificate + permit and 3 months' written notice from the permit date, plus an undertaking under Art. 13. Government-owned property for public interest: written notice of not less than 3 months. Other grounds: non-payment within 2 weeks of due date; breach not cured within 3 weeks of written demand; damage; vacant 4 months; illegal use; unauthorised sublet.",
+   "effective_from": "2017-01-15",
+   "effective_from_basis": "Art. 1",
+   "effective_to": null,
+   "law": "Amiri Decree No. (2) of 2017",
+   "article": "Art. 12(1)(a)-(i)",
+   "sources": [
+    {
+     "id": "ajm_decree2_2017",
+     "where": "pages 13-15, Art. 12"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "ajman",
+   "note": "Read from the PDF text layer, which scrambles word order across lines; numbers checked in context but not on the page image. No quote copied for that reason. Sale of the property is not an eviction ground; Art. 5(4) says a new owner may not evict or raise rent except under the decree."
+  },
+  {
+   "id": "ajman.rent.registration",
+   "topic": "rent.registration",
+   "status": "current",
+   "summary_en": "Lease attested at Ajman Municipality within 21 days; residential: free for nationals, 2% of rent for expats, min AED 400",
+   "summary_ar": "يصدق العقد لدى بلدية عجمان خلال 21 يوماً؛ السكني مجاني للمواطنين و2% من الأجرة للوافدين بحد أدنى 400 درهم",
+   "value": {
+    "system": "Ajman Municipality lease attestation (تصديق عقد الإيجار)",
+    "who": "landlord (or ensure the tenant does it)",
+    "deadline_days": 21,
+    "fee": "residential: free for UAE nationals; 2% of the rent value for expatriates, minimum AED 400 (service page)",
+    "penalty": "3x the attestation fee for an unattested lease; 4x if no written lease (Decision 2/2026 Table 2)",
+    "renewal": "each renewal is a new contract to be attested"
+   },
+   "conditions": "Lease must be on the Municipality form. Fee from the Municipality service page for residential leases; commercial/investment/warehouse leases have separate service pages (not read).",
+   "effective_from": "2017-01-15",
+   "effective_from_basis": "Art. 1 of Decree 2/2017 for the duty; fee page has no date",
+   "effective_to": null,
+   "law": "Amiri Decree No. (2) of 2017, Art. 4(1); Amiri Decision No. (2) of 2026, Table 2",
+   "article": "Art. 4(1)",
+   "sources": [
+    {
+     "id": "ajm_decree2_2017",
+     "where": "page 5, Art. 4(1)"
+    },
+    {
+     "id": "ajm_mun_lease_service",
+     "where": "الرسوم",
+     "quote_ar": "رسوم تصديق عقد السكن: مجانًا للمواطنين، و 2% من القيمة الإيجارية للوحدة العقارية للوافدين، وفقًا للحاسبة الإيجارية، وبحد أدنى 400 درهم"
+    },
+    {
+     "id": "ajm_decision2_2026",
+     "where": "page 9, Table 2 items 1-2"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ajman",
+   "note": "The instrument fixing the attestation fee (fee regulation under Decree 2/2017 Art. 21(b)) was not found; fee is from the service page only. \"2% of rent value\" — whether annual rent is meant is not said."
+  },
+  {
+   "id": "ajman.body.register",
+   "topic": "body.register",
+   "status": "current",
+   "summary_en": "Department of Land and Real Estate Regulation, Ajman (ARRA)",
+   "summary_ar": "دائرة الأراضي والتنظيم العقاري في عجمان",
+   "value": {
+    "name_en": "Department of Land and Real Estate Regulation, Ajman (ARRA)",
+    "name_ar": "دائرة الأراضي والتنظيم العقاري في عجمان",
+    "website": "https://ajmanre.gov.ae/"
+   },
+   "conditions": "Keeps the real estate register (السجل العقاري) under Law 3/2023; established by Amiri Decree No. 7 of 2017 (recited).",
+   "effective_from": null,
+   "effective_from_basis": "not determined",
+   "effective_to": null,
+   "law": "Law No. (3) of 2023, definitions; Amiri Decree No. (7) of 2017 (not fetched)",
+   "article": "Art. 1 definitions",
+   "sources": [
+    {
+     "id": "ajm_law3_2023",
+     "where": "page 2, definitions (الدائرة)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ajman"
+  },
+  {
+   "id": "ajman.body.disputes",
+   "topic": "body.disputes",
+   "status": "current",
+   "summary_en": "Rental Disputes Settlement Centre, since 1 February 2026",
+   "summary_ar": "مركز فض المنازعات الإيجارية، منذ 1 فبراير 2026",
+   "value": {
+    "name_en": "Rental Disputes Settlement Centre in the Emirate of Ajman",
+    "name_ar": "مركز فض المنازعات الإيجارية في إمارة عجمان",
+    "website": null,
+    "structure": "judicial sector under the Centre head; administrative sector under the Municipality & Planning Department; first-instance and appeal rental committees"
+   },
+   "conditions": "Hears all rental claims on property in the emirate, including free zones (Art. 6). Replaces the Rental Disputes Committee under Decree 2/2017 (Art. 2(b)).",
+   "effective_from": "2026-02-01",
+   "effective_from_basis": "Law 1/2026 Art. 42: in force from 1 February 2026; issued 8 Jan 2026",
+   "effective_to": null,
+   "law": "Ajman Law No. (1) of 2026 on the Rental Disputes Settlement Centre",
+   "article": "Arts. 2, 5, 6, 41, 42",
+   "sources": [
+    {
+     "id": "ajm_law1_2026",
+     "where": "page 2, Art. 2; page 14, Arts. 41-42"
+    },
+    {
+     "id": "ajm_decision2_2026",
+     "where": "Arts. 1-6; in force 1 March 2026"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ajman",
+   "note": "No separate website for the Centre found. Fees: Decision 2/2026 (appeal deposit AED 1,000; review petition deposit AED 2,000; table of filing fees).",
+   "replaced_note": "Arts. 15-19 of Decree 2/2017 and Decision 14/2018 repealed by Law 1/2026 Art. 41"
+  },
+  {
+   "id": "umm_al_quwain.own.foreigners",
+   "topic": "own.foreigners",
+   "status": "current",
+   "summary_en": "UAE and GCC nationals own outright; others may own floors without land in investment areas, usufruct up to 99 years",
+   "summary_ar": "مواطنو الدولة والخليج يتملكون مطلقاً؛ ولغيرهم تملك الطبقات دون الأرض في المناطق الاستثمارية وحق انتفاع حتى 99 عاماً",
+   "value": {
+    "general_rule": "Ownership is limited to UAE nationals, GCC nationals, legal persons wholly owned by them, and public joint-stock companies (Art. 2).",
+    "non_nationals": "Others may own floors/units without the land (\"الطبقات دون الأرض\") in investment areas (المناطق الاستثمارية), which are set by a decision of the Ruler (Art. 1 definition, Art. 3).",
+    "rights": {
+     "usufruct_max_years": 99,
+     "musataha_max_years": 50,
+     "renewable": "by agreement for a similar period",
+     "disposal": "holder of usufruct/musataha over 10 years may dispose incl. mortgage without owner consent unless agreed otherwise"
+    },
+    "investment_areas_list": null
+   },
+   "conditions": "Law 3/2006 as amended by Law 1/2009 (which concerns grant land of nationals and excludes investment land under Decree 7/2006 from that amendment).",
+   "effective_from": "2006-05-21",
+   "effective_from_basis": "Art. 13: in force from publication in the Official Gazette; issue date 21 May 2006 (signature). Publication date not found, so this is the issue date.",
+   "effective_to": null,
+   "law": "Umm Al Quwain Law No. (3) of 2006 on Real Property, amended by Law No. (1) of 2009",
+   "article": "Arts. 1-3",
+   "sources": [
+    {
+     "id": "uaq_law3_2006",
+     "where": "page 3, Arts. 2-3",
+     "quote_ar": "لغير المواطنين ومواطني دول مجلس التعاون الخليجي حق تملك الطبقات دون الأرض في المناطق الاستثمارية ولهم ترتيب كافة الحقوق عليها."
+    },
+    {
+     "id": "uaq_law1_2009",
+     "where": "Arts. 2-4"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "umm_al_quwain",
+   "note": "Text read from the page image (scan). The posted official copy carries handwritten margin notes. No Ruler decision listing the investment areas found. Whether later UAQ legislation (after 2009) changed this is unknown: the LD site was last updated July 2017 and no UAQ legislation portal was reachable."
+  },
+  {
+   "id": "umm_al_quwain.fee.sale_registration",
+   "topic": "fee.sale_registration",
+   "status": "current",
+   "summary_en": "2% of the contract value, paid by the seller or the buyer; title deed AED 1,000 plus small fees",
+   "summary_ar": "2% من قيمة العقد يدفعها البائع أو المشتري؛ وورقة الملكية 1,000 درهم مع رسوم صغيرة",
+   "value": {
+    "pct": 2,
+    "base": "contract value",
+    "payer": "seller or buyer (decree does not split it)",
+    "extras": "sale contract registration AED 50 (item 24); title deed issue AED 1,000 + 50 registration + 10 binding (item 3)"
+   },
+   "unit": "percent of contract value",
+   "conditions": "Item 1 \"رسوم بيع اراضي و عقارات\". Art. 3(1): the sale fee is collected from the seller or the buyer. No nationality difference in the table.",
+   "effective_from": "2014-12-16",
+   "effective_from_basis": "Art. 14: in force from signature; signed 16 Dec 2014",
+   "effective_to": null,
+   "law": "Umm Al Quwain Decree No. (6) of 2014 adopting the fees of the Land and Property Department",
+   "article": "Art. 3(1); fee table item 1",
+   "sources": [
+    {
+     "id": "uaq_decree6_2014",
+     "where": "page 2 Art. 3; page 6 table item 1",
+     "quote_ar": "يُستوفى الرسم المقرر على بيع العقار من البائع او المشتري ."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "umm_al_quwain",
+   "note": "Current status unverified: no later UAQ fee instrument was found, but the LD site has not been updated since 2017. Usufruct/musataha contracts: 2% of contract value (item 2; Art. 3(2) amount garbled in OCR)."
+  },
+  {
+   "id": "umm_al_quwain.fee.mortgage_registration",
+   "topic": "fee.mortgage_registration",
+   "status": "current",
+   "summary_en": "1% of the mortgage contract value, paid by the party the right is created for",
+   "summary_ar": "1% من قيمة عقد الرهن يدفعها من تقرر الحق لصالحه",
+   "value": {
+    "pct": 1,
+    "base": "mortgage contract value",
+    "exempt": "Sheikh Zayed Housing Programme mortgages",
+    "mortgage_contract_registration_aed": 50
+   },
+   "unit": "percent",
+   "conditions": "Item 25 (1% of mortgage contract value), item 26 (exempt for Sheikh Zayed housing programme), item 27 increase 1% of the increase, renewal 500, release 500, bank-to-bank transfer 1,000. Payer: the person in whose favour the right is created (Art. 3(3)). Separate \"mortgage title\" (ملكية رهن) for nationals' granted plots under Resolution 7/2008 is charged per square foot.",
+   "effective_from": "2014-12-16",
+   "effective_from_basis": "as fee.sale_registration",
+   "effective_to": null,
+   "law": "Decree No. (6) of 2014",
+   "article": "Art. 3(3); table items 25-37",
+   "sources": [
+    {
+     "id": "uaq_decree6_2014",
+     "where": "page 7 table items 25-27"
+    },
+    {
+     "id": "uaq_decision7_2008",
+     "where": "Arts. 1-4"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "umm_al_quwain",
+   "note": "Same currency caveat as the sale fee."
+  },
+  {
+   "id": "umm_al_quwain.rent.increase",
+   "topic": "rent.increase",
+   "status": "gap",
+   "summary_en": "Not found in an official source: the tenancy law (Law 1/2006) is named but its text is not published online",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: قانون الإيجار (القانون 1 لسنة 2006) مذكور لكن نصه غير منشور على الإنترنت",
+   "value": null,
+   "effective_from": null,
+   "effective_to": null,
+   "law": "UAQ Law No. (1) of 2006 on landlords and tenants (title known from the recital of Law 3/2006; text not obtained)",
+   "sources": [
+    {
+     "id": "uaq_law3_2006",
+     "where": "page 1, recitals (names the tenancy law)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "umm_al_quwain",
+   "note": "not found in an official source. Tried: ld.uaq.ae Laws page (only 5 PDFs: brokerage law, Law 3/2006, Law 1/2009, Resolution 7/2008, Decree 6/2014; no tenancy law); uaq.ae, uaq.gov.ae, legal.uaq.ae, uaqmunicipality.ae, uaqmun.ae (no response); uaqejari.gov.ae (connection failed; firecrawl once: tunnel error); uaelegislation.gov.ae local legislation (403 to scripts); web search for the UAQ tenancy law on official domains (none). Pointers only (not sources): Law 3/2006 recites \"Law No. (1) of 2006 regulating the relationship between landlords and tenants in UAQ\"; press/indexes name amendments Law 1/2007, Law 3/2008 and Law 2/2011. Secondary claims conflict (max 10% a year with notice vs. no fixed cap); none verified."
+  },
+  {
+   "id": "umm_al_quwain.rent.change_notice",
+   "topic": "rent.change_notice",
+   "status": "gap",
+   "summary_en": "Not found in an official source: the tenancy law text is not published online",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: نص قانون الإيجار غير منشور على الإنترنت",
+   "value": null,
+   "effective_from": null,
+   "effective_to": null,
+   "law": "UAQ Law No. (1) of 2006 on landlords and tenants (title known from the recital of Law 3/2006; text not obtained)",
+   "sources": [],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "umm_al_quwain",
+   "note": "not found in an official source. Tried: ld.uaq.ae Laws page (only 5 PDFs: brokerage law, Law 3/2006, Law 1/2009, Resolution 7/2008, Decree 6/2014; no tenancy law); uaq.ae, uaq.gov.ae, legal.uaq.ae, uaqmunicipality.ae, uaqmun.ae (no response); uaqejari.gov.ae (connection failed; firecrawl once: tunnel error); uaelegislation.gov.ae local legislation (403 to scripts); web search for the UAQ tenancy law on official domains (none). Pointers only (not sources): Law 3/2006 recites \"Law No. (1) of 2006 regulating the relationship between landlords and tenants in UAQ\"; press/indexes name amendments Law 1/2007, Law 3/2008 and Law 2/2011. Secondary claims conflict (max 10% a year with notice vs. no fixed cap); none verified."
+  },
+  {
+   "id": "umm_al_quwain.rent.eviction_notice",
+   "topic": "rent.eviction_notice",
+   "status": "gap",
+   "summary_en": "Not found in an official source: the tenancy law text is not published online",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: نص قانون الإيجار غير منشور على الإنترنت",
+   "value": null,
+   "effective_from": null,
+   "effective_to": null,
+   "law": "UAQ Law No. (1) of 2006 on landlords and tenants (title known from the recital of Law 3/2006; text not obtained)",
+   "sources": [],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "umm_al_quwain",
+   "note": "not found in an official source. Tried: ld.uaq.ae Laws page (only 5 PDFs: brokerage law, Law 3/2006, Law 1/2009, Resolution 7/2008, Decree 6/2014; no tenancy law); uaq.ae, uaq.gov.ae, legal.uaq.ae, uaqmunicipality.ae, uaqmun.ae (no response); uaqejari.gov.ae (connection failed; firecrawl once: tunnel error); uaelegislation.gov.ae local legislation (403 to scripts); web search for the UAQ tenancy law on official domains (none). Pointers only (not sources): Law 3/2006 recites \"Law No. (1) of 2006 regulating the relationship between landlords and tenants in UAQ\"; press/indexes name amendments Law 1/2007, Law 3/2008 and Law 2/2011. Secondary claims conflict (max 10% a year with notice vs. no fixed cap); none verified."
+  },
+  {
+   "id": "umm_al_quwain.rent.registration",
+   "topic": "rent.registration",
+   "status": "gap",
+   "summary_en": "Not found in an official source: no reachable official page on lease registration or its fee",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: لا توجد صفحة رسمية متاحة عن تسجيل عقود الإيجار أو رسومه",
+   "value": null,
+   "effective_from": null,
+   "effective_to": null,
+   "law": "UAQ Law No. (1) of 2006 on landlords and tenants (title known from the recital of Law 3/2006; text not obtained)",
+   "sources": [],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "umm_al_quwain",
+   "note": "not found in an official source. Tried: ld.uaq.ae Laws page (only 5 PDFs: brokerage law, Law 3/2006, Law 1/2009, Resolution 7/2008, Decree 6/2014; no tenancy law); uaq.ae, uaq.gov.ae, legal.uaq.ae, uaqmunicipality.ae, uaqmun.ae (no response); uaqejari.gov.ae (connection failed; firecrawl once: tunnel error); uaelegislation.gov.ae local legislation (403 to scripts); web search for the UAQ tenancy law on official domains (none). Pointers only (not sources): Law 3/2006 recites \"Law No. (1) of 2006 regulating the relationship between landlords and tenants in UAQ\"; press/indexes name amendments Law 1/2007, Law 3/2008 and Law 2/2011. Secondary claims conflict (max 10% a year with notice vs. no fixed cap); none verified. A UAQ e-lease platform exists at uaqejari.gov.ae (name from a search result) but could not be opened."
+  },
+  {
+   "id": "umm_al_quwain.body.register",
+   "topic": "body.register",
+   "status": "current",
+   "summary_en": "Land and Property Department, Umm Al Quwain",
+   "summary_ar": "دائرة الأراضي والأملاك في أم القيوين",
+   "value": {
+    "name_en": "Land and Property Department, Umm Al Quwain",
+    "name_ar": "دائرة الأراضي والأملاك",
+    "website": "https://ld.uaq.ae/"
+   },
+   "conditions": "Keeps the real estate register (Decree 6/2014 definitions; Law 3/2006 Art. 1 \"الدائرة\"). Established by Amiri Decree No. 1 of 2001 (recited in Decree 6/2014).",
+   "effective_from": null,
+   "effective_from_basis": "not determined",
+   "effective_to": null,
+   "law": "Law No. (3) of 2006 Art. 1; Decree No. (6) of 2014 recitals",
+   "article": "Art. 1",
+   "sources": [
+    {
+     "id": "uaq_decree6_2014",
+     "where": "page 1 recitals and definitions"
+    },
+    {
+     "id": "uaq_ld_home",
+     "where": "header"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "umm_al_quwain",
+   "note": "English names vary: \"Land and Property Department\" (u.ae), \"Lands and Property Department\" (fee table letterhead). Contact e-mail on the site uses the domain ld.uaqgov.ae."
+  },
+  {
+   "id": "umm_al_quwain.body.disputes",
+   "topic": "body.disputes",
+   "status": "gap",
+   "summary_en": "Not found in an official source: the federal portal only says to contact the local municipality",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: تكتفي البوابة الاتحادية بالإحالة إلى البلدية المحلية",
+   "value": null,
+   "effective_from": null,
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uaq_uae_portal_leasing",
+     "where": "Rental disputes"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "umm_al_quwain",
+   "note": "No official page naming the UAQ rent disputes body found. u.ae only says to refer to local municipalities; UAQ municipality sites did not respond. not found in an official source. Tried: ld.uaq.ae Laws page (only 5 PDFs: brokerage law, Law 3/2006, Law 1/2009, Resolution 7/2008, Decree 6/2014; no tenancy law); uaq.ae, uaq.gov.ae, legal.uaq.ae, uaqmunicipality.ae, uaqmun.ae (no response); uaqejari.gov.ae (connection failed; firecrawl once: tunnel error); uaelegislation.gov.ae local legislation (403 to scripts); web search for the UAQ tenancy law on official domains (none). Pointers only (not sources): Law 3/2006 recites \"Law No. (1) of 2006 regulating the relationship between landlords and tenants in UAQ\"; press/indexes name amendments Law 1/2007, Law 3/2008 and Law 2/2011. Secondary claims conflict (max 10% a year with notice vs. no fixed cap); none verified."
+  },
+  {
+   "id": "ras_al_khaimah.own.foreigners",
+   "topic": "own.foreigners",
+   "status": "current",
+   "summary_en": "Non-UAE/GCC persons may not acquire property except by inheritance or in areas the Ruler designates; leases capped at 99 years",
+   "summary_ar": "لا يجوز لغير مواطني الدولة والخليج كسب العقار إلا بالإرث أو في المناطق التي يحددها الحاكم؛ وأقصى مدة للإيجار 99 عاماً",
+   "value": {
+    "general_rule": "Non-UAE/non-GCC persons (natural or legal) may not acquire built property or land in RAK by any means except inheritance; the ban covers full ownership, bare ownership (raqaba) and usufruct, and a lease longer than 50 years counts as ownership.",
+    "company_test": "A company is treated as foreign unless UAE/GCC nationals own at least 51% of its capital.",
+    "exceptions": [
+     "areas designated by the Ruler for foreign ownership",
+     "property of a foreign government for its embassy/consulate or head-of-mission residence (reciprocity), or of international organisations"
+    ],
+    "freehold_areas_listed_by_municipality": [
+     "Al Hamra Village",
+     "Mina Al Arab",
+     "Al Marjan Island",
+     "RAK Central",
+     "Julphar Towers",
+     "Al Maareedh (plots) [AR: دفان المعيريض]",
+     "Beach District (announced, upcoming)"
+    ],
+    "forms_of_right": {
+     "freehold": "in designated areas (Ruler's approval)",
+     "leasehold": "long-term lease/investment contract over 20 years recognised as 'non-freehold ownership' (Lease Hold Agreement) in government-classified investment areas, mortgageable (Emiri Decree 15/2006)",
+     "lease_max_years": 99,
+     "musataha": "municipality mortgage service mentions musataha contracts up to 50 years (service page, not law)"
+    }
+   },
+   "conditions": "Applies emirate-wide. Designated-area list is not in the law itself: Law 11/2021 Art 13 leaves it to the Ruler; the only list found is on the RAK Municipality (Sanad) service FAQ. A project-specific decree (Emiri Decree 17/2007) makes the Saraya Islands/Julphar island project area a free zone for freehold by non-nationals; Emiri Decree 19/2016 lets certain 51%-UAE/GCC-owned real estate portfolios own freehold inside and outside investment areas.",
+   "effective_from": "2021-09-21",
+   "effective_from_basis": "Law 11/2021 Art 48: in force from issue; issue date 14 Safar 1443 = 21 Sep 2021 stated in the text",
+   "effective_to": null,
+   "law": "RAK Law No. (11) of 2021 on the Real Estate Register, as amended by Law No. (6) of 2026",
+   "article": "Articles 12-13 (ownership); Article 24 (99-year lease cap)",
+   "sources": [
+    {
+     "id": "rak_law11_2021",
+     "where": "Article (12)",
+     "quote_ar": "يحظر على الأجانب من غير مواطني الدولة ومواطني دول مجلس التعاون الخليجي سواء أكانوا أشخاصاً طبيعيين أم اعتباريين اكتساب ملكية العقارات المبنية أو الأراضي الفضاء في الإمارة، أيًّا كان سبب اكتساب الملكية، عدا الميراث."
+    },
+    {
+     "id": "rak_law11_2021",
+     "where": "Article (13) item 1",
+     "quote_ar": "موافقة الحاكم على تملك الأجانب في مناطق يحددها."
+    },
+    {
+     "id": "rak_sanad_sale_ar",
+     "where": "FAQ: ماهي مناطق التملك الحر في رأس الخيمة"
+    },
+    {
+     "id": "rak_decree15_2006",
+     "where": "Article 1 (definition) and Article 3",
+     "quote_ar": "عقد التملك غير الحر: هو عقد الإيجار والاستثمار للعقار طويل الأمد التي تزيد مدته على عشرين عاماً."
+    },
+    {
+     "id": "rak_sanad_sale_en",
+     "where": "FAQ / How Much Will You Pay"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ras_al_khaimah",
+   "note": "Instrument designating the freehold areas not found: Emiri Decree 19/2016 cites 'Decision No. 20 of 2005 on freehold in investment projects', 'Decision No. 7 of 2006' and 'Decision No. 12 of 2007' (Lexis Middle East titles the last one 'On Freehold Property to Non-Citizens'), but none of the three is on the RAK legislation portal (~480 titles, see rak_legportal_title_list.txt). Area list therefore comes from a municipality FAQ only (medium). The EN version of the same FAQ renders 'دفان المعيريض' as 'Al Maareedh (Plots)'."
+  },
+  {
+   "id": "ras_al_khaimah.fee.sale_registration",
+   "topic": "fee.sale_registration",
+   "status": "current",
+   "summary_en": "4% of the value: 2% from the buyer and 2% from the seller, plus AED 200 plan and AED 200 deed",
+   "summary_ar": "4% من القيمة: 2% من المشتري و2% من البائع، و200 درهم للمخطط و200 درهم للسند",
+   "value": {
+    "buyer_pct": 2,
+    "seller_pct": 2,
+    "total_pct": 4,
+    "plan_issue_fee_aed": 200,
+    "title_deed_issue_fee_aed": 200,
+    "farmland": "18 fils per sq ft (service page)",
+    "warehouses_and_stores": "exempt (Executive Council Decision 6/2020)"
+   },
+   "unit": "% of property value (value recorded in the Lands & Properties Sector, or an assessed value if the recorded one is not the real value)",
+   "formula": "fee = 2% x value (buyer) + 2% x value (seller)",
+   "conditions": "Sales registered at RAK Municipality's Lands & Properties Sector, land empty or built; table covers industrial, commercial, residential-commercial, residential-investment and residential-tourist land. Warehouses and stores exempt since 7 Jul 2020.",
+   "effective_from": "2017-04-18",
+   "effective_from_basis": "Decision No. 8 of 2017 Art 5: in force from issue; issued 18 Apr 2017 (text). Decision No. 10 of 2017 (22 May 2017) repeats 2%+2% for residential property sales.",
+   "effective_to": null,
+   "law": "Crown Prince Decision No. (8) of 2017 on special fees on sales of immovable property; Decision No. (10) of 2017 on fees for sales of residential immovable property; Executive Council Decision No. (6) of 2020 (warehouses exemption)",
+   "article": "Decision 8/2017 Art 1-3 and attached table; Decision 10/2017 Art 1",
+   "sources": [
+    {
+     "id": "rak_decision10_2017",
+     "where": "Article (1) (OCR of scanned PDF)",
+     "quote_ar": "تستوفي البلدية رسوم على البيوع التي يتم انجازها في قطاع الاراضي والاملاك بشأن معاملات تسجيل الاموال غير منقولة السكنية وذلك بمقدار 2% من المشتري و2% من البائع من قيمة المال غير المنقول."
+    },
+    {
+     "id": "rak_decision8_2017",
+     "where": "Article (1) + table page 2"
+    },
+    {
+     "id": "rak_ecd6_2020",
+     "where": "Article (1)",
+     "quote_ar": "تعفى جميع المستودعات والمخازن من رسوم التسجيل المفروضة بالقرار رقم 8 لسنة 2017 بشأن الرسوم الخاصة على"
+    },
+    {
+     "id": "rak_sanad_sale_ar",
+     "where": "كم تبلغ رسوم الخدمة؟ table"
+    },
+    {
+     "id": "rak_sanad_sale_en",
+     "where": "FAQ / How Much Will You Pay"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ras_al_khaimah",
+   "note": "Decision texts are OCR of scanned PDFs (Arabic read directly). Service page says 'market value'; decisions say value recorded in the sector's records or an assessed value. Both decisions were issued by the Crown Prince; Decision 6/2020 calls Decision 8/2017 the fee instrument. Law 11/2021 Art 45 says a fee table is to be issued by the Executive Council - no newer table found, so the 2017 decisions are taken as current."
+  },
+  {
+   "id": "ras_al_khaimah.fee.mortgage_registration",
+   "topic": "fee.mortgage_registration",
+   "status": "current",
+   "summary_en": "0.1% of the mortgage value (municipality service page; the fee instrument was not found)",
+   "summary_ar": "0.1% من قيمة الرهن (صفحة خدمة البلدية؛ لم يُعثر على أداة الرسم)",
+   "value": {
+    "registration_pct": 0.1,
+    "amendment": "AED 200 + 0.1% of the increase over the previous contract",
+    "release_aed": 200,
+    "musataha_contract_pct": 2
+   },
+   "unit": "% of the mortgage contract value",
+   "conditions": "Mortgage (ta'mini or hiyazi) on land, buildings or units at RAK Municipality; musataha contracts (up to 50 years per the page) 2% of total musataha contract value.",
+   "effective_from": null,
+   "effective_from_basis": "service page updated 2026-11-17; underlying fee instrument not found",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "rak_sanad_mortgage",
+     "where": "كم تبلغ رسوم الخدمة؟ table"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "ras_al_khaimah",
+   "note": "Value from the authority's service page only; the fee instrument was not found on the RAK legislation portal. 0.001 = 0.1%."
+  },
+  {
+   "id": "ras_al_khaimah.rent.increase",
+   "topic": "rent.increase",
+   "status": "current",
+   "summary_en": "No statutory cap found; the municipality's standard lease bars a rise until at least a year after the first term",
+   "summary_ar": "لم يُعثر على حد قانوني؛ ويمنع عقد البلدية الموحد الزيادة قبل مرور سنة على الأقل بعد المدة الأولى",
+   "value": {
+    "cap_pct": null,
+    "freeze": "No rent increase until at least one year has passed after the end of the first lease term (clause 13 of the Municipality's standard lease terms)."
+   },
+   "conditions": "Clause of the RAK Municipality standard lease form; Emiri Decree 19/2021 Art 2 requires leases to be written on the Municipality's form. No percentage cap found in any official RAK instrument.",
+   "effective_from": null,
+   "effective_from_basis": "terms page published 2025-08-04 on Sanad; date the clause entered the form unknown",
+   "effective_to": null,
+   "law": "RAK Municipality standard lease contract terms (form required by Emiri Decree No. (19) of 2021, Art 2)",
+   "article": "Clause 13",
+   "sources": [
+    {
+     "id": "rak_sanad_lease_terms",
+     "where": "clause 13",
+     "quote_ar": "لا يجوز زيادة قيمة الإيجار إلا بعد انقضاء سنة واحدة على الأقل من تاريخ انتهاء عقد الإيجار الأول."
+    },
+    {
+     "id": "rak_decree19_2021",
+     "where": "Article (2)",
+     "quote_ar": "يحرر عقد إيجار الأماكن على النموذج المعد لذلك من الدائرة ويصدق عليه وعلى تجديده منها، ولا يعتد بالعقد أو تجديده في المعاملات الرسمية ما لم يكن مصدقاً عليه."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "ras_al_khaimah",
+   "note": "No official instrument with a rent cap was found. A RAK rent law was reported issued in Nov 2006 (WAM article 'حاكم راس الخيمة يصدر قانون الايجارات', blocked; Al Etihad 29 Nov 2006 pointer) but it is not on the RAK legislation portal. Law-firm claims of a 5% cap and a tenant-tool claim of '15% with 90 days under RAK Law 8/2008' are NOT supported: the portal's 2008 laws list has no Law 8/2008, and RAK Law 8/2021 is about occupancy (shared/labour housing) with no rent rule. The only 15% figure found in RAK law is the 1981 Municipality Law's municipal rent fee on banks/certain companies, unrelated to rent increases. Clause 13 wording is ambiguous ('one year after the END of the first lease' - may mean no increase at first renewal)."
+  },
+  {
+   "id": "ras_al_khaimah.rent.change_notice",
+   "topic": "rent.change_notice",
+   "status": "current",
+   "summary_en": "Standard municipal lease: 2 months' notice if a party does not want to renew (no statutory period found)",
+   "summary_ar": "العقد الموحد للبلدية: إخطار شهرين لعدم الرغبة في التجديد (لم يُعثر على مدة قانونية)",
+   "value": {
+    "non_renewal_notice_months": 2
+   },
+   "unit": "months before expiry, in writing",
+   "conditions": "Standard lease terms: the contract renews for a similar period unless either party notifies the other in writing of non-renewal at least two months before expiry; staying on without landlord objection counts as renewal. No separate rule for notice of a rent/terms change was found.",
+   "effective_from": null,
+   "effective_from_basis": "terms page published 2025-08-04",
+   "effective_to": null,
+   "law": "RAK Municipality standard lease contract terms",
+   "article": "Clause 7",
+   "sources": [
+    {
+     "id": "rak_sanad_lease_terms",
+     "where": "clause 7",
+     "quote_ar": "يتجدد العقد لفترة مماثلة حسب ما يتفق عليه الطرفان ما لم يخطر أحد الطرفين الطرف الآخر كتابياً برغبته في عدم التجديد قبل انتهاء العقد بشهرين على الأقل."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "ras_al_khaimah",
+   "note": "Contract-form term, not a statute. Clause 14: tenant may end early with 3 months' written notice and pays rent for the notice period."
+  },
+  {
+   "id": "ras_al_khaimah.rent.eviction_notice",
+   "topic": "rent.eviction_notice",
+   "status": "gap",
+   "summary_en": "Not found in an official source: the rent law and the disputes committee decree are not published online",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: قانون الإيجار ومرسوم لجنة المنازعات غير منشورين على الإنترنت",
+   "value": null,
+   "conditions": "No statutory eviction-notice period (owner's use, sale, demolition) found. Standard lease terms: non-renewal by written notice at least 2 months before expiry (clause 7); termination grounds in clause 6 (non-payment after notice, immoral use, bankruptcy). Law 8/2021 Art 6: 30-day municipal notice to vacate unlawful shared/collective/labour housing (special case). Decree 19/2021 Art 7: landlord must notify the Municipality within 30 days after a unit is vacated.",
+   "effective_from": null,
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "rak_law8_2021",
+     "where": "Article (6)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "ras_al_khaimah",
+   "note": "not found in an official source (tried: RAK legislation portal keyword searches المؤجر, الأجرة, زيادة, القيمة الإيجارية, عقود الإيجار, المنازعات الإيجارية; Sanad rent FAQ and lease terms). The 2006 rent law, if still in force, may contain this rule but its text was not found on any official site."
+  },
+  {
+   "id": "ras_al_khaimah.rent.registration",
+   "topic": "rent.registration",
+   "status": "current",
+   "summary_en": "Lease attested by RAK Municipality; fee 5% of the rent, min AED 200 residential or AED 500 other",
+   "summary_ar": "يصدق العقد لدى بلدية رأس الخيمة؛ والرسم 5% من الأجرة بحد أدنى 200 درهم للسكني و500 لغيره",
+   "value": {
+    "system": "RAK Digital (rakdigital.rak.ae) lease attestation service ZL41 (new) / ZL43 (renewal), RAK Municipality",
+    "who": "lease written on Municipality form and attested by the Municipality; landlord collects the fee from the tenant and remits it (tenant may pay directly)",
+    "deadline": "fee collected at signing and each renewal (and at the start of each lease year for multi-year leases), remitted by the 7th of the following month",
+    "fee_pct": 5,
+    "fee_min_aed": {
+     "residential": 200,
+     "non_residential": 500
+    },
+    "application_fee_aed": {
+     "residential": 50,
+     "commercial_investment": 100
+    },
+    "penalty": "fine = twice the fee for not remitting on time, doubled on repeat (Art 8)"
+   },
+   "unit": "% of annual rent in the contract",
+   "conditions": "Unattested leases and renewals are not recognised in official transactions. Since 2025-2026 the residential 5% fee is billed in 12 monthly instalments on the Etihad Water & Electricity bill; leases not renewed are auto-renewed from the last registered data (page published 2026-12-07).",
+   "effective_from": "2021-10-24",
+   "effective_from_basis": "Decree text: in force from issue; issued 18 Rabi I 1443 = 24 Oct 2021",
+   "effective_to": null,
+   "law": "Emiri Decree No. (19) of 2021 on attestation of lease contracts",
+   "article": "Articles 2-4, 8",
+   "sources": [
+    {
+     "id": "rak_decree19_2021",
+     "where": "Article (3)",
+     "quote_ar": "يحصل رسم عن واقعة التصديق على العقد بواقع 5 % من الأجرة المحددة بالعقد بحد أدنى قدره مائتا درهم بالنسبة للعقود السكنية وخمسمائة درهم بالنسبة للعقود غير السكنية."
+    },
+    {
+     "id": "rak_decree19_2021",
+     "where": "Article (4)",
+     "quote_ar": "يجب على المؤجر تحصيل الرسم من المستأجر عند إبرام العقد وتجديده، وفي العقود التي تزيد مدتها على سنة، يحصل الرسم سنويًّا عند بداية كل سنة إيجارية تالية، وعلى المؤجر توريد الرسم المستحق إلى الدائرة في موعد لا يجاوز اليوم السابع من الشهر"
+    },
+    {
+     "id": "rak_sanad_new_lease",
+     "where": "كم تبلغ رسوم الخدمة؟"
+    },
+    {
+     "id": "rak_sanad_lease_faq",
+     "where": "FAQ on 5% fee via EtihadWE bill"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ras_al_khaimah",
+   "note": "Decree has two commencement articles (11 and 12) saying the same. Sanad pages say the fee is paid by the tenant and 'no VAT'. The auto-renewal page cites 'Article (2) of Emiri Decree No. (19) of 2021' correctly."
+  },
+  {
+   "id": "ras_al_khaimah.body.register",
+   "topic": "body.register",
+   "status": "current",
+   "summary_en": "RAK Municipality, Lands and Properties Sector (real estate register)",
+   "summary_ar": "دائرة بلدية رأس الخيمة، قطاع الأراضي والأملاك (السجل العقاري)",
+   "value": {
+    "name_en": "Ras Al Khaimah Municipality Department - Lands & Properties Sector (Registration Administration)",
+    "name_ar": "دائرة بلدية رأس الخيمة - قطاع الأراضي والأملاك (إدارة التسجيل)",
+    "website": "https://mun.rak.ae/",
+    "register_name_ar": "السجل العقاري"
+   },
+   "conditions": "Law 11/2021 creates the Real Estate Register within the Lands & Properties Sector of the Municipality Department. Off-plan/developer matters: Real Estate Regulatory Administration (RERA-RAK), also within the Municipality.",
+   "effective_from": "2021-09-21",
+   "effective_from_basis": "Law 11/2021 issue date",
+   "effective_to": null,
+   "law": "Law No. (11) of 2021 on the Real Estate Register",
+   "article": "Articles 1-2",
+   "sources": [
+    {
+     "id": "rak_law11_2021",
+     "where": "Article (2)",
+     "quote_ar": "ينشأ لدى القطاع سجل يسمى السجل العقاري يتكون من مجموعة من الصحائف العقارية المحررة ورقيا أو إلكترونيا تبين أوصاف كل عقار وموقعه والحقوق المتعلقة به والتصرفات الواقعة عليه، والتعديلات التي تطرأ عليه تباعاً."
+    },
+    {
+     "id": "rak_mun_lands_sector",
+     "where": "page"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "high",
+   "level": "emirate",
+   "emirate": "ras_al_khaimah",
+   "note": "Older instruments (Law 3/2013, Emiri Decree 15/2006) refer to a separate 'Lands and Properties Department' (دائرة الأراضي والأملاك); now a sector of the Municipality. The u.ae-supplied link mun.rak.ae/en/Pages/landandpropertysector.aspx returns 404 (stale)."
+  },
+  {
+   "id": "ras_al_khaimah.body.disputes",
+   "topic": "body.disputes",
+   "status": "current",
+   "summary_en": "Real Estate and Rental Disputes Settlement Committee (Emiri Decree 2/2012)",
+   "summary_ar": "لجنة فض المنازعات العقارية والإيجارية (المرسوم الأميري 2 لسنة 2012)",
+   "value": {
+    "name_en": "Real Estate and Rental Disputes Settlement Committee, Ras Al Khaimah",
+    "name_ar": "لجنة فض المنازعات العقارية والإيجارية برأس الخيمة",
+    "website": null,
+    "constituted_by": "Emiri Decree No. (2) of 2012 forming a special judicial committee for real estate and rental disputes, as amended"
+   },
+   "conditions": "Name per Law 8/2021 Art 1; Emiri Decree 19/2021 calls it 'لجنة فض المنازعات الإيجارية برأس الخيمة'; the Municipality's standard lease terms (clause 16) give it jurisdiction over lease disputes. Its execution judge enforces unpaid attestation fees (Decree 19/2021 Art 9).",
+   "effective_from": null,
+   "effective_from_basis": "Emiri Decree 2/2012 text not found",
+   "effective_to": null,
+   "law": "Emiri Decree No. (2) of 2012 (cited in Law 8/2021 preamble)",
+   "sources": [
+    {
+     "id": "rak_law8_2021",
+     "where": "preamble",
+     "quote_ar": "وعلى المرسوم الأميري رقم (2) لسنة 2012 بشأن تشكيل لجنة قضائية خاصة في المنازعات العقارية والإيجارية في إمارة رأس الخيمة، وتعديلاته"
+    },
+    {
+     "id": "rak_sanad_lease_terms",
+     "where": "clause 16"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "ras_al_khaimah",
+   "note": "Decree 2/2012 and Emiri Decree 17/2019 (procedure before the committee, per a RAK Courts Facebook post) are not on the RAK legislation portal; no committee website found. Name varies between instruments."
+  },
+  {
+   "id": "fujairah.own.foreigners",
+   "topic": "own.foreigners",
+   "status": "gap",
+   "summary_en": "Not found in an official source: no Fujairah ownership law or decree for foreigners is published online",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: لا يوجد قانون أو مرسوم منشور عن تملك الأجانب في الفجيرة",
+   "value": null,
+   "conditions": "No Fujairah instrument on ownership by non-nationals or freehold areas found. Related: Law No. (1) of 2017 bars any disposal or mortgage of residential grant land and government housing (citizen grants); the same news item cites 'Local Order No. (2) of 2007 on land registration' (text not found).",
+   "effective_from": null,
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "fuj_portal_news_law1_2017",
+     "where": "paragraph 2 (preamble list)"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "fujairah",
+   "note": "not found in an official source. Tried: fujmun.gov.ae laws page (only rent laws listed), circulars page, land e-services catalogue (26 service cards: no nationality rule stated), fujairah.ae portal, web search for Fujairah ownership/registration law (only a 2006 Al Etihad report of a draft land registration law allowing freehold for some nationals - not official). uaelegislation.gov.ae is 403 to scripts. Federal Civil Transactions Law applies in absence of local rules (not researched here)."
+  },
+  {
+   "id": "fujairah.fee.sale_registration",
+   "topic": "fee.sale_registration",
+   "status": "gap",
+   "summary_en": "Not found in an official source: the municipality service card shows no sale fee rate",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: بطاقة خدمة البلدية لا تذكر نسبة رسم البيع",
+   "value": null,
+   "conditions": "Fujairah Municipality e-service 'Issue ownership (sale contract)' states fees are calculated by area and land-use type; no percentage published. Buyer and seller must attend to sign.",
+   "effective_from": null,
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "fuj_mun_sale_service",
+     "where": "رسوم الخدمة",
+     "quote_ar": "حسب المساحة ونوع النشاط"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "fujairah",
+   "note": "not found in an official source as a rate; the authority's page gives only the basis (area and activity type). No fee table or decision found."
+  },
+  {
+   "id": "fujairah.fee.mortgage_registration",
+   "topic": "fee.mortgage_registration",
+   "status": "gap",
+   "summary_en": "Not found in an official source: the municipality service card shows no mortgage fee rate",
+   "summary_ar": "لم يُعثر عليه في مصدر رسمي: بطاقة خدمة البلدية لا تذكر نسبة رسم الرهن",
+   "value": null,
+   "conditions": "Municipality e-service 'Mortgage request' (mortgage and release certificate) gives fee as 'depends on the service'.",
+   "effective_from": null,
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "fuj_mun_mortgage_service",
+     "where": "رسوم الخدمة",
+     "quote_ar": "يعتمد على الخدمة"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "low",
+   "level": "emirate",
+   "emirate": "fujairah",
+   "note": "not found in an official source as a figure."
+  },
+  {
+   "id": "fujairah.rent.increase",
+   "topic": "rent.increase",
+   "status": "current",
+   "summary_en": "At renewal at most 5% of the last rent, notified through the Rental Disputes Committee",
+   "summary_ar": "عند التجديد بحد أقصى 5% من آخر أجرة، بإخطار عن طريق لجنة فض المنازعات الإيجارية",
+   "value": {
+    "cap_pct": 5,
+    "base": "last rent in the expired contract",
+    "when": "at renewal, after notice through the Rental Disputes Committee at least 2 months before expiry",
+    "tacit_acceptance": "tenant who receives notice and stays without written objection to the Committee at least 1 month before expiry is deemed to accept; refusing the notice also counts as acceptance",
+    "committee_powers": "on tacit renewal the Committee may raise rent up to 5% at landlord's request (Art 5(4)); for Committee-extended years up to 5% per year (Art 6(6)); tenant can ask the Committee to cut an increase above 5% (Art 7(5)); for pre-2011 non-residential leases of 3+ years the Committee may extend 3x1 year at +5% a year, or more to reach market rent (Art 5(6))"
+   },
+   "unit": "% of last annual rent",
+   "conditions": "Applies to property let for residential, commercial, industrial, professional or craft use; excludes farmland, guards' housing, temporary event structures, hotels/hotel apartments/furnished flats, and government investment/finance leases (except small investment projects under AED 200,000/yr).",
+   "effective_from": "2011-01-30",
+   "effective_from_basis": "Law text: in force from issue; issued 26 Safar 1432 = 30 Jan 2011",
+   "effective_to": null,
+   "law": "Fujairah Law No. (1) of 2011 on leasing of places in the Emirate of Fujairah, as amended (latest found: Law No. (1) of 2021)",
+   "article": "Article 7(3) and 7(5) (numbers inferred, see note); also 5(4), 5(6), 6(6)",
+   "sources": [
+    {
+     "id": "fuj_law1_2011",
+     "where": "page 9, 'القيمة الإيجارية', item 3",
+     "quote_ar": "ويجب ألا تزيد نسبة الزيادة عن ٥٪ من قيمة آخر أجرة في العقد المنتهى."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "fujairah",
+   "note": "Arabic read from OCR of the scanned PDF served by Fujairah Municipality; article numbers on several pages were lost in OCR and are inferred from order (Art 1 definitions, 2 scope, 3 definition, 4 writing/registration, 5 term, 6 extension, 7 rent value, 8-9 landlord, 10 tenant, 11 termination, 12-13 committee, 14 complaint), consistent with the article numbers cited by the 2021 amendment. The 2021 amendment (Law 1/2021) does not touch Art 7. Law 1/2021 calls Law 1/2011 'وتعديلاته' (and its amendments), so other amendments may exist that we did not find - the cap should be re-checked against any amendment between 2011 and 2021 or after 2021. Third-party claims of 'once every two years after three years' (propdirect) are not in the 2011 text.",
+   "replaced_note": "Fujairah Law No. (2) of 2007 on leasing of places repealed and replaced by Law 1/2011 (final provisions); its rent rule not found"
+  },
+  {
+   "id": "fujairah.rent.change_notice",
+   "topic": "rent.change_notice",
+   "status": "current",
+   "summary_en": "At least 2 months before the lease ends, through the Rental Disputes Committee",
+   "summary_ar": "قبل شهرين على الأقل من انتهاء العقد، عن طريق لجنة فض المنازعات الإيجارية",
+   "value": {
+    "notice_months": 2,
+    "channel": "through the Rental Disputes Committee (notices outside the Committee have no legal effect unless acknowledged)"
+   },
+   "unit": "months before end of term",
+   "conditions": "Rent increase notice: at least 2 months before expiry (Art 7(3)). Non-renewal notice by either party: through the Committee at least 2 months before end of the original or renewed term (Art 5(2)); no landlord notice 2 months before expiry = tacit renewal on same terms (Art 5(3)).",
+   "effective_from": "2011-01-30",
+   "effective_from_basis": "issue date in text",
+   "effective_to": null,
+   "law": "Fujairah Law No. (1) of 2011 on leasing of places in the Emirate of Fujairah, as amended (latest found: Law No. (1) of 2021)",
+   "article": "Article 7(3); Article 5(2)-(3); final provisions (notices via Committee)",
+   "sources": [
+    {
+     "id": "fuj_law1_2011",
+     "where": "page 9, item 3",
+     "quote_ar": "إذا رغب المؤجر في زيادة القيمة الإيجارية وجب عليه إخطار المستأجر عن طريق اللجنة قبل شهرين على الأقل من تاريخ انتهاء مدة التعاقد ."
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "fujairah",
+   "note": "Arabic read from OCR of the scanned PDF served by Fujairah Municipality; article numbers on several pages were lost in OCR and are inferred from order (Art 1 definitions, 2 scope, 3 definition, 4 writing/registration, 5 term, 6 extension, 7 rent value, 8-9 landlord, 10 tenant, 11 termination, 12-13 committee, 14 complaint), consistent with the article numbers cited by the 2021 amendment."
+  },
+  {
+   "id": "fujairah.rent.eviction_notice",
+   "topic": "rent.eviction_notice",
+   "status": "current",
+   "summary_en": "Own or adult child's use, or demolition: 5 months' notice; residential tenants protected for 4 years except on listed grounds",
+   "summary_ar": "للسكن الشخصي أو لأحد الأبناء البالغين أو للهدم: إخطار 5 أشهر؛ وحماية المستأجر السكني 4 سنوات إلا لأسباب محددة",
+   "value": {
+    "owner_or_adult_child_use_residential": "notice 5 months before end of term; owner/child must not own another suitable home, must move in within 2 months and stay at least 1 year (else fine AED 3,000-25,000)",
+    "demolition_or_rebuild": "after Municipality demolition permit, notice via the Committee; eviction not before 5 months from notice",
+    "security_of_tenure": "landlord may not seek eviction of a residential tenant before 4 years following the last contract term (6 years for commercial/industrial/professional) except on a statutory ground",
+    "sale": "sale does not end the lease; new owner steps into the landlord's rights and obligations"
+   },
+   "unit": "months",
+   "conditions": "All notices go through the Rental Disputes Committee. Other grounds: rent unpaid >2 months after a one-month demand via the Committee (Art 11(1); the 2021 amendment of Art 10(1) lets the Committee end the lease if the tenant does not pay after warning, removing the earlier 'twice in a row' condition), subletting, damage, illegal use, abandonment, destruction/expropriation.",
+   "effective_from": "2011-01-30",
+   "effective_from_basis": "issue date in text; Art 10(1) and 11(8) replaced by Law 1/2021 of 30 Mar 2021",
+   "effective_to": null,
+   "law": "Fujairah Law No. (1) of 2011 on leasing of places in the Emirate of Fujairah, as amended (latest found: Law No. (1) of 2021)",
+   "article": "Article 11(10)-(11); Article 6(2)-(4); Law 1/2021 Art 1",
+   "sources": [
+    {
+     "id": "fuj_law1_2011",
+     "where": "page 13, item 11",
+     "quote_ar": "إذا رغب المؤجر في شغل العين المؤجرة المخصصة للسكني بنفسه أو أن يشغلها أحد أبنائه البالغين شريطة إلا يكون أيهما مالكاً أو حائز لعقار آخر مناسب للسكني، وأن يتم إخطار المستأجر قبل خمسة أشهر من تاريخ انتهاء مدة التعاقد ، وأن يشغل المؤجر أو أحد"
+    },
+    {
+     "id": "fuj_law1_2021",
+     "where": "Article 1, replacing Art 10(1), 11(8), 14(2), 15(2), 17"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "fujairah",
+   "note": "Arabic read from OCR of the scanned PDF served by Fujairah Municipality; article numbers on several pages were lost in OCR and are inferred from order (Art 1 definitions, 2 scope, 3 definition, 4 writing/registration, 5 term, 6 extension, 7 rent value, 8-9 landlord, 10 tenant, 11 termination, 12-13 committee, 14 complaint), consistent with the article numbers cited by the 2021 amendment. The quoted sentence spans several OCR lines; 'إلا' is as printed (likely ألا)."
+  },
+  {
+   "id": "fujairah.rent.registration",
+   "topic": "rent.registration",
+   "status": "current",
+   "summary_en": "Lease registered at Fujairah Municipality; service card fee 2% residential and commercial (base not stated)",
+   "summary_ar": "يسجل العقد لدى بلدية الفجيرة؛ رسم بطاقة الخدمة 2% للسكني والتجاري (دون بيان الأساس)",
+   "value": {
+    "system": "Fujairah Municipality lease attestation (توثيق عقد ايجار) via portal.fujmun.gov.ae / smartFujairah app; 'Ejaar' lease system at ejaar.fujmun.gov.ae",
+    "who": "landlord registers the lease, or tenant has its date certified, in the Municipality register; renewals too",
+    "deadline": "none in the law for new leases; leases existing in 2011 had 3 months (fine = double the fee)",
+    "fee": "2% for residential and commercial, 12% for industrial (service page; base not stated, presumably annual rent)"
+   },
+   "unit": "% (base not stated on the page)",
+   "conditions": "Lease must follow the Municipality model form; unregistered leases are not accepted by local or federal bodies in the emirate. The 'Municipality' is whichever municipality covers the property (Fujairah or Dibba Al Fujairah).",
+   "effective_from": "2011-01-30",
+   "effective_from_basis": "Law 1/2011 issue date",
+   "effective_to": null,
+   "law": "Fujairah Law No. (1) of 2011 on leasing of places in the Emirate of Fujairah, as amended (latest found: Law No. (1) of 2021)",
+   "article": "Article 4(3)-(4) (number inferred); penalties chapter item 1",
+   "sources": [
+    {
+     "id": "fuj_law1_2011",
+     "where": "page 6, item 3",
+     "quote_ar": "ويجب تسجيل عقود إيجار العقارات من قبل المؤجر أو إثبات تاريخها من قبل المستأجر في السجل المعد لذلك في البلدية ."
+    },
+    {
+     "id": "fuj_mun_lease_service",
+     "where": "رسوم الخدمة",
+     "quote_ar": "2% للسكنية والتجارية ، 12% الصناعية"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "fujairah",
+   "note": "Fee figure from the service page only (no fee decision found; Law 1/2011 leaves fees to Crown Prince regulations). 12% for industrial looks unusual but is what the page says. Arabic read from OCR of the scanned PDF served by Fujairah Municipality; article numbers on several pages were lost in OCR and are inferred from order (Art 1 definitions, 2 scope, 3 definition, 4 writing/registration, 5 term, 6 extension, 7 rent value, 8-9 landlord, 10 tenant, 11 termination, 12-13 committee, 14 complaint), consistent with the article numbers cited by the 2021 amendment."
+  },
+  {
+   "id": "fujairah.body.register",
+   "topic": "body.register",
+   "status": "current",
+   "summary_en": "Fujairah Municipality, Land and Property Management Department",
+   "summary_ar": "بلدية الفجيرة، إدارة الأراضي والأملاك",
+   "value": {
+    "name_en": "Fujairah Municipality - Land and Property Management Department",
+    "name_ar": "بلدية الفجيرة - إدارة الأراضي والأملاك",
+    "website": "https://www.fujmun.gov.ae/",
+    "also": "Dibba Al Fujairah Municipality for its area (named in Law 1/2017 news)"
+   },
+   "conditions": "Department sections: Land Services, Government Property Management, Housing, Compensation. Title-deed issuance (sale, assignment, inheritance) and mortgage services are Municipality land e-services.",
+   "effective_from": null,
+   "effective_to": null,
+   "law": "Local Order No. (2) of 2007 on land registration (cited; text not found)",
+   "sources": [
+    {
+     "id": "fuj_mun_departments",
+     "where": "Land and property management Department"
+    },
+    {
+     "id": "fuj_mun_land_services",
+     "where": "service list"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "fujairah",
+   "note": "The register instrument itself was not found."
+  },
+  {
+   "id": "fujairah.body.disputes",
+   "topic": "body.disputes",
+   "status": "current",
+   "summary_en": "Rental Disputes Settlement Committee (Law 1/2011)",
+   "summary_ar": "لجنة فض المنازعات الإيجارية (القانون 1 لسنة 2011)",
+   "value": {
+    "name_en": "Rental Disputes Settlement Committee (Fujairah)",
+    "name_ar": "لجنة فض المنازعات الإيجارية",
+    "website": null,
+    "constituted_by": "Law 1/2011 (Ruler's decision names chair, members, seats); sub-committees possible; appeal ('تظلم' after 2021 renaming) committee; execution judge within the committees (2021 amendment)"
+   },
+   "conditions": "Hears all landlord-tenant disputes urgently, including interim requests; all statutory notices go through it. Law 1/2021 renamed 'claims' to 'complaints' (شكاوى) and 'appeal' to 'grievance' (تظلم), added reconsideration petitions (Art 19 bis, AED 500 deposit).",
+   "effective_from": "2011-01-30",
+   "effective_from_basis": "Law 1/2011 issue date",
+   "effective_to": null,
+   "law": "Fujairah Law No. (1) of 2011 on leasing of places in the Emirate of Fujairah, as amended (latest found: Law No. (1) of 2021)",
+   "article": "Chapter 5 (Articles 12-13, inferred)",
+   "sources": [
+    {
+     "id": "fuj_law1_2011",
+     "where": "page 14, 'تشكيل اللجنة'",
+     "quote_ar": "تنشأ بموجب هذا القانون لجنة تسمى ( لجنة فض المنازعات الإيجارية ' ويصدر بتشكيلها قرار"
+    }
+   ],
+   "checked": "2026-12-17",
+   "confidence": "medium",
+   "level": "emirate",
+   "emirate": "fujairah",
+   "note": "No website for the committee found. Arabic read from OCR of the scanned PDF served by Fujairah Municipality; article numbers on several pages were lost in OCR and are inferred from order (Art 1 definitions, 2 scope, 3 definition, 4 writing/registration, 5 term, 6 extension, 7 rent value, 8-9 landlord, 10 tenant, 11 termination, 12-13 committee, 14 complaint), consistent with the article numbers cited by the 2021 amendment."
+  }
+ ],
+ "sources": {
+  "ajm_arra_sale_service": {
+   "title": "Sale Registration Of A Real Estate/ Real Estate Unit",
+   "short": "ARRA: sale registration service",
+   "publisher": "Ajman Department of Land and Real Estate Regulation (ARRA)",
+   "url": "https://ajmanre.gov.ae/en/services/sale-registration-of-a-real-estate-real-estate-unit/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "ajm_decision2_2026": {
+   "title": "القرار الأميري رقم (2) لسنة 2026",
+   "short": "Ajman Decision 2/2026",
+   "publisher": "Ajman Government Legal Affairs Department",
+   "url": "https://ajmanlegal.gov.ae/assets/download/5f88c55a/%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%8A%20%D8%B1%D9%82%D9%85%202%20%D9%84%D8%B3%D9%86%D8%A9%202026%20%D8%A8%D8%B4%D8%A3%D9%86%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D9%88%D9%89%20%D9%88%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D9%84%D8%AF%D9%89%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%81%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B2%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A5%D9%85%D8%A7%D8%B1%D8%A9%20%D8%B9%D8%AC%D9%85%D8%A7%D9%86_639183698436770007.pdf.aspx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "ajm_decision9_2025": {
+   "title": "القرار الأميري رقم (9) لسنة 2025",
+   "short": "Ajman Decision 9/2025",
+   "publisher": "Ajman Department of Land and Real Estate Regulation (ARRA)",
+   "url": "https://ajmanre.gov.ae/wp-content/uploads/2025/08/%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%8A-%D8%B1%D9%82%D9%85-9-%D9%84%D8%B3%D9%86%D8%A9-2025-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D8%A7%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D9%82%D8%A9-%D9%84%D8%AF%D9%89-%D8%AF%D8%A7%D8%A6%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A-%D9%88%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A-%D9%81%D9%8A-%D8%A5%D9%85%D8%A7%D8%B1%D8%A9-%D8%B9%D8%AC%D9%85%D8%A7%D9%86.pdf",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "من قيمة الرهن وبحد أدني 1000"
+   ]
+  },
+  "ajm_decree2_2017": {
+   "title": "المرسوم الأميري رقم (2) لسنة 2017م بإصدار قانون إيجار العقارات في إمارة عجمان",
+   "short": "Ajman Decree 2/2017",
+   "publisher": "Ajman Government Legal Affairs Department",
+   "url": "https://ajmanlegal.gov.ae/assets/download/84cd7739/2017%202.pdf.aspx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "ajm_gazette_2023_10": {
+   "title": "الجريدة الرسمية لإمارة عجمان، العدد 10/2023",
+   "short": "Ajman Official Gazette 10/2023",
+   "publisher": "Ajman Government Legal Affairs Department",
+   "url": "https://ajmanlegal.gov.ae/assets/download/91e27b2c/%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D8%AF%D8%A9%20%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9%20%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A9%20%D8%B9%D8%AC%D9%85%D8%A7%D9%86%20-%20%20%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1%202023.pdf.aspx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "ajm_law1_2026": {
+   "title": "القانون رقم (1) لسنة 2026 بشأن مركز فض المنازعات الإيجارية في إمارة عجمان",
+   "short": "Ajman Law 1/2026",
+   "publisher": "Ajman Government Legal Affairs Department",
+   "url": "https://ajmanlegal.gov.ae/assets/download/bd1bad13/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%201%20%D9%84%D8%B3%D9%86%D8%A9%202026%20%D8%A8%D8%B4%D8%A3%D9%86%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%81%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B2%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A5%D9%85%D8%A7%D8%B1%D8%A9%20%D8%B9%D8%AC%D9%85%D8%A7%D9%86_639172468099865430.pdf.aspx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "ajm_law3_2023": {
+   "title": "قانون رقم (3) لسنة 2023 بشأن التسجيل العقاري في إمارة عجمان",
+   "short": "Ajman Law 3/2023",
+   "publisher": "Ajman Department of Land and Real Estate Regulation (ARRA)",
+   "url": "https://ajmanre.gov.ae/wp-content/uploads/2025/08/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%B1%D9%82%D9%85-3-%D9%84%D8%B3%D9%86%D8%A9-2023-%D8%A8%D8%B4%D8%A3%D9%86-%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A7%D9%84%D9%82%D8%B9%D8%A7%D8%B1%D9%8A-%D9%81%D9%8A-%D8%A5%D9%85%D8%A7%D8%B1%D8%A9-%D8%B9%D8%AC%D9%85%D8%A7%D9%86.pdf",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "يقتصر حق تملك العقارات في الإمارة"
+   ]
+  },
+  "ajm_mun_lease_service": {
+   "title": "تصديق عقد سكني",
+   "short": "Ajman Municipality: residential lease attestation",
+   "publisher": "Ajman Municipality & Planning Department",
+   "url": "https://www.am.gov.ae/ar/services/%D8%AA%D8%B5%D8%AF%D9%8A%D9%82-%D8%B9%D9%82%D8%AF-%D8%B3%D9%83%D9%86%D9%8A/",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "رسوم تصديق عقد السكن: مجانًا للمواطنين،"
+   ]
+  },
+  "auh_adjd_rdc_ar": {
+   "title": "لجان فض المنازعات الإيجارية",
+   "short": "ADJD: Rental Dispute Settlement Committees (Arabic)",
+   "publisher": "Abu Dhabi Judicial Department",
+   "url": "https://www.adjd.gov.ae/AR/Pages/courts/Rental-Dispute-Settlement-Committees.aspx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_adjd_rdc_en": {
+   "title": "Rental Dispute Settlement Committees",
+   "short": "ADJD: Rental Dispute Settlement Committees (English)",
+   "publisher": "Abu Dhabi Judicial Department",
+   "url": "https://www.adjd.gov.ae/EN/Pages/courts/Rental-Dispute-Settlement-Committees.aspx",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_admin247_2015_en": {
+   "title": "Administrative Decision No. 247/2015 on fees pursuant to Law 3/2015 (English)",
+   "short": "Abu Dhabi Admin. Decision 247/2015 (English)",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/-/media/adrec/rules-and-regulations/rules-and-regulations/english/7administrativedecisionno247of2015pdfcompressed.pdf",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_adrec_about": {
+   "title": "About the Centre",
+   "short": "ADREC: about the centre",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/en/about_the_centre",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_adrec_freeze_ar": {
+   "title": "تحديث مؤقت على نسبة الزيادة الإيجارية السنوية في إمارة أبوظبي",
+   "short": "ADREC press release 3 Jun 2026 (Arabic)",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/ar/news/press-release-26---rental-freeze-update",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "تُجدَّد جميع عقود الإيجار السكنية والتجارية"
+   ]
+  },
+  "auh_adrec_freeze_en": {
+   "title": "Temporary update to Annual Rental Cap Increase in Abu Dhabi",
+   "short": "ADREC press release 3 Jun 2026 (English)",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/en/news/press-release-26---rental-freeze-update",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_adrec_launch_news": {
+   "title": "Department of Municipalities and Transport launches Abu Dhabi Real Estate Centre",
+   "short": "DMT news on the launch of ADREC",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/en/news/newsitem5-department-of-municipalities-and-transport",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_adrec_rules_ar": {
+   "title": "قرار رئيس المجلس التنفيذي رقم (49) لسنة 2018 بشأن رسوم خدمات البلدية بإمارة أبوظبي – جدول (1) رسوم التسجيل العقاري (نص مضمن في صفحة القواعد واللوائح)",
+   "short": "ADREC rules page (Arabic texts incl. Res. 49/2018)",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/ar-ae/rules_and_regulations/tenancy",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "تحدد اللجنة التنفيذية نسبة الرسم على",
+    "1 من الألف من قيمة الرهن",
+    "يحصل رسوم بلدي سنوي من المستأجر"
+   ]
+  },
+  "auh_adrec_taswea": {
+   "title": "Real Estate Dispute Settlement Centre (Taswea)",
+   "short": "ADREC: dispute settlement centre (Taswea)",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/en/adrec-drc",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_dari_lease_registration": {
+   "title": "Tenancy Contract Registration",
+   "short": "Dari: tenancy contract registration",
+   "publisher": "Dari (ADREC)",
+   "url": "https://services.dari.ae/company-services/tenancy-contract-registration/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_dari_lease_renewal": {
+   "title": "Lease Contract Renewal",
+   "short": "Dari: lease contract renewal",
+   "publisher": "Dari (ADREC)",
+   "url": "https://services.dari.ae/company-services/tenancy-contract-renewal-2/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_dari_mortgage": {
+   "title": "Register a Property Mortgage Contract",
+   "short": "Dari: property mortgage registration",
+   "publisher": "Dari (ADREC)",
+   "url": "https://services.dari.ae/company-services/register-a-property-mortgage-contract-2/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_dari_offplan_sale": {
+   "title": "Register the Sale of an Off-Plan Plot or Unit",
+   "short": "Dari: off-plan sale registration",
+   "publisher": "Dari (ADREC)",
+   "url": "https://services.dari.ae/company-services/off-plan-unit-sale-registration/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_dari_sale": {
+   "title": "Registration of Sale and Purchase of Land and Real Estate",
+   "short": "Dari: sale registration",
+   "publisher": "Dari (ADREC)",
+   "url": "https://services.dari.ae/consumer-services/registration-of-sale-and-purchase-of-land-and-real-estate/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_dari_unit_mortgage": {
+   "title": "Register Unit Mortgage",
+   "short": "Dari: unit mortgage registration",
+   "publisher": "Dari (ADREC)",
+   "url": "https://services.dari.ae/company-services/register-unit-mortgage/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_ecr49_2018_en": {
+   "title": "Executive Council Chairman Resolution No. (49) of 2018 On Municipal Services Fees (English)",
+   "short": "Abu Dhabi Res. 49/2018 (English)",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/-/media/adrec/rules-and-regulations/rules-and-regulations/english/execut1.pdf",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_ecr4_2011_en": {
+   "title": "Chairman of the Executive Council Resolution No. (4) of 2011 Concerning the Rules and Procedures of the Registration of Lease Contracts (English)",
+   "short": "Abu Dhabi Res. 4/2011 (English)",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/-/media/adrec/rules-and-regulations/rules-and-regulations/english/chairman-of-the-executive-council-resolution-no-4-of-2011.pdf",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_gazette_2024_10": {
+   "title": "الجريدة الرسمية، العدد العاشر، 31 أكتوبر 2024 – قرار المجلس التنفيذي رقم (122) لسنة 2024 بشأن المنطقة الاستثمارية الأربعين",
+   "short": "Abu Dhabi Official Gazette 10/2024",
+   "publisher": "Abu Dhabi Government (Official Gazette)",
+   "url": "https://www.abudhabi.gov.ae/-/media/sites/adgov/gazettes/2024/ar/10th-arabic-2024.ashx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "على أن لا تتجاوز نسبة تملك"
+   ]
+  },
+  "auh_gazette_2025_11": {
+   "title": "الجريدة الرسمية، العدد 11 لسنة 2025 – قرار المجلس التنفيذي رقم (174) لسنة 2025 بشأن تعيين مدير عام مركز أبوظبي العقاري في دائرة البلديات والنقل",
+   "short": "Abu Dhabi Official Gazette 11/2025",
+   "publisher": "Abu Dhabi Government (Official Gazette)",
+   "url": "https://www.abudhabi.gov.ae/-/media/sites/adgov/gazettes/2025/ar/11th-edition-arabic-2025.ashx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_gazette_2026_05": {
+   "title": "الجريدة الرسمية، العدد الخامس، 31 مايو 2026 – قرارات المجلس التنفيذي (86) و(87) و(88) لسنة 2026 (المناطق الاستثمارية 48 و49 و50)",
+   "short": "Abu Dhabi Official Gazette 5/2026",
+   "publisher": "Abu Dhabi Government (Official Gazette)",
+   "url": "https://www.abudhabi.gov.ae/-/media/sites/adgov/gazettes/2026/ar/5th-arabic-2026.ashx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "الموافقة على اعتبار الأرض رقم (6)"
+   ]
+  },
+  "auh_gazette_2026_08": {
+   "title": "الجريدة الرسمية، العدد الثامن، 31 أغسطس 2026 – قرار المجلس التنفيذي رقم (124) لسنة 2026 بشأن توسعة حدود المنطقة الاستثمارية الأولى – منطقة الراحة",
+   "short": "Abu Dhabi Official Gazette 8/2026",
+   "publisher": "Abu Dhabi Government (Official Gazette)",
+   "url": "https://www.abudhabi.gov.ae/-/media/sites/adgov/gazettes/2026/ar/8th-arabic-2026.ashx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "بعد الاطلاع على قرار رئيس المجلس"
+   ]
+  },
+  "auh_law13_2019_ar": {
+   "title": "قانون رقم (13) لسنة 2019 بتعديل بعض أحكام القانون رقم (19) لسنة 2005 في الملكية العقارية",
+   "short": "Abu Dhabi Law 13/2019 (Arabic, u.ae copy)",
+   "publisher": "u.ae (UAE Government)",
+   "url": "https://assets.u.ae/api/public/content/14d9ac807674417191e10df127c64aa5?v=114ec253",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "لغير المواطنين من أشخاص طبيعية أو"
+   ]
+  },
+  "auh_law13_2019_en": {
+   "title": "Law No. (13) of 2019 amending Some Provisions of Law No. (19) of 2005 concerning Real Estate Ownership",
+   "short": "Abu Dhabi Law 13/2019 (English, ADREC)",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/-/media/EE7D9C72025D4160A559AAEE8533E0A8.ashx",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_law20_2006_adjd_ar": {
+   "title": "قانون رقم (20) لسنة 2006 (نص محدث من دائرة القضاء، آخر تحديث 20/1/2020)",
+   "short": "Abu Dhabi Law 20/2006 (ADJD consolidated text)",
+   "publisher": "ADJD text hosted on Dari",
+   "url": "https://services.dari.ae/wp-content/uploads/2023/07/%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D8%A4%D8%AC%D8%B1%D9%8A%D9%86-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%A3%D8%AC%D8%B1%D9%8A%D9%86-%D9%81%D9%8A-%D8%A5%D9%85%D8%A7%D8%B1%D8%A9-%D8%A3%D8%A8%D9%88-%D8%B8%D8%A8%D9%8A.pdf",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_law20_2006_dari_ar": {
+   "title": "قانون رقم (20) لسنة 2006 بشأن إيجار الأماكن – دليل القوانين (المادة 16)",
+   "short": "Abu Dhabi Law 20/2006 (Dari law guide, Arabic)",
+   "publisher": "Dari (ADREC)",
+   "url": "https://services.dari.ae/ar/law-guide/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA/",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "لا يجوز للمؤجر زيادة الأجرة المحددة",
+    "إذا رغب أحد الطرفين في عدم",
+    "إخطار المستأجر قبل ستة أشهر من"
+   ]
+  },
+  "auh_law20_2006_en": {
+   "title": "Law No. 20 of 2006 ... with amendments (English)",
+   "short": "Abu Dhabi Law 20/2006 with amendments (English)",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/-/media/adrec/rules-and-regulations/rules-and-regulations/english/lawno20of2006concerningtheleasingofspacesandregulatingtheleasingrelationsbetweenlandlordsandtenantsi.pdf",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_law2_2007": {
+   "title": "Law No. (2) of 2007 amending Law No. (19) of 2005 (English, DUPM Real Estate Legislations p.246-248)",
+   "short": "Abu Dhabi Law 2/2007",
+   "publisher": "ADREC",
+   "url": "https://adrec.gov.ae/-/media/adrec/rules-and-regulations/rules-and-regulations/english/law-no-2-of-2007.pdf",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "auh_mediaoffice_2026": {
+   "title": "Abu Dhabi: A supporting environment for families to relocate, work and thrive",
+   "short": "Abu Dhabi Media Office, 3 Jun 2026",
+   "publisher": "Abu Dhabi Media Office",
+   "url": "https://www.mediaoffice.abudhabi/en/living-in-abu-dhabi/abu-dhabi-a-supporting-environment-for-families-to-relocate-work-and-thrive/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "dxb_decree26_2013_ar": {
+   "title": "مرسوم رقم (26) لسنة 2013 بشأن مركز فض المنازعات الإيجارية في إمارة دبي",
+   "short": "Decree 26/2013 (Arabic)",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2013/%D9%85%D8%B1%D8%B3%D9%88%D9%85%20%D8%B1%D9%82%D9%85%20(26)%20%D9%84%D8%B3%D9%86%D8%A9%202013.html",
+   "language": "ar",
+   "doc_date": "2013-09-18",
+   "checked": "2026-12-17",
+   "check": [
+    "الفصل في جميع المنازعات الإيجارية"
+   ]
+  },
+  "dxb_decree26_2013_en": {
+   "title": "Decree No. (26) of 2013 Concerning the Rent Disputes Settlement Centre in the Emirate of Dubai",
+   "short": "Decree 26/2013",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%2026%20of%202013.html",
+   "language": "en (translation; the Arabic prevails)",
+   "doc_date": "2013-09-18",
+   "checked": "2026-12-17",
+   "check": [
+    "exclusive jurisdiction"
+   ]
+  },
+  "dxb_decree43_2013_ar": {
+   "title": "مرسوم رقم (43) لسنة 2013 بشأن تحديد زيادة بدل إيجار العقارات في إمارة دبي",
+   "short": "Decree 43/2013 (Arabic)",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2013/%D9%85%D8%B1%D8%B3%D9%88%D9%85%20%D8%B1%D9%82%D9%85%20(43)%20%D9%84%D8%B3%D9%86%D8%A9%202013.html",
+   "language": "ar",
+   "doc_date": "2013-12-18",
+   "checked": "2026-12-17",
+   "check": [
+    "تتحدد نسبة الزيادة القصوى في بدل إيجار العقارات"
+   ]
+  },
+  "dxb_decree43_2013_en": {
+   "title": "Decree No. (43) of 2013 Determining Rent Increase for Real Property in the Emirate of Dubai",
+   "short": "Decree 43/2013",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%20No.%20(43)%20of%202013%20Determining%20Rent%20Increase%20for%20Real%20Property.html",
+   "language": "en (translation; the Arabic prevails)",
+   "doc_date": "2013-12-18",
+   "checked": "2026-12-17",
+   "check": [
+    "Average Rent"
+   ]
+  },
+  "dxb_dld_ejari": {
+   "title": "Registration and Renewal of Lease (Ejari) (e-service, Fees)",
+   "short": "DLD Ejari",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/registration-and-renewal-of-lease-application/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "Total: 177.75 AED",
+    "Total: 220 AED"
+   ]
+  },
+  "dxb_dld_mortgage": {
+   "title": "Mortgage Registration (e-service, Fees)",
+   "short": "DLD mortgage registration",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/request-for-mortgage-registration/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "0.25% of the mortgage value"
+   ]
+  },
+  "dxb_dld_sale": {
+   "title": "Property Sale Registration (e-service, Fees)",
+   "short": "DLD sale registration",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/request-for-sale-registration",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "Seller: 2% of the sale value",
+    "Buyer: 2% of the sale value"
+   ]
+  },
+  "dxb_ecr30_2013": {
+   "title": "Executive Council Resolution No. (30) of 2013 Approving Fees of the Land Department",
+   "short": "ECR 30/2013",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2013/ECR%2030%20of%202013.html",
+   "language": "en (translation; the Arabic prevails)",
+   "doc_date": "2013-09-18",
+   "checked": "2026-12-17",
+   "check": [
+    "shared equally by the seller and purchaser",
+    "0.25% of the"
+   ]
+  },
+  "dxb_law26_2007_ar": {
+   "title": "قانون رقم (26) لسنة 2007 بشأن تنظيم العلاقة بين مؤجري ومستأجري العقارات في إمارة دبي",
+   "short": "Law 26/2007 (Arabic)",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2007/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%20(26)%20%D9%84%D8%B3%D9%86%D8%A9%202007.html",
+   "language": "ar",
+   "doc_date": "2007",
+   "checked": "2026-12-17",
+   "check": [
+    "تسجل لدى المؤسسة كافة عقود الإيجار"
+   ]
+  },
+  "dxb_law33_2008_ar": {
+   "title": "قانون رقم (33) لسنة 2008 بتعديل بعض أحكام القانون رقم (26) لسنة 2007",
+   "short": "Law 33/2008 (Arabic)",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2009/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%20(33)%20%D9%84%D8%B3%D9%86%D8%A9%202008.html",
+   "language": "ar",
+   "doc_date": "2008-12-01",
+   "checked": "2026-12-17",
+   "check": [
+    "تسعين يوماً من انتهاء العقد",
+    "اثني عشر شهراً"
+   ]
+  },
+  "dxb_law33_2008_en": {
+   "title": "Law No. (33) of 2008 Amending Law No. (26) of 2007 Regulating the Relationship between Landlords and Tenants",
+   "short": "Law 33/2008",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20(33)%20of%202008%20Amending%20Law%20No.%20(26)%20of%202007.html",
+   "language": "en (translation; the Arabic prevails)",
+   "doc_date": "2008-12-01",
+   "checked": "2026-12-17",
+   "check": [
+    "ninety (90) days"
+   ]
+  },
+  "dxb_law7_2006_ar": {
+   "title": "قانون رقم (7) لسنة 2006 بشأن التسجيل العقاري في إمارة دبي",
+   "short": "Law 7/2006 (Arabic)",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2006/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%20(7)%20%D9%84%D8%B3%D9%86%D8%A9%202006.html",
+   "language": "ar",
+   "doc_date": "2006-03-13",
+   "checked": "2026-12-17",
+   "check": [
+    "يقتصر حق تملك العقارات في الإمارة"
+   ]
+  },
+  "dxb_law7_2006_en": {
+   "title": "Law No. (7) of 2006 Concerning Real Property Registration in the Emirate of Dubai",
+   "short": "Law 7/2006",
+   "publisher": "Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2006/Law%20No.%20(7)%20of%202006.html",
+   "language": "en (translation; the Arabic prevails)",
+   "doc_date": "2006-03-13",
+   "checked": "2026-12-17",
+   "check": [
+    "Freehold ownership of Real Property without time restrictions"
+   ]
+  },
+  "fuj_law1_2011": {
+   "title": "قانون رقم (1) لسنة 2011م",
+   "short": "Fujairah Law 1/2011",
+   "publisher": "Fujairah Ruler (PDF served by Fujairah Municipality)",
+   "url": "https://www.fujmun.gov.ae/page.aspx?id=1948&template=default",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "إذا رغب المؤجر في زيادة القيمة",
+    "إذا رغب المؤجر في شغل العين",
+    "ويجب تسجيل عقود إيجار العقارات من"
+   ],
+   "how_to_open": "file link 'قانون رقم (1) لسنة 2011 ب...', ASP.NET postback"
+  },
+  "fuj_law1_2021": {
+   "title": "قانون رقم (1) لسنة 2021 بتعديل بعض أحكام القانون رقم (1) لسنة 2011",
+   "short": "Fujairah Law 1/2021",
+   "publisher": "Fujairah Ruler (PDF served by Fujairah Municipality)",
+   "url": "https://www.fujmun.gov.ae/page.aspx?id=1948&template=default",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [],
+   "how_to_open": "file link 'قانون رقم(1) لسنة 2021 بت...', ASP.NET postback"
+  },
+  "fuj_mun_departments": {
+   "title": "Departments",
+   "short": "Fujairah Municipality departments",
+   "publisher": "Fujairah Municipality",
+   "url": "https://www.fujmun.gov.ae/departments.aspx?lang=en",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "fuj_mun_land_services": {
+   "title": "خدمات الأراضي",
+   "short": "Fujairah Municipality land services",
+   "publisher": "Fujairah Municipality e-services",
+   "url": "https://portal.fujmun.gov.ae/OnlineEservices/en/eService/ServicePages/services.aspx?packid=1&RK=Land&cType=I",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "fuj_mun_lease_service": {
+   "title": "طلب توثيق عقد ايجار",
+   "short": "Fujairah Municipality: lease attestation service",
+   "publisher": "Fujairah Municipality e-services",
+   "url": "https://portal.fujmun.gov.ae/OnlineEservices/en/eService/ServicePages/service_information.aspx?serviceId=390",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "2% للسكنية والتجارية ، 12% الصناعية"
+   ]
+  },
+  "fuj_mun_mortgage_service": {
+   "title": "طلب الرهن",
+   "short": "Fujairah Municipality: mortgage service",
+   "publisher": "Fujairah Municipality e-services",
+   "url": "https://portal.fujmun.gov.ae/OnlineEservices/en/eService/ServicePages/service_information.aspx?serviceId=17",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "يعتمد على الخدمة"
+   ]
+  },
+  "fuj_mun_sale_service": {
+   "title": "طلب إصدار ملكية (عقد بيع)",
+   "short": "Fujairah Municipality: sale contract service",
+   "publisher": "Fujairah Municipality e-services",
+   "url": "https://portal.fujmun.gov.ae/OnlineEservices/en/eService/ServicePages/service_information.aspx?serviceId=303",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "حسب المساحة ونوع النشاط"
+   ]
+  },
+  "fuj_portal_news_law1_2017": {
+   "title": "حمد الشرقي يصدر قانونا يمنع بموجبه التصرف في أراضي المنح السكنية أوالمساكن الحكومية في الفجيرة",
+   "short": "Fujairah government news on Law 1/2017",
+   "publisher": "Fujairah Government portal (WAM item)",
+   "url": "https://www.fujairah.ae/ar/Pages/Fujairah-Ruler-issues-law-banning-disposal-of-granted-lands,-government-built-residences.aspx",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "rak_decision10_2017": {
+   "title": "Decision No. 10 of 2017 on special fees on sales of residential immovable property",
+   "short": "RAK Decision 10/2017",
+   "publisher": "RAK Ruler's Court (PDF hosted by RAK Municipality)",
+   "url": "https://mun.rak.ae/wp-content/uploads/2024/09/Decision-No.-10-of-2017-about-fees-of-sale-of-residential-immovable-properties.pdf",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "تستوفي البلدية رسوم على البيوع التي"
+   ]
+  },
+  "rak_decision8_2017": {
+   "title": "Decision No. 8 of 2017 on special fees on sales of immovable property",
+   "short": "RAK Decision 8/2017",
+   "publisher": "RAK Ruler's Court (PDF hosted by RAK Municipality)",
+   "url": "https://mun.rak.ae/wp-content/uploads/2024/09/Decision-No.-8-of-2017-about-Fees-of-Immovable-Properties.pdf",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "rak_decree15_2006": {
+   "title": "Emiri Decree No. (15) of 2006 on mortgage of real estate in investment areas",
+   "short": "RAK Decree 15/2006",
+   "publisher": "RAK Government - Legislative Committee",
+   "url": "https://www.rak.ae/wps/portal/rak/legislative-committee/legislation-search",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "عقد التملك غير الحر: هو عقد"
+   ],
+   "how_to_open": "POST advanced search year 2006"
+  },
+  "rak_decree19_2021": {
+   "title": "Emiri Decree No. (19) of 2021",
+   "short": "RAK Decree 19/2021",
+   "publisher": "RAK Government - Legislative Committee",
+   "url": "https://www.rak.ae/wps/portal/rak/legislative-committee/legislation-search/!ut/p/z1/jZDdDoIwDIWfiHQdy9gu0UTQBNEsouzGLDrJkvGTiD6_QLwF7V3b7_ScFDRcQDfm7SrTu7YxfuhLza8iTThNCM3yTRiSIxYyzrlMFOdwngCGSKlkmAkiJIl3CotivcJUMND_6MlMxeS3Xi8iW_4FliJOwEKGcggZzVpkDNR4w9vKPf30uX0LJSUUgyhAOe7MbRxDebcP8_J9ZyoLyjbQ1acLcYe6FiH7APwnZYA!/dz/d5/L0lHSkovd0RNQU5rQUVnQSEhLzROVkUvYXI!/",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "يجب على المؤجر تحصيل الرسم من"
+   ]
+  },
+  "rak_ecd6_2020": {
+   "title": "Executive Council Decision No. 6 of 2020 exempting stores and warehouses",
+   "short": "RAK EC Decision 6/2020",
+   "publisher": "RAK Executive Council (PDF hosted by RAK Municipality)",
+   "url": "https://mun.rak.ae/wp-content/uploads/2024/09/Decision-No.-6-of-%E2%80%8B2020-Concerning-exempting-stores-and-warehouses-from-registration-fees-for-selling-immovable-property.pdf",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "تعفى جميع المستودعات والمخازن من رسوم"
+   ]
+  },
+  "rak_law11_2021": {
+   "title": "Law No. (11) of 2021",
+   "short": "RAK Law 11/2021",
+   "publisher": "RAK Government - Legislative Committee",
+   "url": "https://www.rak.ae/wps/portal/rak/legislative-committee/legislation-search",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "ينشأ لدى القطاع سجل يسمى السجل"
+   ]
+  },
+  "rak_law8_2021": {
+   "title": "Law No. (8) of 2021, preamble and Article (1)",
+   "short": "RAK Law 8/2021",
+   "publisher": "RAK Government - Legislative Committee",
+   "url": "https://www.rak.ae/wps/portal/rak/legislative-committee/legislation-search",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "وعلى المرسوم الأميري رقم (2) لسنة"
+   ],
+   "how_to_open": "POST keyword search 'المؤجر'"
+  },
+  "rak_mun_lands_sector": {
+   "title": "Lands & Properties Sector",
+   "short": "RAK Municipality: Lands and Properties Sector",
+   "publisher": "RAK Municipality",
+   "url": "https://mun.rak.ae/home/rak-municipality/organizational-structure/lands-properties-sector/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "rak_sanad_lease_faq": {
+   "title": "الأسئلة الشائعة لعقود الإيجار",
+   "short": "RAK Municipality: lease FAQ",
+   "publisher": "RAK Municipality (Sanad)",
+   "url": "https://sanad.mun.rak.ae/docs/%D8%A7%D9%84%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "rak_sanad_lease_terms": {
+   "title": "شروط وأحكام عقد الإيجار في رأس الخيمة",
+   "short": "RAK Municipality: standard lease terms",
+   "publisher": "RAK Municipality (Sanad)",
+   "url": "https://sanad.mun.rak.ae/docs/%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A3%D8%AD%D9%83%D8%A7%D9%85-%D8%B9%D9%82%D8%AF-%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1-%D9%81%D9%8A-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%AE%D9%8A%D9%85%D8%A9",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "لا يجوز زيادة قيمة الإيجار إلا",
+    "يتجدد العقد لفترة مماثلة حسب ما"
+   ]
+  },
+  "rak_sanad_mortgage": {
+   "title": "ZL26 - تسجيل عقد رهن عقاري",
+   "short": "RAK Municipality: mortgage registration",
+   "publisher": "RAK Municipality (Sanad)",
+   "url": "https://sanad.mun.rak.ae/docs/services-card-arabic-temp-38",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "rak_sanad_new_lease": {
+   "title": "ZL41 - عقد إيجار جديد",
+   "short": "RAK Municipality: new lease service",
+   "publisher": "RAK Municipality (Sanad)",
+   "url": "https://sanad.mun.rak.ae/docs/services-card-arabic-temp-7",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "rak_sanad_sale_ar": {
+   "title": "ZL13 - تسجيل عقد البيع العقاري (FAQ)",
+   "short": "RAK Municipality: sale registration (Arabic)",
+   "publisher": "RAK Municipality (Sanad knowledge base)",
+   "url": "https://sanad.mun.rak.ae/docs/services-card-arabic-temp-28",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "rak_sanad_sale_en": {
+   "title": "ZL13 - Real Estate Sale Contract (EN)",
+   "short": "RAK Municipality: sale registration (English)",
+   "publisher": "RAK Municipality (Sanad)",
+   "url": "https://sanad.mun.rak.ae/docs/en/services-card-arabic-temp-28",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "shj_ec_news_2022": {
+   "title": "SEC issues decision allowing all nationalities to own real estate",
+   "short": "Sharjah Executive Council news, 1 Nov 2022",
+   "publisher": "General Secretariat of the Sharjah Executive Council",
+   "url": "https://ec.shj.ae/en/news/sec-issues-decision-allowing-all-nationalities-to-own-real-estate/",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "shj_ecr14_2007": {
+   "title": "ECR No. (14) of 2007 on fees for implementing Law 2/2007",
+   "short": "Sharjah ECR 14/2007",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1733405",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "2% من بدل الإيجار السنوي بحد"
+   ]
+  },
+  "shj_ecr26_2014": {
+   "title": "Executive Council Resolution No. (26) of 2014 on usufruct of real estate in the Emirate of Sharjah",
+   "short": "Sharjah ECR 26/2014",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1752573",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "تكون مدة الانتفاع بحد أقصى (100)"
+   ]
+  },
+  "shj_ecr29_2010": {
+   "title": "ECR No. (29) of 2010, Executive Regulation of Law 5/2010",
+   "short": "Sharjah ECR 29/2010",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1725331",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "2% من قيمة العقار + 500"
+   ]
+  },
+  "shj_ecr29_2022": {
+   "title": "ECR No. (29) of 2022 on regulating insurance mortgage of real estate",
+   "short": "Sharjah ECR 29/2022",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1753399",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "أن يكون المرتهن مصرفاً أو جهة"
+   ]
+  },
+  "shj_ecr30_2022": {
+   "title": "Executive Council Resolution No. (30) of 2022 on ownership of real estate by non-citizens and non-GCC nationals",
+   "short": "Sharjah ECR 30/2022",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1753400",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "يجوز للشخص الطبيعي أو الاعتباري من",
+    "يُستوفى رسم تمليك العقار لغير المواطنين"
+   ]
+  },
+  "shj_ecr39_2015": {
+   "title": "Executive Council Resolution No. (39) of 2015 amending ECR No. (29) of 2010 on real estate registration (fee table)",
+   "short": "Sharjah ECR 39/2015",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1752301",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "4% من قيمة العقار إذا كان",
+    "05% من قيمة الرهن"
+   ]
+  },
+  "shj_ecr43_2024": {
+   "title": "Executive Council Resolution No. (43) of 2024 issuing the Executive Regulation of Law No. (5) of 2024",
+   "short": "Sharjah ECR 43/2024",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1753769",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "أن يكون القياس لتحديد أجرة المثل",
+    "إخطار المستأجر بطلب الإخلاء خلال مدة",
+    "في حال عدم تصديق عقد الإيجار"
+   ]
+  },
+  "shj_law2_2007": {
+   "title": "Law No. (2) of 2007 on regulating the relationship between landlord and tenant in the Emirate of Sharjah (repealed)",
+   "short": "Sharjah Law 2/2007",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1724938",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "لا يجوز للمؤجر - ولأي سبب",
+    "إخطار المستأجر بالإخلاء خلال مدة لا",
+    "تنشأ لجنة أو أكثر تسمى لجنة"
+   ]
+  },
+  "shj_law2_2022": {
+   "title": "Law No. (2) of 2022 amending Law No. (5) of 2010 on Real Estate Registration",
+   "short": "Sharjah Law 2/2022",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1753358",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "التمليك في مناطق ومشاريع التطوير العقاري"
+   ]
+  },
+  "shj_law5_2010": {
+   "title": "Law No. (5) of 2010 on Real Estate Registration in the Emirate of Sharjah",
+   "short": "Sharjah Law 5/2010",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1721283",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "يقتصر حق تملك العقارات في الإمارة",
+    "الدائرة: دائرة التسجيل العقاري ومكاتبها الفرعية."
+   ]
+  },
+  "shj_law5_2024": {
+   "title": "Law No. (5) of 2024 on Leasing of Real Estate in the Emirate of Sharjah",
+   "short": "Sharjah Law 5/2024",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1753688",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "لا يجوز للمؤجر زيادة بدل الإيجار",
+    "كافة المراسلات بين طرفي عقد الإيجار",
+    "لا يجوز للمؤجر أن يطلب إخلاء"
+   ]
+  },
+  "shj_law6_2024": {
+   "title": "Law No. (6) of 2024 on Establishing and Regulating the Rental Disputes Centre",
+   "short": "Sharjah Law 6/2024",
+   "publisher": "Sharjah Official Gazette (Legal Department, Ruler's Office)",
+   "url": "https://og.shj.ae/TashView.aspx?I=1753689",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "يتمتع بالشخصية الاعتبارية والأهلية القانونية اللازمة"
+   ]
+  },
+  "shj_mun_lease_service": {
+   "title": "Request to issue a certified lease contract (Tenancy Contract Services)",
+   "short": "Sharjah Municipality: certified lease service",
+   "publisher": "Sharjah City Municipality",
+   "url": "https://shjmun.gov.ae/servicedirectory/details/683d3a96ff3e1753c064e78c",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "4% من قيمة الإيجار السنوي بحد"
+   ]
+  },
+  "shj_uae_portal_buying": {
+   "title": "Buying property in the UAE (Sharjah section)",
+   "short": "u.ae: buying property (Sharjah part)",
+   "publisher": "u.ae",
+   "url": "https://u.ae/en/information-and-services/moving-to-the-uae/buying-a-property",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "uae_buying_page": {
+   "title": "Expatriates buying a property in the UAE",
+   "short": "u.ae buying a property",
+   "publisher": "u.ae, the UAE Government portal",
+   "url": "https://u.ae/en/information-and-services/moving-to-the-uae/expatriates-buying-a-property-in-the-uae",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "Laws concerning property ownership may differ from one emirate to another"
+   ]
+  },
+  "uae_cbuae_mortgage": {
+   "title": "Regulations Regarding Mortgage Loans (consolidated), Article 3",
+   "short": "CBUAE mortgage regulations",
+   "publisher": "Central Bank of the UAE Rulebook",
+   "url": "https://rulebook.centralbank.ae/node/2850",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "maximum 80% of the value of the property",
+    "maximum LTV for mortgages on property being purchased off plans is 50%"
+   ]
+  },
+  "uae_golden_visa": {
+   "title": "Golden visa (residence for investors and others)",
+   "short": "u.ae Golden visa",
+   "publisher": "u.ae, the UAE Government portal",
+   "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "Minimum capital of AED 2 million"
+   ]
+  },
+  "uaq_decision7_2008": {
+   "title": "قرار رقم (7) لسنة 2008 بشان سند ملكية رهن للاراضى",
+   "short": "UAQ Decision 7/2008",
+   "publisher": "Umm Al Quwain Land and Property Department",
+   "url": "https://ld.uaq.ae/cs/Satellite?blobkey=id&blobwhere=1449653583989&blobheader=application%2Fpdf&blobcol=urldata&blobtable=MungoBlobs",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "uaq_decree6_2014": {
+   "title": "مرسوم رقم (6) لسنة 2014 بشأن اعتماد الرسوم الخاصة بدائرة الأراضي والأملاك",
+   "short": "UAQ Decree 6/2014",
+   "publisher": "Umm Al Quwain Land and Property Department",
+   "url": "https://ld.uaq.ae/cs/Satellite?blobkey=id&blobwhere=1449653584001&blobheader=application%2Fpdf&blobcol=urldata&blobtable=MungoBlobs",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "يُستوفى الرسم المقرر على بيع العقار"
+   ]
+  },
+  "uaq_law1_2009": {
+   "title": "قانون رقم (1) لسنة 2009 بتعديل القانون رقم (3) لسنة 2006",
+   "short": "UAQ Law 1/2009",
+   "publisher": "Umm Al Quwain Land and Property Department",
+   "url": "https://ld.uaq.ae/cs/Satellite?blobkey=id&blobwhere=1449653583965&blobheader=application%2Fpdf&blobcol=urldata&blobtable=MungoBlobs",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "uaq_law3_2006": {
+   "title": "قانون رقم (3) لسنة 2006 في الملكية العقارية",
+   "short": "UAQ Law 3/2006",
+   "publisher": "Umm Al Quwain Land and Property Department",
+   "url": "https://ld.uaq.ae/cs/Satellite?blobkey=id&blobwhere=1449653583977&blobheader=application%2Fpdf&blobcol=urldata&blobtable=MungoBlobs",
+   "language": "ar",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": [
+    "لغير المواطنين ومواطني دول مجلس التعاون"
+   ]
+  },
+  "uaq_ld_home": {
+   "title": "UAQ Land and Property Department home",
+   "short": "UAQ Land and Property Department website",
+   "publisher": "Umm Al Quwain Land and Property Department",
+   "url": "https://ld.uaq.ae/en/home.html",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  },
+  "uaq_uae_portal_leasing": {
+   "title": "Leasing a property in the UAE",
+   "short": "u.ae: leasing a property",
+   "publisher": "UAE Government portal (u.ae)",
+   "url": "https://u.ae/en/information-and-services/moving-to-the-uae/leasing-a-property-in-the-uae",
+   "language": "en",
+   "doc_date": null,
+   "checked": "2026-12-17",
+   "check": []
+  }
+ }
+}

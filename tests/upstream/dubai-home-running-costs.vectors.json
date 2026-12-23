@@ -1,0 +1,519 @@
+{
+ "about": "Shared test cases for the Python and JavaScript libraries. 'expect' keys may be dotted paths. Cases marked dewa_calculator were entered by hand in DEWA's own calculator.",
+ "cases": [
+  {
+   "fn": "dewa_bill",
+   "args": [
+    2500,
+    30
+   ],
+   "kwargs": {
+    "on": "2026-12-13"
+   },
+   "expect": {
+    "electricity.total": 787.5,
+    "water.total": 280.67,
+    "total": 1068.17
+   },
+   "why": "dewa_calculator: entered by hand in DEWA's tariff calculator on 2026-12-13 (residential, no meter charges)"
+  },
+  {
+   "fn": "dewa_bill",
+   "args": [
+    4500,
+    60
+   ],
+   "kwargs": {
+    "on": "2026-12-13"
+   },
+   "expect": {
+    "electricity.total": 1522.5,
+    "water.total": 600.83,
+    "total": 2123.33
+   },
+   "why": "dewa_calculator: entered by hand in DEWA's tariff calculator on 2026-12-13 (residential, no meter charges)"
+  },
+  {
+   "fn": "dewa_bill",
+   "args": [
+    7000,
+    20
+   ],
+   "kwargs": {
+    "on": "2026-12-13"
+   },
+   "expect": {
+    "electricity.total": 2583.0,
+    "water.total": 184.8,
+    "total": 2767.8
+   },
+   "why": "dewa_calculator: entered by hand in DEWA's tariff calculator on 2026-12-13 (residential, no meter charges)"
+  },
+  {
+   "fn": "dewa_bill",
+   "args": [
+    650,
+    12.5
+   ],
+   "kwargs": {
+    "on": "2026-12-13"
+   },
+   "expect": {
+    "electricity.total": 197.93,
+    "water.total": 115.5,
+    "total": 313.43
+   },
+   "why": "dewa_calculator: entered by hand in DEWA's tariff calculator on 2026-12-13 (residential, no meter charges)"
+  },
+  {
+   "fn": "dewa_bill",
+   "args": [
+    1200,
+    18
+   ],
+   "kwargs": {
+    "on": "2026-12-13"
+   },
+   "expect": {
+    "electricity.total": 365.4,
+    "water.total": 166.32,
+    "total": 531.72
+   },
+   "why": "dewa_calculator: entered by hand in DEWA's tariff calculator on 2026-12-13 (residential, no meter charges)"
+  },
+  {
+   "fn": "dewa_bill",
+   "args": [
+    1000,
+    12
+   ],
+   "kwargs": {
+    "on": "2026-12-13",
+    "include_meter_charges": true
+   },
+   "expect": {
+    "electricity.total": 309.75,
+    "water.total": 116.13,
+    "total": 425.88
+   },
+   "why": "meter service charges 5 + 5 AED before VAT"
+  },
+  {
+   "fn": "dewa_bill",
+   "args": [
+    1000,
+    10
+   ],
+   "kwargs": {
+    "on": "2024-06-01"
+   },
+   "expect": {
+    "water_measure": "imperial_gallon",
+    "electricity.total": 304.5,
+    "water.total": 92.39,
+    "total": 396.89
+   },
+   "why": "before March 2025 water was priced per imperial gallon; fuel surcharge 6 fils/kWh, 0.5 fils/IG"
+  },
+  {
+   "fn": "dewa_bill",
+   "args": [
+    1000,
+    10
+   ],
+   "kwargs": {
+    "on": "2021-06-01"
+   },
+   "expect": {
+    "electricity.total": 294.0,
+    "total": 384.08
+   },
+   "why": "fuel surcharge 5 fils/kWh in 2021"
+  },
+  {
+   "fn": "sewerage_fee",
+   "args": [
+    12
+   ],
+   "kwargs": {
+    "on": "2025-06-01"
+   },
+   "expect": {
+    "amount": 39.59
+   },
+   "why": "Decree 47 of 2024 / Decree 1 of 2015: 1.5 fils a gallon in 2025"
+  },
+  {
+   "fn": "sewerage_fee",
+   "args": [
+    12
+   ],
+   "kwargs": {
+    "on": "2026-12-13"
+   },
+   "expect": {
+    "amount": 52.79
+   },
+   "why": "Decree 47 of 2024 / Decree 1 of 2015: 2 fils a gallon in 2026"
+  },
+  {
+   "fn": "sewerage_fee",
+   "args": [
+    12
+   ],
+   "kwargs": {
+    "on": "2027-02-01"
+   },
+   "expect": {
+    "amount": 73.91
+   },
+   "why": "Decree 47 of 2024 / Decree 1 of 2015: 2.8 fils a gallon from 2027"
+  },
+  {
+   "fn": "sewerage_fee",
+   "args": [
+    12
+   ],
+   "kwargs": {
+    "on": "2020-01-01"
+   },
+   "expect": {
+    "amount": 26.4
+   },
+   "why": "Decree 47 of 2024 / Decree 1 of 2015: 1 fil a gallon under Decree 1 of 2015"
+  },
+  {
+   "fn": "sewerage_fee",
+   "args": [
+    12
+   ],
+   "kwargs": {
+    "on": "2026-12-13",
+    "network": "private_network_other"
+   },
+   "expect": {
+    "amount": 13.2
+   },
+   "why": "0.5 fils a gallon on other private networks"
+  },
+  {
+   "fn": "sewerage_fee",
+   "args": [
+    12
+   ],
+   "kwargs": {
+    "on": "2026-12-13",
+    "occupant_is_uae_national": true
+   },
+   "expect": {
+    "amount": 0
+   },
+   "why": "units of UAE nationals are outside the decree"
+  },
+  {
+   "fn": "housing_fee",
+   "args": [
+    55000
+   ],
+   "kwargs": {
+    "on": "2026-12-13"
+   },
+   "expect": {
+    "monthly": 229.17,
+    "annual": 2750.0
+   },
+   "why": "5% of the yearly rent, billed in 12 parts"
+  },
+  {
+   "fn": "housing_fee",
+   "args": [
+    80000
+   ],
+   "kwargs": {
+    "on": "2026-12-13"
+   },
+   "expect": {
+    "monthly": 333.33,
+    "annual": 4000.0
+   },
+   "why": "5% of the yearly rent, billed in 12 parts"
+  },
+  {
+   "fn": "housing_fee",
+   "args": [
+    120000
+   ],
+   "kwargs": {
+    "on": "2026-12-13"
+   },
+   "expect": {
+    "monthly": 500.0,
+    "annual": 6000.0
+   },
+   "why": "5% of the yearly rent, billed in 12 parts"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-12-14T08:30"
+   ],
+   "kwargs": {},
+   "expect": {
+    "band": "peak",
+    "total": 6.3
+   },
+   "why": "Monday morning peak, 6 AED + 5% VAT"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-12-14T12:00"
+   ],
+   "kwargs": {},
+   "expect": {
+    "band": "low_peak",
+    "total": 4.2
+   },
+   "why": "Monday off-peak 4 AED + VAT"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-12-14T09:59"
+   ],
+   "kwargs": {},
+   "expect": {
+    "band": "peak",
+    "total": 6.3
+   },
+   "why": "last minute of the morning peak"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-12-14T10:00"
+   ],
+   "kwargs": {},
+   "expect": {
+    "band": "low_peak",
+    "total": 4.2
+   },
+   "why": "off-peak starts at 10:00"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-12-14T00:30"
+   ],
+   "kwargs": {},
+   "expect": {
+    "band": "low_peak",
+    "total": 4.2
+   },
+   "why": "after midnight still 4 AED until 01:00"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-12-14T01:00"
+   ],
+   "kwargs": {},
+   "expect": {
+    "band": "off_peak",
+    "total": 0.0
+   },
+   "why": "free 01:00-06:00"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-12-13T08:30"
+   ],
+   "kwargs": {},
+   "expect": {
+    "band": "peak",
+    "total": 4.2
+   },
+   "why": "Sunday: 4 AED all day"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-12-13T03:00"
+   ],
+   "kwargs": {},
+   "expect": {
+    "band": "off_peak",
+    "total": 0.0
+   },
+   "why": "Sunday night free"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-12-13T08:30"
+   ],
+   "kwargs": {
+    "holiday_or_event": true
+   },
+   "expect": {
+    "band": "peak",
+    "total": 6.3
+   },
+   "why": "holiday or event on a Sunday: weekday rates"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-05-04T08:30"
+   ],
+   "kwargs": {},
+   "expect": {
+    "band": "peak",
+    "total": 6.0
+   },
+   "why": "before 1 June 2026: no VAT on tolls"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-02-23T10:00"
+   ],
+   "kwargs": {
+    "ramadan": true
+   },
+   "expect": {
+    "band": "peak",
+    "total": 6.0
+   },
+   "why": "Ramadan: peak 09:00-17:00"
+  },
+  {
+   "fn": "salik_toll",
+   "args": [
+    "2026-02-23T08:00"
+   ],
+   "kwargs": {
+    "ramadan": true
+   },
+   "expect": {
+    "band": "low_peak",
+    "total": 4.0
+   },
+   "why": "Ramadan: 07:00-09:00 off-peak"
+  },
+  {
+   "fn": "parking_code",
+   "args": [
+    "365N"
+   ],
+   "kwargs": {},
+   "expect": {
+    "community_no": 365,
+    "name_en": "AL QOUZ IND.SECOND",
+    "letters": "N",
+    "rta_paid_parking_area": "AREA 365"
+   },
+   "why": "3 digits = Dubai Municipality community number, letters = tariff"
+  },
+  {
+   "fn": "parking_code",
+   "args": [
+    "318AP"
+   ],
+   "kwargs": {},
+   "expect": {
+    "letters": "AP",
+    "premium": true,
+    "name_en": "AL KARAMA"
+   },
+   "why": "two letters ending in P = premium"
+  },
+  {
+   "fn": "parking_fee",
+   "args": [
+    "AP",
+    1
+   ],
+   "kwargs": {
+    "peak": true
+   },
+   "expect": 6.3,
+   "why": "Parkin zone tariff page, fares as shown (incl. VAT)"
+  },
+  {
+   "fn": "parking_fee",
+   "args": [
+    "B",
+    14
+   ],
+   "kwargs": {},
+   "expect": 31.5,
+   "why": "Parkin zone tariff page, fares as shown (incl. VAT)"
+  },
+  {
+   "fn": "parking_fee",
+   "args": [
+    "365C",
+    2
+   ],
+   "kwargs": {
+    "peak": true
+   },
+   "expect": 8.4,
+   "why": "Parkin zone tariff page, fares as shown (incl. VAT)"
+  },
+  {
+   "fn": "parking_fee",
+   "args": [
+    "A",
+    1
+   ],
+   "kwargs": {},
+   "expect": 4.2,
+   "why": "Parkin zone tariff page, fares as shown (incl. VAT)"
+  },
+  {
+   "fn": "monthly_costs",
+   "args": [
+    1000,
+    12
+   ],
+   "kwargs": {
+    "on": "2026-12-13",
+    "annual_rent": 80000,
+    "salik": [
+     [
+      "2026-12-14T08:30",
+      20
+     ]
+    ]
+   },
+   "expect": {
+    "total": 938.0
+   },
+   "why": "README sample 1BR, summer"
+  },
+  {
+   "fn": "monthly_costs",
+   "args": [
+    400,
+    12
+   ],
+   "kwargs": {
+    "on": "2026-12-13",
+    "annual_rent": 80000,
+    "salik": [
+     [
+      "2026-12-14T08:30",
+      20
+     ]
+    ]
+   },
+   "expect": {
+    "total": 755.3
+   },
+   "why": "README sample 1BR, winter"
+  }
+ ]
+}

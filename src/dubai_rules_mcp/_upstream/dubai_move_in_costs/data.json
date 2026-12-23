@@ -1,0 +1,1131 @@
+{
+ "items": [
+  {
+   "id": "rent.first_cheque",
+   "title": "First rent cheque",
+   "title_ar": "شيك الإيجار الأول",
+   "basis": "contract",
+   "value": "annual_rent / number_of_cheques",
+   "unit": "AED",
+   "formula": "annual rent divided by the number of cheques agreed; with one cheque the whole year is paid at signing",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "sign",
+   "returned": "no",
+   "bucket": "rent",
+   "negotiable": true,
+   "payer": "tenant",
+   "vat": "none: residential rent is generally exempt from VAT (MoF)",
+   "applies_to": "every tenancy; the number of cheques is agreed with the landlord or broker",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uae_leasing",
+     "where": "Rent rates: 'one payment or through multiple payments as agreed', 'post-dated cheques covering payments for the agreed lease period'"
+    },
+    {
+     "id": "mof_vat",
+     "where": "VAT on real estate"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "This is rent paid ahead, not a fee. Payment schedules, cheque dates and amounts in words (English and Arabic) are in the sister repository taza-ae/dubai-rent-cheques; this repository uses only the first payment.",
+   "see_also": [
+    "https://github.com/taza-ae/dubai-rent-cheques"
+   ]
+  },
+  {
+   "id": "deposit.security",
+   "title": "Security deposit to the landlord",
+   "title_ar": "تأمين المالك",
+   "basis": "custom",
+   "value": {
+    "unfurnished": 0.05,
+    "furnished": 0.1
+   },
+   "unit": "share of the annual rent",
+   "formula": "annual rent × 5% unfurnished or × 10% furnished, by custom; the contract sets the actual amount",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "sign",
+   "returned": "yes",
+   "bucket": "returned",
+   "return_how": "At the end of the lease, hand back the home in the condition received (ordinary wear and tear excepted, Law 26/2007 art. 21), with keys, access cards and the final DEWA, cooling and gas bills settled (DEWA sends a clearance certificate once its final bill is paid). The landlord refunds the deposit or what remains after repairs (art. 20). If it is not refunded, the tenant can file a money claim at the Rental Disputes Center (see rdc.money_claim_fee).",
+   "return_when": "at the end of the lease; the law names no number of days",
+   "negotiable": true,
+   "payer": "tenant",
+   "vat": "none",
+   "applies_to": "a landlord MAY take a deposit (Law 26/2007 art. 20); no law or official page we read sets its amount",
+   "effective_from": "2007",
+   "effective_from_basis": "Law No. 26 of 2007, art. 20, for the right to take a refundable deposit; the 5%/10% figures are market custom with no start date",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "law26_2007",
+     "where": "Articles (20) and (21)"
+    },
+    {
+     "id": "gulfnews_deposit_2024",
+     "where": "'How much should the security deposit be?': law does not specify an amount; industry standard 5% unfurnished, 10% furnished, can change by agreement"
+    },
+    {
+     "id": "khaleejtimes_guide_2023",
+     "where": "'There are a few costs to expect': 5% unfurnished, 10% furnished, refunded at the end minus damages"
+    }
+   ],
+   "kind": "secondary",
+   "checked": "2026-12-17",
+   "note": "CUSTOM, NOT LAW. The 5% and 10% are what brokers and the press describe as usual; a landlord may ask for more for luxury interiors (7.5% or 10% for unfurnished is quoted in the Gulf News article) and a tenant may negotiate. The deposit amount is written into the registered contract. Pass deposit_rate to the calculator to use your own figure."
+  },
+  {
+   "id": "agency.commission",
+   "title": "Broker's commission",
+   "title_ar": "عمولة الوسيط",
+   "basis": "custom",
+   "value": 0.05,
+   "unit": "share of the annual rent, upper end as stated by u.ae",
+   "formula": "annual rent × agreed rate (u.ae: 'up to 5 per cent'), plus 5% VAT if the brokerage is VAT-registered; zero when renting directly from the owner",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "sign",
+   "returned": "no",
+   "bucket": "spent",
+   "negotiable": true,
+   "payer": "tenant",
+   "vat": "5%: the broker's service is not on the exempt list; residential rent itself is exempt (MoF)",
+   "applies_to": "when a broker finds the home or arranges the lease; u.ae: 'some brokers may require a commission fee, up to 5 per cent of the total amount of rent'",
+   "effective_from": null,
+   "effective_from_basis": "market practice; u.ae describes it without a date",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uae_leasing",
+     "where": "Rent rates"
+    },
+    {
+     "id": "mof_vat",
+     "where": "standard rate of 5%; residential supplies generally exempt"
+    },
+    {
+     "id": "khaleejtimes_guide_2023",
+     "where": "'agency fee of 5 per cent of the annual rent'"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "CUSTOM, NOT A FIXED FEE. No Dubai law we read sets a leasing commission; the government portal describes 5% as an upper end that 'some brokers may require'. It is agreed between tenant and broker before signing. Brokers in Dubai must be registered with the Dubai Land Department; u.ae links to the register. The VAT line is our reading of the MoF page: VAT applies at 5% to taxable services, and only residential property supplies are named as exempt."
+  },
+  {
+   "id": "ejari.registration",
+   "title": "Ejari: registering the tenancy contract",
+   "title_ar": "تسجيل عقد الإيجار في إيجاري",
+   "basis": "official_fee",
+   "value": {
+    "online": 177.75,
+    "trustee_centre": 220
+   },
+   "unit": "AED per contract",
+   "formula": "online (Dubai REST app or DLD website): 100 registration + 10 knowledge + 10 innovation + 55 service partner + 2.75 VAT = 177.75; at a Real Estate Services Trustee centre: 100 + 10 + 10 + 95 + VAT, total given as 220",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "ejari",
+   "returned": "no",
+   "bucket": "spent",
+   "negotiable": false,
+   "payer": "the applicant; at a trustee centre the applicant must be the tenant or the tenant's legal representative (DLD terms). Who bears it can be agreed in the contract.",
+   "vat": "included in the totals, on the service partner part only",
+   "applies_to": "every tenancy contract in Dubai, on registration and again on each renewal; registration is needed to connect electricity, water, gas and telecoms (u.ae)",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the page; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_ejari",
+     "where": "Fees; Terms; Expected Completion Time"
+    },
+    {
+     "id": "uae_leasing",
+     "where": "Registering lease agreements"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "At a trustee centre the parts add up to 219.75; the page's total is 220 and that is the figure used. Same record as ejari.registration_fee in taza-ae/dubai-property-rules.",
+   "see_also": [
+    "https://github.com/taza-ae/dubai-property-rules"
+   ]
+  },
+  {
+   "id": "dewa.security_deposit",
+   "title": "DEWA security deposit (electricity and water)",
+   "title_ar": "تأمين هيئة كهرباء ومياه دبي",
+   "basis": "official_fee",
+   "value": {
+    "flat": 2000,
+    "villa": 4000
+   },
+   "unit": "AED",
+   "formula": "AED 2,000 for a flat, AED 4,000 for a villa (residential premises)",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "dewa",
+   "returned": "yes",
+   "bucket": "returned",
+   "return_how": "Request move-out (deactivation) from DEWA and choose the refund method: IBAN, cheque, or transfer to another active DEWA account. The final bill and the move-out fee are settled first; DEWA then sends a clearance certificate. Moving to another home of the same type, the deposit can be moved to the new account.",
+   "return_when": "after move-out: final bill within 24 working hours of disconnection, then the refund",
+   "negotiable": false,
+   "payer": "the account holder (the tenant)",
+   "vat": "none stated",
+   "applies_to": "tenants outside free zones get the account number and deposit amount from DEWA by email and SMS after Ejari is registered",
+   "effective_from": null,
+   "effective_from_basis": "not stated; the same figures appear in the archived copy of 19 November 2025",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_move_in",
+     "where": "Service Fees: Security Deposit"
+    },
+    {
+     "id": "dewa_move_out",
+     "where": "Service Requirements: method of Security Deposit refund; Service Delivery Time"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "For non-residential premises DEWA works the deposit out from consumption. An owner's deposit is refunded only when the home is sold."
+  },
+  {
+   "id": "dewa.activation",
+   "title": "DEWA activation charges (move-in)",
+   "title_ar": "رسوم تفعيل الكهرباء والمياه",
+   "basis": "official_fee",
+   "value": {
+    "small_meter": 155,
+    "large_meter": 330,
+    "parts": {
+     "connection_small": 125,
+     "connection_large": 300,
+     "registration": 10,
+     "knowledge": 10,
+     "innovation": 10
+    }
+   },
+   "unit": "AED",
+   "formula": "connection (125 small meters, 300 large meters) + 10 registration + 10 knowledge + 10 innovation",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "dewa",
+   "returned": "no",
+   "bucket": "spent",
+   "negotiable": false,
+   "payer": "the account holder",
+   "vat": "not stated on the page; not added",
+   "applies_to": "every new electricity and water account. 'Small meters' are directly connected meters (single or three phase); 'large meters' are connected through current transformers. Holders of the Thukher and Sanad cards (UAE nationals) get 50% off the activation charges.",
+   "effective_from": "2026-01-23",
+   "effective_from_basis": "NOT the real start date: the earliest archived copy we found showing 125 for small meters is of 23 January 2026; the copy of 19 November 2025 shows 100",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_move_in",
+     "where": "Service Fees: Activation Charges"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "Many guides still give AED 100 (or 110 or 130) for activation; the small-meter connection charge on DEWA's page rose from 100 to 125 between 19 November 2025 and 23 January 2026 (archived copies)."
+  },
+  {
+   "id": "dewa.activation",
+   "title": "DEWA activation charges (move-in), earlier version",
+   "title_ar": "رسوم تفعيل الكهرباء والمياه",
+   "basis": "official_fee",
+   "value": {
+    "small_meter": 130,
+    "large_meter": 330,
+    "parts": {
+     "connection_small": 100,
+     "connection_large": 300,
+     "registration": 10,
+     "knowledge": 10,
+     "innovation": 10
+    }
+   },
+   "unit": "AED",
+   "formula": "connection (100 small meters, 300 large meters) + 10 registration + 10 knowledge + 10 innovation",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "dewa",
+   "returned": "no",
+   "bucket": "spent",
+   "negotiable": false,
+   "payer": "the account holder",
+   "vat": "not stated on the page; not added",
+   "applies_to": "as above",
+   "effective_from": null,
+   "effective_from_basis": "unknown; shown in the archived copy of 19 November 2025",
+   "effective_to": "2026-01-22",
+   "sources": [
+    {
+     "id": "dewa_move_in_2025",
+     "where": "Service Fees: Activation Charges"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "Kept for history. effective_to is the day before the first archived copy showing 125; the real change date lies between 19 November 2025 and 23 January 2026."
+  },
+  {
+   "id": "dm.housing_fee",
+   "title": "Dubai Municipality housing fee",
+   "title_ar": "رسوم السكن لبلدية دبي",
+   "basis": "official_fee",
+   "value": 0.05,
+   "unit": "share of the annual rent, billed in twelve monthly parts on the DEWA bill",
+   "formula": "annual rent × 5% ÷ 12 on each monthly DEWA bill",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "first_year",
+   "step": "first_bill",
+   "returned": "no",
+   "bucket": "spent",
+   "negotiable": false,
+   "payer": "tenant",
+   "vat": "none stated",
+   "applies_to": "tenants in Dubai, on the yearly rent of the registered contract; continues every year of the tenancy",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked; neither page gives a start date",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uae_leasing",
+     "where": "Registering lease agreements (Dubai)"
+    },
+    {
+     "id": "dm_services",
+     "where": "Adjust Housing Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "Not paid before the keys, so it is not in the 'before the keys' total, but it is a cost of the first year and of every year after. Same record as dm.housing_fee in taza-ae/dubai-home-running-costs. UAE nationals are widely reported to be exempt; the official pages we read do not say so, so the calculator does not assume it.",
+   "see_also": [
+    "https://github.com/taza-ae/dubai-home-running-costs"
+   ]
+  },
+  {
+   "id": "cooling.account",
+   "title": "District cooling (chiller) account: deposit and connection",
+   "title_ar": "حساب التبريد المركزي: التأمين والتوصيل",
+   "basis": "company_price",
+   "value": null,
+   "unit": "AED, set by the cooling provider of the building",
+   "formula": "no single figure; enter what your provider quotes",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "utilities",
+   "returned": "deposit: usually yes, on closing the account; connection charge: no",
+   "bucket": "depends",
+   "negotiable": false,
+   "payer": "tenant, where the building's cooling is billed to the tenant ('chiller free' means the landlord pays)",
+   "vat": "as charged by the provider",
+   "applies_to": "homes cooled by a district cooling network instead of air-conditioners on the DEWA meter",
+   "effective_from": "2021-03-04",
+   "effective_from_basis": "Executive Council Resolution No. 6 of 2021, issued 4 March 2021",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecr6_2021",
+     "where": "Article (12): connection, disconnection and reconnection charges, capacity charges, consumption tariffs, meter maintenance, low Delta T and excess load surcharges, billing service charges all need the approval of the Supreme Council of Energy; (b) no provider may collect a charge the SCE has not approved"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "OFFICIAL LIMIT, NOT A PRICE. The resolution fixes no amount; it says every charge must be approved by the Supreme Council of Energy. A security deposit is not named in its list, which is not exhaustive ('without limitation'). Ask the provider for the approved charges. The capacity part of a monthly chiller bill is due even when the home is empty. Bill structure: taza-ae/dubai-home-running-costs.",
+   "see_also": [
+    "https://github.com/taza-ae/dubai-home-running-costs"
+   ]
+  },
+  {
+   "id": "gas.account",
+   "title": "Piped gas account: deposit and connection",
+   "title_ar": "حساب الغاز: التأمين والتوصيل",
+   "basis": "company_price",
+   "value": null,
+   "unit": "AED, set by the gas company that serves the building",
+   "formula": "no official figure; enter what the gas company quotes",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "utilities",
+   "returned": "deposit: usually yes, on closing the account; connection charge: no",
+   "bucket": "depends",
+   "negotiable": false,
+   "payer": "tenant",
+   "vat": "as charged by the company",
+   "applies_to": "buildings with a central gas supply; many homes have none",
+   "effective_from": null,
+   "effective_from_basis": "n/a",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uae_leasing",
+     "where": "Registering lease agreements: registration of the lease is needed to connect utilities including gas"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "No official fee table found. The source only shows that Ejari comes first."
+  },
+  {
+   "id": "internet.setup",
+   "title": "Home internet: installation and first month",
+   "title_ar": "الإنترنت المنزلي: التركيب والشهر الأول",
+   "basis": "company_price",
+   "value": null,
+   "unit": "AED, set by the telecom operator and plan",
+   "formula": "no official figure; enter what the operator quotes",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "utilities",
+   "returned": "no (a router deposit, if any, may be)",
+   "bucket": "depends",
+   "negotiable": false,
+   "payer": "tenant",
+   "vat": "as charged by the operator",
+   "applies_to": "every home that needs a fixed line; Ejari is needed first (u.ae lists telecommunications among the utilities that need a registered lease)",
+   "effective_from": null,
+   "effective_from_basis": "n/a",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uae_leasing",
+     "where": "Registering lease agreements"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "Prices change often and are commercial; this repository keeps none."
+  },
+  {
+   "id": "building.move_in_permit",
+   "title": "Building or community move-in permit",
+   "title_ar": "تصريح الانتقال من إدارة المبنى",
+   "basis": "building_rule",
+   "value": null,
+   "unit": "AED, set by the building or master community management",
+   "formula": "no official figure; ask the building management (some ask a refundable damage deposit, some a fee, some nothing)",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "before_keys",
+   "step": "permit",
+   "returned": "deposit: usually yes after the move; fee: no",
+   "bucket": "depends",
+   "negotiable": false,
+   "payer": "tenant, or the moving company on the tenant's behalf",
+   "vat": "as charged",
+   "applies_to": "many towers and gated communities; the permit usually asks for the Ejari certificate and a booking of the service lift or a time slot",
+   "effective_from": null,
+   "effective_from_basis": "n/a",
+   "effective_to": null,
+   "sources": [],
+   "kind": "none",
+   "checked": "2026-12-17",
+   "note": "No official source sets or lists these; they are building rules. Listed so the checklist does not forget it. Moving company charges are left out for the same reason."
+  },
+  {
+   "id": "ejari.renewal",
+   "title": "Ejari renewal at the start of year two",
+   "title_ar": "تجديد إيجاري في السنة الثانية",
+   "basis": "official_fee",
+   "value": {
+    "online": 177.75,
+    "trustee_centre": 220
+   },
+   "unit": "AED per contract",
+   "formula": "same fees as registration: the DLD service is 'Register / Renew Tenancy Contract'",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "renewal",
+   "step": "renew",
+   "returned": "no",
+   "bucket": "spent",
+   "negotiable": false,
+   "payer": "the applicant",
+   "vat": "included",
+   "applies_to": "each renewal of a tenancy contract",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_ejari",
+     "where": "Description and Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17"
+  },
+  {
+   "id": "renewal.notice_and_cap",
+   "title": "Rent change at renewal: 90 days' notice and the legal cap",
+   "title_ar": "تغيير الإيجار عند التجديد: إخطار 90 يوماً والحد القانوني",
+   "basis": "law",
+   "value": {
+    "notice_days": 90,
+    "max_increase_pct_by_gap": [
+     [
+      10,
+      0
+     ],
+     [
+      20,
+      5
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      40,
+      15
+     ],
+     [
+      null,
+      20
+     ]
+    ]
+   },
+   "unit": "days; percent",
+   "formula": "a party who wants to change any term, including the rent, must tell the other at least 90 days before the lease ends (unless agreed otherwise); the increase may not exceed the band set by Decree 43/2013 from the gap between the current rent and the RERA Rent Index average",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "renewal",
+   "step": "notice",
+   "returned": "n/a",
+   "bucket": "rent",
+   "negotiable": false,
+   "payer": "tenant",
+   "vat": "none",
+   "applies_to": "renewal of a lease in Dubai, free zones included (Decree 43 art. 2)",
+   "effective_from": "2008-12-01",
+   "effective_from_basis": "Law 33/2008 for the notice; Decree 43/2013 in force 18 December 2013 for the cap",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "law33_2008",
+     "where": "art. 14 of Law 26/2007 as replaced"
+    },
+    {
+     "id": "decree43_2013",
+     "where": "Articles (1) to (4)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "The calculator takes the year-two rent increase as an input; work out the allowed figure with max_rent_increase() in taza-ae/dubai-property-rules and the official DLD Rental Index.",
+   "see_also": [
+    "https://github.com/taza-ae/dubai-property-rules"
+   ]
+  },
+  {
+   "id": "dewa.move_out_fee",
+   "title": "DEWA move-out (deactivation) charges",
+   "title_ar": "رسوم إيقاف الكهرباء والمياه عند المغادرة",
+   "basis": "official_fee",
+   "value": {
+    "small_meter": 145,
+    "large_meter": 320,
+    "parts": {
+     "disconnection_small": 125,
+     "disconnection_large": 300,
+     "knowledge": 10,
+     "innovation": 10
+    }
+   },
+   "unit": "AED",
+   "formula": "disconnection (125 small meters, 300 large meters) + 10 knowledge + 10 innovation",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "move_out",
+   "step": "move_out",
+   "returned": "no",
+   "bucket": "spent",
+   "negotiable": false,
+   "payer": "the account holder",
+   "vat": "not stated; not added",
+   "applies_to": "closing an electricity and water account; all earlier bills must be paid before move-out is requested",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked; an archived copy of 10 June 2024 shows AED 100 for small meters",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_move_out",
+     "where": "Service Fees; Service Limitations; Service Delivery Time"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "Usually settled from the DEWA deposit with the final bill, so less than AED 2,000 (or 4,000) comes back."
+  },
+  {
+   "id": "rdc.money_claim_fee",
+   "title": "Rental Disputes Center fee for a money claim (for example, an unreturned deposit)",
+   "title_ar": "رسوم المطالبة المالية لدى مركز فض المنازعات الإيجارية",
+   "basis": "official_fee",
+   "value": {
+    "rate": 0.035,
+    "min": 500,
+    "max": 15000,
+    "process_service": 100,
+    "knowledge": 10,
+    "innovation": 10,
+    "trustee_centre_partner_fee": 130,
+    "vat_on_partner_fee": 0.05
+   },
+   "unit": "AED",
+   "formula": "3.5% of the amount claimed, not less than 500 and not more than 15,000, + 100 process service + 10 knowledge + 10 innovation; through a trustee centre add 130 + VAT. Half the court fee for basic claims is refunded if the case is settled in conciliation.",
+   "home": [
+    "flat",
+    "villa"
+   ],
+   "furnished": [
+    "unfurnished",
+    "furnished"
+   ],
+   "stage": "dispute",
+   "step": "dispute",
+   "returned": "partly: half the court fee comes back if the case settles in conciliation",
+   "bucket": "spent",
+   "negotiable": false,
+   "payer": "the claimant",
+   "vat": "on the trustee partner fee only",
+   "applies_to": "monetary claims at the Rental Disputes Center, filed as a dispute lawsuit for amicable settlement; documents in Arabic or legally translated",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked; the archived copy of 8 May 2026 shows the same figures",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "rdc_amicable",
+     "where": "Service Fees; Service Terms"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "note": "Because of the AED 500 floor, any claim under AED 14,286 pays the floor: claiming back a AED 4,250 deposit online costs AED 620 before any refund, about 15% of the deposit. Eviction, renewal and rent claims use the same 3.5% with a cap of AED 20,000."
+  }
+ ],
+ "timeline": {
+  "about": "The order of steps from agreeing a lease to getting a deposit back. 'day' is typical, not a legal deadline, except where 'rule' cites a source. The order of sign → Ejari → DEWA is set by the systems: Ejari needs the signed contract, and DEWA opens the account only after Ejari. The Arabic text was written by us and has not yet been read by a native speaker.",
+  "steps": [
+   {
+    "id": "agree",
+    "day": "Day 0",
+    "day_ar": "اليوم 0",
+    "en": "Agree the rent, number of cheques, deposit and commission in writing. If a holding deposit is asked, get a receipt saying whether it counts towards the deposit or the rent.",
+    "ar": "اتفق كتابةً على الإيجار وعدد الشيكات والتأمين والعمولة. إذا طُلب مبلغ حجز، فاحصل على إيصال يوضح هل يُحتسب من التأمين أو من الإيجار.",
+    "items": [],
+    "rule": null,
+    "sources": []
+   },
+   {
+    "id": "sign",
+    "day": "Day 1",
+    "day_ar": "اليوم 1",
+    "en": "Sign the Unified Tenancy Contract. Hand over the rent cheques (the first is usually dated the start day), the security deposit and the broker's commission plus VAT. Bring passport, residence visa and Emirates ID.",
+    "ar": "وقّع عقد الإيجار الموحد. سلّم شيكات الإيجار (الأول عادةً بتاريخ بداية العقد) والتأمين وعمولة الوسيط مع ضريبة القيمة المضافة. أحضر جواز السفر وتأشيرة الإقامة والهوية الإماراتية.",
+    "items": [
+     "rent.first_cheque",
+     "deposit.security",
+     "agency.commission"
+    ],
+    "rule": "u.ae lists passport, residence visa, Emirates ID and post-dated cheques",
+    "sources": [
+     "uae_leasing"
+    ]
+   },
+   {
+    "id": "ejari",
+    "day": "Day 1 to 2",
+    "day_ar": "اليوم 1 إلى 2",
+    "en": "Register the contract in Ejari (Dubai REST app, DLD website or a trustee centre: about 25 minutes there). Keep the certificate: DEWA, gas, internet and the building all ask for it.",
+    "ar": "سجّل العقد في نظام إيجاري (تطبيق دبي ريست أو موقع دائرة الأراضي والأملاك أو أحد مراكز أمناء الخدمات العقارية، نحو 25 دقيقة). احتفظ بالشهادة، فهي مطلوبة لهيئة كهرباء ومياه دبي والغاز والإنترنت وإدارة المبنى.",
+    "items": [
+     "ejari.registration"
+    ],
+    "rule": "Ejari is needed to connect electricity, water, gas and telecoms",
+    "sources": [
+     "dld_ejari",
+     "uae_leasing"
+    ]
+   },
+   {
+    "id": "dewa",
+    "day": "Day 1 to 3",
+    "day_ar": "اليوم 1 إلى 3",
+    "en": "DEWA emails and texts the new account number and the deposit to pay. Pay the deposit and activation charges; power and water come on within 15 working hours (Monday to Saturday, 7:00 to 20:00).",
+    "ar": "ترسل هيئة كهرباء ومياه دبي رقم الحساب الجديد ومبلغ التأمين بالبريد الإلكتروني والرسائل النصية. ادفع التأمين ورسوم التفعيل، ويتم التوصيل خلال 15 ساعة عمل (من الاثنين إلى السبت، من 7:00 إلى 20:00).",
+    "items": [
+     "dewa.security_deposit",
+     "dewa.activation"
+    ],
+    "rule": "DEWA opens the account after Ejari; supply within 15 working hours of payment",
+    "sources": [
+     "dewa_move_in"
+    ]
+   },
+   {
+    "id": "utilities",
+    "day": "Day 2 to 7",
+    "day_ar": "اليوم 2 إلى 7",
+    "en": "Open the district cooling account if the building has one, the gas account if there is piped gas, and book internet installation. Ask each for its deposit, connection charge and whether the deposit comes back.",
+    "ar": "افتح حساب التبريد المركزي إن وُجد، وحساب الغاز إن كان الغاز موصولاً بالأنابيب، واحجز تركيب الإنترنت. اسأل كل جهة عن التأمين ورسوم التوصيل وهل يُسترد التأمين.",
+    "items": [
+     "cooling.account",
+     "gas.account",
+     "internet.setup"
+    ],
+    "rule": "district cooling charges must be approved by the Supreme Council of Energy",
+    "sources": [
+     "ecr6_2021",
+     "uae_leasing"
+    ]
+   },
+   {
+    "id": "permit",
+    "day": "Day 2 to 7",
+    "day_ar": "اليوم 2 إلى 7",
+    "en": "Ask the building or community management for a move-in permit and a lift or time slot; ask whether a damage deposit is taken and how it is returned.",
+    "ar": "اطلب من إدارة المبنى أو المجمع تصريح الانتقال وموعداً للمصعد، واسأل هل يُؤخذ تأمين عن الأضرار وكيف يُسترد.",
+    "items": [
+     "building.move_in_permit"
+    ],
+    "rule": null,
+    "sources": []
+   },
+   {
+    "id": "keys",
+    "day": "Move-in day",
+    "day_ar": "يوم الانتقال",
+    "en": "Collect the keys and access cards. Photograph every room, meter readings and existing damage, and send the pictures to the landlord or broker: they are your evidence for the deposit.",
+    "ar": "استلم المفاتيح وبطاقات الدخول. صوّر كل غرفة وقراءات العدادات وأي أضرار قائمة، وأرسل الصور إلى المالك أو الوسيط، فهي دليلك لاسترداد التأمين.",
+    "items": [],
+    "rule": "the home must be returned in the condition received, except ordinary wear and tear (Law 26/2007 art. 21)",
+    "sources": [
+     "law26_2007"
+    ]
+   },
+   {
+    "id": "first_bill",
+    "day": "About month 1",
+    "day_ar": "نحو الشهر الأول",
+    "en": "The first DEWA bill includes one twelfth of the housing fee (5% of the yearly rent), and every bill after it does too.",
+    "ar": "تتضمن أول فاتورة من هيئة كهرباء ومياه دبي جزءاً من اثني عشر من رسوم السكن (5% من الإيجار السنوي)، وكذلك كل فاتورة بعدها.",
+    "items": [
+     "dm.housing_fee"
+    ],
+    "rule": "housing fee 5% of the yearly rent, added to the monthly bills",
+    "sources": [
+     "uae_leasing"
+    ]
+   },
+   {
+    "id": "notice",
+    "day": "90 days before the end",
+    "day_ar": "قبل نهاية العقد بـ 90 يوماً",
+    "en": "Last day for either side to give notice of any change to the terms, including the rent, unless the contract says otherwise. A rent rise is capped by Decree 43/2013.",
+    "ar": "آخر موعد لأي طرف للإخطار بتغيير شروط العقد، ومنها الإيجار، ما لم ينص العقد على غير ذلك. زيادة الإيجار محدودة بالمرسوم رقم 43 لسنة 2013.",
+    "items": [
+     "renewal.notice_and_cap"
+    ],
+    "rule": "Law 26/2007 art. 14 as amended by Law 33/2008",
+    "sources": [
+     "law33_2008",
+     "decree43_2013"
+    ]
+   },
+   {
+    "id": "renew",
+    "day": "End of year one",
+    "day_ar": "نهاية السنة الأولى",
+    "en": "Renew the Ejari registration and hand over the new cheques. The security and DEWA deposits usually stay where they are.",
+    "ar": "جدّد تسجيل إيجاري وسلّم الشيكات الجديدة. يبقى تأمين المالك وتأمين الهيئة عادةً كما هما.",
+    "items": [
+     "ejari.renewal"
+    ],
+    "rule": null,
+    "sources": [
+     "dld_ejari"
+    ]
+   },
+   {
+    "id": "move_out",
+    "day": "Leaving",
+    "day_ar": "عند المغادرة",
+    "en": "Request DEWA move-out and choose how the deposit is refunded; pay the final bill and keep the clearance certificate. Close cooling and gas accounts the same way. Hand back keys and cards and ask the landlord for the deposit.",
+    "ar": "اطلب من الهيئة إيقاف الخدمة واختر طريقة استرداد التأمين، وادفع الفاتورة النهائية واحتفظ بشهادة براءة الذمة. أغلق حسابات التبريد والغاز بالطريقة نفسها. سلّم المفاتيح والبطاقات واطلب من المالك إعادة التأمين.",
+    "items": [
+     "dewa.move_out_fee"
+    ],
+    "rule": "the landlord refunds the deposit or what remains of it at the end of the lease (Law 26/2007 art. 20)",
+    "sources": [
+     "dewa_move_out",
+     "law26_2007"
+    ]
+   },
+   {
+    "id": "dispute",
+    "day": "If the deposit is not returned",
+    "day_ar": "إذا لم يُعَد التأمين",
+    "en": "File a money claim at the Rental Disputes Center: 3.5% of the amount, at least AED 500, plus AED 120 in other fees online. Half the court fee comes back if the case settles in conciliation.",
+    "ar": "قدّم مطالبة مالية لدى مركز فض المنازعات الإيجارية: 3.5% من المبلغ وبحد أدنى 500 درهم، إضافة إلى 120 درهماً رسوماً أخرى عبر الإنترنت. يُردّ نصف الرسم إذا انتهت القضية بالصلح.",
+    "items": [
+     "rdc.money_claim_fee"
+    ],
+    "rule": "RDC fee schedule",
+    "sources": [
+     "rdc_amicable"
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "law26_2007": {
+   "title": "Law No. (26) of 2007 Regulating the Relationship between Landlords and Tenants in the Emirate of Dubai",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20(26)%20of%202007.html",
+   "kind": "primary",
+   "doc_date": "2007",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20261130051051/https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20(26)%20of%202007.html",
+   "archive_date": "2026-11-30",
+   "check": [
+    "the Landlord may obtain from the Tenant a security",
+    "refund such deposit or",
+    "except for ordinary"
+   ]
+  },
+  "law33_2008": {
+   "title": "Law No. (33) of 2008 Amending Law No. (26) of 2007 (text of the amended law)",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20(33)%20of%202008%20Amending%20Law%20No.%20(26)%20of%202007.html",
+   "kind": "primary",
+   "doc_date": "2008",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20261130051051/https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20(33)%20of%202008%20Amending%20Law%20No.%20(26)%20of%202007.html",
+   "archive_date": "2026-11-30",
+   "check": [
+    "no less than ninety (90) days before the"
+   ]
+  },
+  "decree43_2013": {
+   "title": "Decree No. (43) of 2013 Determining Rent Increase for Real Property in the Emirate of Dubai",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%20No.%20(43)%20of%202013%20Determining%20Rent%20Increase%20for%20Real%20Property.html",
+   "kind": "primary",
+   "doc_date": "2013-12-18",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20261206194412/https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%20No.%20(43)%20of%202013%20Determining%20Rent%20Increase%20for%20Real%20Property.html",
+   "archive_date": "2026-12-06",
+   "check": [
+    "twenty percent (20%) of the Rent"
+   ]
+  },
+  "dld_ejari": {
+   "title": "Register / Renew Tenancy Contract (Ejari), e-service page",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/registration-and-renewal-of-lease-application/",
+   "kind": "primary",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "AED 100 for registering a tenancy contract",
+    "Total: 177.75 AED",
+    "Total: 220 AED",
+    "25 minutes (excluding waiting time)"
+   ]
+  },
+  "uae_leasing": {
+   "title": "Leasing a property in the UAE",
+   "publisher": "The UAE Government portal (u.ae)",
+   "url": "https://u.ae/en/information-and-services/moving-to-the-uae/leasing-a-property-in-the-uae",
+   "kind": "primary",
+   "doc_date": "page updated 27 Oct 2026",
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20261213194325/https://u.ae/en/information-and-services/moving-to-the-uae/leasing-a-property-in-the-uae",
+   "archive_date": "2026-12-13",
+   "check": [
+    "some brokers may require a commission fee, up to 5 per cent of the total amount of rent",
+    "Registration of lease contracts is compulsory to connect the utility services",
+    "calculated at the rate of 5 per cent of the yearly rental charges",
+    "post-dated cheques"
+   ]
+  },
+  "dm_services": {
+   "title": "Dubai Municipality Services: Adjust Housing Fees",
+   "publisher": "Dubai Municipality",
+   "url": "https://www.dm.gov.ae/dubai-municipality-services/",
+   "kind": "primary",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20260611125719/https://www.dm.gov.ae/dubai-municipality-services/",
+   "archive_date": "2026-06-11",
+   "check": [
+    "Adjust Housing Fees",
+    "housing fees on leased or owned units based on rental value"
+   ]
+  },
+  "dewa_move_in": {
+   "title": "Activation of Electricity/Water (Move-in), service guide",
+   "publisher": "Dubai Electricity and Water Authority (DEWA)",
+   "url": "https://www.dewa.gov.ae/en/about-us/service-guide/consumer-services/move-in",
+   "kind": "primary",
+   "doc_date": "site footer: last update 16 May 2026",
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": true,
+   "archive": "https://web.archive.org/web/20260714125327/https://www.dewa.gov.ae/en/about-us/service-guide/consumer-services/move-in?bck=1",
+   "archive_date": "2026-07-14",
+   "check": [
+    "2,000 for a Flat",
+    "4,000 for a villa",
+    "125 for connecting electricity and water (small meters)",
+    "300 for connecting Electricity and water meters (large meters)",
+    "10 for registration",
+    "within 15 working hours"
+   ]
+  },
+  "dewa_move_in_2025": {
+   "title": "Activation of Electricity/Water (Move-in), service guide, archived copy of 19 November 2025",
+   "publisher": "Dubai Electricity and Water Authority (DEWA), via the Internet Archive",
+   "url": "https://web.archive.org/web/20251119042018/https://www.dewa.gov.ae/en/about-us/service-guide/consumer-services/move-in",
+   "kind": "primary",
+   "doc_date": "2025-11-19 (capture date)",
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20251119042018/https://www.dewa.gov.ae/en/about-us/service-guide/consumer-services/move-in",
+   "archive_date": "2025-11-19",
+   "check": [
+    "100 for connecting electricity and water (small meters)"
+   ]
+  },
+  "dewa_move_out": {
+   "title": "Deactivation of Electricity/Water (Move-out), service guide",
+   "publisher": "Dubai Electricity and Water Authority (DEWA)",
+   "url": "https://www.dewa.gov.ae/en/about-us/service-guide/consumer-services/move-out",
+   "kind": "primary",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "125 for disconnecting electricity and water (small meters)",
+    "300 for disconnecting Electricity and water meters (large meters)",
+    "method of Security Deposit refund",
+    "Clearance certificate will be sent automatically upon settlement of final bill"
+   ]
+  },
+  "rdc_amicable": {
+   "title": "Register Dispute Lawsuit - Amicable Settlement (Service Fees)",
+   "publisher": "Rental Disputes Center, Dubai Land Department",
+   "url": "https://rdc.gov.ae/en/eservices/dispute-lawsuit-for-amicable-settlement/",
+   "kind": "primary",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20260508091352/https://rdc.gov.ae/en/eservices/dispute-lawsuit-for-amicable-settlement/",
+   "archive_date": "2026-05-08",
+   "check": [
+    "3.5% of Claimed Amount in case of monetary Claims",
+    "not more than (AED 15,000)",
+    "Process Service: AED 100",
+    "half of the court fee paid for basic claims is refunded"
+   ]
+  },
+  "mof_vat": {
+   "title": "Value Added Tax (VAT)",
+   "publisher": "UAE Ministry of Finance",
+   "url": "https://mof.gov.ae/en/public-finance/tax/vat/",
+   "kind": "primary",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20260216140948/https://mof.gov.ae/en/public-finance/tax/vat/",
+   "archive_date": "2026-02-16",
+   "check": [
+    "at a standard rate of 5%",
+    "supplies of residential properties are generally exempt from VAT"
+   ]
+  },
+  "ecr6_2021": {
+   "title": "Executive Council Resolution No. (6) of 2021 Regulating the Provision of District Cooling Services in the Emirate of Dubai",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2021/Executive%20Council%20Resolution%20No.%20(6)%20of%202021%20Regulating%20the%20Provision%20of%20District.html",
+   "kind": "primary",
+   "doc_date": "2021-03-04",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "The SCE will approve all charges and tariffs",
+    "District Cooling Service connection charges",
+    "No Permit Holder may collect from a Customer any"
+   ]
+  },
+  "gulfnews_deposit_2024": {
+   "title": "Renting a home in Dubai: How much is the security deposit?",
+   "publisher": "Gulf News",
+   "url": "https://gulfnews.com/living-in-uae/housing/renting-a-home-in-dubai-how-much-is-the-security-deposit-1.1716906865349",
+   "kind": "secondary",
+   "doc_date": "2024-05-28",
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "does not specify the amount or percentage of the rent",
+    "five per cent of the annual rent for unfurnished units and 10 per cent for furnished",
+    "can change by mutual agreement"
+   ]
+  },
+  "khaleejtimes_guide_2023": {
+   "title": "Renting in Dubai? Fees to pay, required documents, all you need to know before moving",
+   "publisher": "Khaleej Times",
+   "url": "https://www.khaleejtimes.com/your-guide-to-renting-in-dubai",
+   "kind": "secondary",
+   "doc_date": "2023-05-11",
+   "language": "English",
+   "checked": "2026-12-17",
+   "manual": false,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "agency fee of 5 per cent of the annual rent",
+    "5 per cent of the annual rent for unfurnished properties or 10% for furnished"
+   ]
+  }
+ }
+}

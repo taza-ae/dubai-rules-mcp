@@ -1,0 +1,4615 @@
+{
+ "name": "dubai-home-running-costs",
+ "version": "1.0.1",
+ "credit": "Source: Taza (https://taza.ae), dubai-home-running-costs, CC BY 4.0",
+ "rules": [
+  {
+   "id": "dewa.electricity_slabs",
+   "title": "Electricity slab tariff, residential and commercial",
+   "value": [
+    {
+     "up_to_kwh": 2000,
+     "aed_per_kwh": 0.23
+    },
+    {
+     "up_to_kwh": 4000,
+     "aed_per_kwh": 0.28
+    },
+    {
+     "up_to_kwh": 6000,
+     "aed_per_kwh": 0.32
+    },
+    {
+     "up_to_kwh": null,
+     "aed_per_kwh": 0.38
+    }
+   ],
+   "unit": "AED per kWh, charged band by band on the month's consumption (the first 2,000 kWh at 0.23, the next 2,000 at 0.28, and so on)",
+   "applies_to": "residential and commercial electricity accounts of DEWA (industrial accounts have two slabs: 0.23 up to 10,000 kWh and 0.38 above)",
+   "effective_from": "2011-01-01",
+   "effective_from_basis": "every archived copy of the page since October 2019 shows these four slabs (in fils until 2025: 23, 28, 32, 38); the October 2019 copy dates the tariff decision of the Supreme Council of Energy to 1 January 2011",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_slab_tariff",
+     "where": "Electricity Tariff, Residential/Commercial"
+    },
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "copy of 24 October 2019, first paragraph and slab table"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "DEWA's own calculator charges 2,500 kWh as 2,000 × 0.23 + 500 × 0.28 = AED 600.00 before fuel surcharge and VAT (checked by hand on 13 December 2026).",
+   "topic": "electricity"
+  },
+  {
+   "id": "dewa.electricity_fuel_surcharge",
+   "title": "Fuel surcharge on electricity",
+   "value": 0.065,
+   "unit": "AED per kWh (6.5 fils)",
+   "applies_to": "every kWh, on top of the slab tariff",
+   "effective_from": "2019-10-01",
+   "effective_from_basis": "the earliest archived copy of the tariff page (24 October 2019) gives this value for October 2019; the page says a fuel surcharge has applied since 1 January 2011 but older values are not on it",
+   "effective_to": "2021-01-01",
+   "sources": [
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "Fuel Surcharge block, copies of October 2019 to October 2020"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Last seen on the copy for October 2020; the next copy is for January 2021. The month of change in between is not on any archived copy. Month by month: tables/dewa_fuel_surcharge.csv.",
+   "topic": "electricity"
+  },
+  {
+   "id": "dewa.electricity_fuel_surcharge",
+   "title": "Fuel surcharge on electricity",
+   "value": 0.05,
+   "unit": "AED per kWh (5 fils)",
+   "applies_to": "every kWh, on top of the slab tariff",
+   "effective_from": "2021-01-01",
+   "effective_from_basis": "first archived copy that shows it is labelled January 2021 (no copy for November and December 2020)",
+   "effective_to": "2022-08-01",
+   "sources": [
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "Fuel Surcharge block, copies of January 2021 to July 2022"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Last seen for July 2022; the copy for August 2022 shows 6.0 fils.",
+   "topic": "electricity"
+  },
+  {
+   "id": "dewa.electricity_fuel_surcharge",
+   "title": "Fuel surcharge on electricity",
+   "value": 0.06,
+   "unit": "AED per kWh (6 fils)",
+   "applies_to": "every kWh, on top of the slab tariff",
+   "effective_from": "2022-08-01",
+   "effective_from_basis": "first archived copy that shows it is labelled August 2022; the copy for July 2022 still shows 5.0 fils",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_slab_tariff",
+     "where": "Fuel Surcharge - December 2026"
+    },
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "Fuel Surcharge block, copies of August 2022 to December 2026"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "The surcharge is published month by month. It has been 6 fils (AED 0.060) on every archived month from August 2022 to December 2026. Calculators that still use 6.5 fils show the 2019–2020 value.",
+   "topic": "electricity"
+  },
+  {
+   "id": "dewa.electricity_meter_service_charge",
+   "title": "Meter service charge, electricity",
+   "value": {
+    "type_1": 5,
+    "type_2": 6,
+    "type_3": 35
+   },
+   "unit": "AED per meter for each monthly bill, by meter type (the page gives the figures by meter type, without a unit or period)",
+   "applies_to": "each electricity meter; the page does not say which meters are type 1, 2 or 3",
+   "effective_from": "2025-05-23",
+   "effective_from_basis": "in force by this date: the earliest archived copy of the tariff page that lists the charge is of 23 May 2025; the copy of 20 January 2025 does not list it",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_slab_tariff",
+     "where": "Electricity Tariff, Meter Service Charge"
+    },
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "copy of 23 May 2025"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "DEWA's tariff calculator leaves this charge out. We read the figures as AED a month because DEWA bills monthly; the page itself does not say so. dewa_bill() adds it only when asked (include_meter_charges=True), using type 1 unless told otherwise.",
+   "topic": "electricity"
+  },
+  {
+   "id": "dewa.vat",
+   "title": "VAT on DEWA electricity and water charges",
+   "value": 0.05,
+   "unit": "share of the slab, fuel surcharge and meter charges",
+   "applies_to": "electricity and water charges on the DEWA bill",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked ('Note: 5% VAT is applicable on these tariffs'); UAE VAT began on 1 January 2018",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_slab_tariff",
+     "where": "note under each tariff table"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "DEWA's calculator works out VAT separately for electricity and for water, each rounded to fils (half up).",
+   "topic": "electricity"
+  },
+  {
+   "id": "dewa.water_slabs",
+   "title": "Water slab tariff, residential (imperial gallons)",
+   "value": [
+    {
+     "up_to": 6000,
+     "aed_per_unit": 0.035
+    },
+    {
+     "up_to": 12000,
+     "aed_per_unit": 0.04
+    },
+    {
+     "up_to": null,
+     "aed_per_unit": 0.046
+    }
+   ],
+   "unit": "AED per imperial gallon (3.5, 4.0 and 4.6 fils), band by band on the month's consumption in imperial gallons",
+   "measure": "imperial_gallon",
+   "applies_to": "residential water accounts of DEWA (commercial and industrial: the same prices with bands of 10,000 and 20,000 gallons)",
+   "effective_from": "2011-01-01",
+   "effective_from_basis": "every archived copy from October 2019 to January 2025 shows these slabs; the October 2019 copy dates the tariff decision to 1 January 2011",
+   "effective_to": "2025-03-01",
+   "sources": [
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "Water Tariff, Residential, copies of October 2019 to January 2025"
+    },
+    {
+     "id": "dewa_m3_news",
+     "where": "whole notice"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Replaced by the same prices per cubic metre from the March 2025 billing cycle.",
+   "topic": "water"
+  },
+  {
+   "id": "dewa.water_slabs",
+   "title": "Water slab tariff, residential (cubic metres)",
+   "value": [
+    {
+     "up_to": 27,
+     "aed_per_unit": 7.7
+    },
+    {
+     "up_to": 54,
+     "aed_per_unit": 8.8
+    },
+    {
+     "up_to": null,
+     "aed_per_unit": 10.12
+    }
+   ],
+   "unit": "AED per cubic metre, band by band on the month's consumption in m³ (the first 27 m³ at 7.70, the next 27 at 8.80, the rest at 10.12)",
+   "measure": "m3",
+   "applies_to": "residential water accounts of DEWA (commercial and industrial: the same prices with bands at 45 and 91 m³)",
+   "effective_from": "2025-03-01",
+   "effective_from_basis": "DEWA moved water to the cubic metre 'starting from the March 2025 billing cycle' (news of 9 February 2025)",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_slab_tariff",
+     "where": "Water Tariff, Residential"
+    },
+    {
+     "id": "dewa_m3_news",
+     "where": "title and first paragraph"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "DEWA's calculator charges 30 m³ as 27 × 7.70 + 3 × 8.80 = AED 234.30 before fuel surcharge and VAT (checked by hand on 13 December 2026). 7.70 = 0.035 × 220, so the price per litre is unchanged; the band edges of 27 and 54 m³ are about 6,000 and 12,000 gallons.",
+   "topic": "water"
+  },
+  {
+   "id": "dewa.water_fuel_surcharge",
+   "title": "Fuel surcharge on water",
+   "value": 0.006,
+   "unit": "AED per imperial gallon (0.6 fils)",
+   "measure": "imperial_gallon",
+   "applies_to": "every gallon, on top of the slab tariff",
+   "effective_from": "2019-10-01",
+   "effective_from_basis": "earliest archived copy (October 2019)",
+   "effective_to": "2021-01-01",
+   "sources": [
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "Fuel Surcharge block, copies of October 2019 to October 2020"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Changes at the same time as the electricity surcharge on every archived copy.",
+   "topic": "water"
+  },
+  {
+   "id": "dewa.water_fuel_surcharge",
+   "title": "Fuel surcharge on water",
+   "value": 0.004,
+   "unit": "AED per imperial gallon (0.4 fils)",
+   "measure": "imperial_gallon",
+   "applies_to": "every gallon, on top of the slab tariff",
+   "effective_from": "2021-01-01",
+   "effective_from_basis": "first archived copy that shows it is labelled January 2021",
+   "effective_to": "2022-08-01",
+   "sources": [
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "Fuel Surcharge block, copies of January 2021 to July 2022"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "water"
+  },
+  {
+   "id": "dewa.water_fuel_surcharge",
+   "title": "Fuel surcharge on water",
+   "value": 0.005,
+   "unit": "AED per imperial gallon (0.5 fils)",
+   "measure": "imperial_gallon",
+   "applies_to": "every gallon, on top of the slab tariff",
+   "effective_from": "2022-08-01",
+   "effective_from_basis": "first archived copy that shows it is labelled August 2022",
+   "effective_to": "2025-03-01",
+   "sources": [
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "Fuel Surcharge block, copies of August 2022 to January 2025"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "water"
+  },
+  {
+   "id": "dewa.water_fuel_surcharge",
+   "title": "Fuel surcharge on water",
+   "value": 1.1,
+   "unit": "AED per cubic metre",
+   "measure": "m3",
+   "applies_to": "every cubic metre, on top of the slab tariff",
+   "effective_from": "2025-03-01",
+   "effective_from_basis": "the unit changed with the March 2025 billing cycle; the first archived copy in cubic metres (May 2025) shows AED 1.100/m³, which is 0.5 fils × 220",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_slab_tariff",
+     "where": "Fuel Surcharge - December 2026, Water"
+    },
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "copies of May 2025 to December 2026"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "water"
+  },
+  {
+   "id": "dewa.water_meter_service_charge",
+   "title": "Meter service charge, water",
+   "value": {
+    "type_1": 5,
+    "type_2": 7
+   },
+   "unit": "AED per meter for each monthly bill, by meter type (the page gives the figures by meter type, without a unit or period)",
+   "applies_to": "each water meter; the page does not say which meters are type 1 or 2",
+   "effective_from": "2025-05-23",
+   "effective_from_basis": "in force by this date: earliest archived copy that lists it (23 May 2025); the copy of 20 January 2025 does not",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dewa_slab_tariff",
+     "where": "Water Tariff, Meter Service Charge"
+    },
+    {
+     "id": "dewa_slab_tariff_archive",
+     "where": "copy of 23 May 2025"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Left out of DEWA's calculator, and of dewa_bill() unless include_meter_charges=True.",
+   "topic": "water"
+  },
+  {
+   "id": "dm.sewerage_fee",
+   "title": "Sewerage fee per gallon of water used",
+   "value": {
+    "public_network": 0.01,
+    "private_network_dm": 0.01,
+    "private_network_other": 0.005
+   },
+   "unit": "AED per gallon of water used, by how the unit is connected: to the public sewerage network, to a private network run by Dubai Municipality, or to a private network run by another entity",
+   "applies_to": "the occupant (owner, tenant or usufruct holder) of every real property unit connected to DEWA's water network or to a sewerage network, including special development zones and free zones such as the DIFC; not units occupied by UAE nationals (art. 2)",
+   "effective_from": "2015-03-01",
+   "effective_from_basis": "in force on 1 March 2015 (art. 10)",
+   "effective_to": "2025-01-01",
+   "sources": [
+    {
+     "id": "decree1_2015",
+     "where": "Articles (2), (3), (6) and (10)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Article 6: DEWA collects the fee in the manner Dubai Municipality sets.",
+   "topic": "sewerage"
+  },
+  {
+   "id": "dm.sewerage_fee",
+   "title": "Sewerage fee per gallon of water used",
+   "value": {
+    "public_network": 0.015,
+    "private_network_dm": 0.015,
+    "private_network_other": 0.005
+   },
+   "unit": "AED per gallon of water used",
+   "applies_to": "as in Decree No. 1 of 2015, which stays in force apart from the two amended amounts",
+   "effective_from": "2025-01-01",
+   "effective_from_basis": "Decree No. 47 of 2024, art. 1: 1.5 fils from 1 January 2025 to 31 December 2025",
+   "effective_to": "2026-01-01",
+   "sources": [
+    {
+     "id": "decree47_2024",
+     "where": "Article (1)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Decree 47/2024 amends items 1 and 2 of art. 3 of Decree 1/2015 (public network and private networks run by Dubai Municipality); item 3 (0.5 fils for private networks run by others) is unchanged.",
+   "topic": "sewerage"
+  },
+  {
+   "id": "dm.sewerage_fee",
+   "title": "Sewerage fee per gallon of water used",
+   "value": {
+    "public_network": 0.02,
+    "private_network_dm": 0.02,
+    "private_network_other": 0.005
+   },
+   "unit": "AED per gallon of water used",
+   "applies_to": "as in Decree No. 1 of 2015",
+   "effective_from": "2026-01-01",
+   "effective_from_basis": "Decree No. 47 of 2024, art. 1: 2.0 fils from 1 January 2026 to 31 December 2026",
+   "effective_to": "2027-01-01",
+   "sources": [
+    {
+     "id": "decree47_2024",
+     "where": "Article (1)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "sewerage"
+  },
+  {
+   "id": "dm.sewerage_fee",
+   "title": "Sewerage fee per gallon of water used",
+   "value": {
+    "public_network": 0.028,
+    "private_network_dm": 0.028,
+    "private_network_other": 0.005
+   },
+   "unit": "AED per gallon of water used",
+   "applies_to": "as in Decree No. 1 of 2015",
+   "effective_from": "2027-01-01",
+   "effective_from_basis": "Decree No. 47 of 2024, art. 1: 2.8 fils from 1 January 2027, with no end date",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "decree47_2024",
+     "where": "Article (1)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Scheduled by decree. The 'checked' date is when we read the decree, before this step started.",
+   "topic": "sewerage"
+  },
+  {
+   "id": "dm.sewerage_gallon",
+   "title": "Gallons in a cubic metre, for the sewerage fee",
+   "value": 219.969,
+   "unit": "imperial gallons per cubic metre (1 imperial gallon = 4.54609 litres)",
+   "applies_to": "converting DEWA water readings in m³ to the gallons of the sewerage decrees",
+   "effective_from": null,
+   "effective_from_basis": "a definition, not a rule: the decrees say 'gallon'; DEWA measured water in imperial gallons until the March 2025 billing cycle",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "decree1_2015",
+     "where": "Article (3)"
+    },
+    {
+     "id": "dewa_m3_news",
+     "where": "whole notice"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "None of the pages we read says how DEWA converts m³ bills into gallons for this fee. At 219.969 gallons a cubic metre the 2026 fee is about AED 4.40 per m³, more than half the price of the first water slab (AED 7.70).",
+   "topic": "sewerage"
+  },
+  {
+   "id": "dm.housing_fee",
+   "title": "Housing fee",
+   "value": 0.05,
+   "unit": "share of the yearly rent; DEWA adds one twelfth of it to each monthly bill",
+   "applies_to": "tenants in Dubai, on the yearly rent of the registered tenancy contract (u.ae). Dubai Municipality also bills owned units on a rental value and lets residents apply to amend the fee on leased or owned units (DM services page); how the rental value of an owned home is set is not on the pages we read.",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked; neither page gives a start date",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uae_leasing",
+     "where": "Registering lease agreements (Dubai)"
+    },
+    {
+     "id": "dm_services",
+     "where": "Adjust Housing Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Example: rent AED 55,000 a year → 55,000 × 5% = 2,750 a year → AED 229.17 a month. UAE nationals are widely reported to be exempt, but neither official page we read says so, so housing_fee() does not assume it.",
+   "topic": "housing_fee"
+  },
+  {
+   "id": "salik.toll",
+   "title": "Toll per gate crossing, by time and day",
+   "value": {
+    "mon_sat": [
+     {
+      "from": "06:00",
+      "to": "10:00",
+      "band": "peak",
+      "aed": 6
+     },
+     {
+      "from": "10:00",
+      "to": "16:00",
+      "band": "low_peak",
+      "aed": 4
+     },
+     {
+      "from": "16:00",
+      "to": "20:00",
+      "band": "peak",
+      "aed": 6
+     },
+     {
+      "from": "20:00",
+      "to": "01:00",
+      "band": "low_peak",
+      "aed": 4
+     },
+     {
+      "from": "01:00",
+      "to": "06:00",
+      "band": "off_peak",
+      "aed": 0
+     }
+    ],
+    "sunday": [
+     {
+      "from": "06:00",
+      "to": "10:00",
+      "band": "peak",
+      "aed": 4
+     },
+     {
+      "from": "10:00",
+      "to": "16:00",
+      "band": "low_peak",
+      "aed": 4
+     },
+     {
+      "from": "16:00",
+      "to": "20:00",
+      "band": "peak",
+      "aed": 4
+     },
+     {
+      "from": "20:00",
+      "to": "01:00",
+      "band": "low_peak",
+      "aed": 4
+     },
+     {
+      "from": "01:00",
+      "to": "06:00",
+      "band": "off_peak",
+      "aed": 0
+     }
+    ],
+    "ramadan_mon_sat": [
+     {
+      "from": "07:00",
+      "to": "09:00",
+      "band": "low_peak",
+      "aed": 4
+     },
+     {
+      "from": "09:00",
+      "to": "17:00",
+      "band": "peak",
+      "aed": 6
+     },
+     {
+      "from": "17:00",
+      "to": "02:00",
+      "band": "low_peak",
+      "aed": 4
+     },
+     {
+      "from": "02:00",
+      "to": "07:00",
+      "band": "off_peak",
+      "aed": 0
+     }
+    ],
+    "ramadan_sunday": [
+     {
+      "from": "07:00",
+      "to": "09:00",
+      "band": "low_peak",
+      "aed": 4
+     },
+     {
+      "from": "09:00",
+      "to": "17:00",
+      "band": "peak",
+      "aed": 4
+     },
+     {
+      "from": "17:00",
+      "to": "02:00",
+      "band": "low_peak",
+      "aed": 4
+     },
+     {
+      "from": "02:00",
+      "to": "07:00",
+      "band": "off_peak",
+      "aed": 0
+     }
+    ]
+   },
+   "unit": "AED per crossing of one gate, before VAT; 'from' is included, 'to' is not",
+   "applies_to": "every vehicle crossing a Salik gate, electric vehicles included. The Sunday rates do not apply on public holidays and public events that fall on a Sunday.",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked; the page gives no start date",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "salik_rates",
+     "where": "Variable Toll Rates table"
+    },
+    {
+     "id": "salik_faq",
+     "where": "Tolls & Charges"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "The page does not say which rates apply on a Sunday that is a public holiday or event day; salik_toll() then uses the Monday-to-Saturday rates. Before VAT the toll at a peak is AED 6, with VAT AED 6.30.",
+   "topic": "salik"
+  },
+  {
+   "id": "salik.vat",
+   "title": "VAT on Salik tolls",
+   "value": 0.05,
+   "unit": "share of the toll",
+   "applies_to": "all toll transactions",
+   "effective_from": "2026-06-01",
+   "effective_from_basis": "'With effect from 1 June 2026, a 5% Value Added Tax (VAT) will apply to all toll transactions'",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "salik_rates",
+     "where": "note under the table"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "salik"
+  },
+  {
+   "id": "salik.paired_gates",
+   "title": "Gate pairs charged once within an hour",
+   "value": [
+    [
+     "Al Mamzar North",
+     "Al Mamzar South"
+    ],
+    [
+     "Al Safa North",
+     "Al Safa South"
+    ]
+   ],
+   "unit": "pairs of gates",
+   "applies_to": "a vehicle that passes both gates of a pair in one direction within one hour pays once, at the rate of its first crossing. Turning back through the gate on the opposite side of the road is charged again. Al Mamzar and the Airport Tunnel are separate gates.",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "salik_faq",
+     "where": "Tolls & Charges: multiple gate crossings, Al Mamzar, Al Safa"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "salik"
+  },
+  {
+   "id": "salik.gates",
+   "title": "Salik toll gates",
+   "value": [
+    "Al Barsha",
+    "Al Garhoud Bridge",
+    "Business Bay Crossing",
+    "Al Maktoum Bridge",
+    "Al Mamzar South",
+    "Al Mamzar North",
+    "Al Safa South",
+    "Al Safa North",
+    "Airport Tunnel",
+    "Jebel Ali"
+   ],
+   "unit": "gate names as Salik writes them; positions in tables/salik_gates.csv",
+   "applies_to": "the ten gates on Salik's toll locations page",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "salik_gates",
+     "where": "Toll Locations list and map"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "salik"
+  },
+  {
+   "id": "parkin.zone_code",
+   "title": "What a parking zone code means",
+   "value": {
+    "pattern": "^(\\d{3})([A-Z]{1,2})$",
+    "number": "Dubai Municipality community number",
+    "letters": "tariff zone (A, B, C, D ... ; a final P marks premium)"
+   },
+   "unit": "code format",
+   "applies_to": "public paid parking zones operated by Parkin",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "parkin_zones",
+     "where": "SMS Guide: '<Plate No.> <Zone No.> <Duration>', example 'A00000 123A'"
+    },
+    {
+     "id": "rta_parking_spaces",
+     "where": "columns community_num and parking_area ('AREA 123' for community 123)"
+    },
+    {
+     "id": "dm_communities",
+     "where": "COMM_NUM, CNAME_E, CNAME_A"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "No official page states the rule in one sentence. It is read from RTA's own open dataset, which lists every paid parking area as 'AREA n' under the community whose Dubai Municipality number is n (83 of 83 areas), and from Parkin's SMS format, where the zone number comes before the letter. Parkin's zone tables give some letters only for named places (E, I, J, K, L for JLT; Q for International City; N for Al Qouz Ind. Second), so a code like 365N is read as community 365 (Al Qouz Ind. Second) with tariff N.",
+   "topic": "parking"
+  },
+  {
+   "id": "parkin.charging_hours",
+   "title": "Paid hours and peak hours of public parking",
+   "value": {
+    "days": "Monday to Saturday",
+    "paid": [
+     "08:00",
+     "22:00"
+    ],
+    "peak": [
+     [
+      "08:00",
+      "10:00"
+     ],
+     [
+      "16:00",
+      "20:00"
+     ]
+    ],
+    "non_peak": [
+     [
+      "10:00",
+      "16:00"
+     ],
+     [
+      "20:00",
+      "22:00"
+     ]
+    ],
+    "free": "22:00 to 08:00, and all day on Sundays and public holidays"
+   },
+   "unit": "local time",
+   "applies_to": "standard and premium zones; some zones keep other hours (24 hours every day for M, MP, N, V and W; 08:00 to midnight for Q; 08:00 to 23:59 every day for GP in Business Bay): see tables/parking_tariffs.csv",
+   "effective_from": "2025-04-04",
+   "effective_from_basis": "'Effective April 4, 2025, Dubai parking rates will be adjusted to a new variable tariff system'; event tariffs from 17 February 2025",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "parkin_variable",
+     "where": "What does this mean for you?"
+    },
+    {
+     "id": "parkin_zones",
+     "where": "Parking Working Timing"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "parking"
+  },
+  {
+   "id": "parkin.premium_peak_hour",
+   "title": "Premium parking at peak hours, first hour",
+   "value": 6,
+   "unit": "AED for the first hour, before VAT (Parkin's zone tables show AED 6.30)",
+   "applies_to": "premium spaces (zone letters ending in P) in Downtown Dubai, Business Bay, Deira, Jumeirah and other high-demand areas, 08:00 to 10:00 and 16:00 to 20:00",
+   "effective_from": "2025-04-04",
+   "effective_from_basis": "start of the variable tariff",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "parkin_variable",
+     "where": "Premium parking"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "parking"
+  },
+  {
+   "id": "parkin.zone_tariffs",
+   "title": "Fares by zone letter and duration",
+   "value": "tables/parking_tariffs.csv",
+   "unit": "AED per ticket for the duration, non-peak and peak, as Parkin shows them",
+   "applies_to": "31 zone tables on Parkin's 'Parking zones info' page: AP, A, BP, B, CP, C, DP, D, E, F, GP (two areas), G, H, I, J, K, L, M, MP, N, Q, S, T, V, WP, W, X",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "parkin_zones",
+     "where": "Parking zones info"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "The fares on the page are the round tariffs times 1.05 (AED 4 → 4.20, AED 6 → 6.30), so we read them as including 5% VAT; the page's multi-storey table says 'AED 5 + 5% VAT'. Two figures look like typing slips on the page and are kept as shown: zone Q, 4 hours, 12.5 (the pattern gives 12.60) and zone X, 4 hours non-peak, 16.6 (16.80). Only durations listed on the page are in the table; parking_fee() does not guess the others.",
+   "topic": "parking"
+  },
+  {
+   "id": "parkin.sms_charge",
+   "title": "Charge per SMS sent to pay for parking",
+   "value": 0.3,
+   "unit": "AED per SMS (30 fils), charged by the telecom operator on top of the parking fee",
+   "applies_to": "paying by SMS to 7275",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "parkin_zones",
+     "where": "SMS Guide, Important Notes"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "parking"
+  },
+  {
+   "id": "rsb.district_cooling_tariff_basis",
+   "title": "What a district cooling tariff may be based on",
+   "value": [
+    "contracted cooling capacity",
+    "cooling energy consumed",
+    "any other basis approved by the Regulatory and Supervisory Bureau (RSB)"
+   ],
+   "unit": "list",
+   "applies_to": "district cooling services provided to customers in the Emirate of Dubai",
+   "effective_from": null,
+   "effective_from_basis": "Executive Council Resolution No. 6 of 2021, issued on 4 March 2021, in force on its publication in the Official Gazette",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecr6_2021",
+     "where": "Article (11)(a)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "district_cooling"
+  },
+  {
+   "id": "rsb.district_cooling_bill_items",
+   "title": "What a district cooling bill must show",
+   "value": [
+    "contracted cooling capacity",
+    "contracted cooling capacity unit rate in AED",
+    "volume of consumption",
+    "consumption unit rate in AED",
+    "billing service charges in AED",
+    "any other details set by the RSB"
+   ],
+   "unit": "list",
+   "applies_to": "every district cooling bill in Dubai",
+   "effective_from": null,
+   "effective_from_basis": "as above",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecr6_2021",
+     "where": "Article (11)(b)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "A monthly chiller bill is therefore capacity × capacity rate (a fixed part, paid even when the flat is empty) + consumption × consumption rate + billing charges. Whether the tenant or the owner pays the capacity part depends on the building and the lease ('chiller free' means the landlord pays).",
+   "topic": "district_cooling"
+  },
+  {
+   "id": "sce.district_cooling_charges",
+   "title": "Charges that need the approval of the Supreme Council of Energy",
+   "value": [
+    "connection charges",
+    "disconnection and reconnection charges",
+    "cooling capacity charges",
+    "consumption tariffs",
+    "meter maintenance tariffs",
+    "surcharge on low chilled water temperature difference (low Delta T)",
+    "surcharge on excess cooling load",
+    "billing service charges"
+   ],
+   "unit": "list",
+   "applies_to": "all charges and tariffs proposed by district cooling permit holders, and any change to them; no permit holder may collect a charge the SCE has not approved (art. 12(b))",
+   "effective_from": null,
+   "effective_from_basis": "as above",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecr6_2021",
+     "where": "Article (12)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "district_cooling"
+  }
+ ],
+ "sources": {
+  "dewa_slab_tariff": {
+   "title": "Slab Tariff (electricity, water, meter service charge, fuel surcharge)",
+   "publisher": "Dubai Electricity and Water Authority (DEWA)",
+   "url": "https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+   "doc_date": "page last updated 16 May 2026; fuel surcharge block labelled December 2026",
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": "https://web.archive.org/web/20261207220947/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+   "archive_date": "2026-12-07",
+   "check": [
+    "0 - 2000",
+    "0.230",
+    "0.380",
+    "7.700",
+    "10.120",
+    "Meter Type 3",
+    "Fuel Surcharge - ",
+    "0.060/kWh",
+    "1.100/m³",
+    "5% VAT is applicable"
+   ]
+  },
+  "dewa_slab_tariff_archive": {
+   "title": "Slab Tariff page as kept by the Internet Archive, every copy since October 2019 (source of the fuel surcharge history)",
+   "publisher": "Dubai Electricity and Water Authority (DEWA); copies by the Internet Archive",
+   "url": "https://web.archive.org/web/2019*/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+   "doc_date": "copies of 24 October 2019 to 7 December 2026",
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [],
+   "note": "Each row of tables/dewa_fuel_surcharge.csv links the dated copy it was read from."
+  },
+  "dewa_tariff_calculator": {
+   "title": "Tariff Calculator",
+   "publisher": "Dubai Electricity and Water Authority (DEWA)",
+   "url": "https://www.dewa.gov.ae/en/consumer/billing/tariff-calculator",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": "https://web.archive.org/web/20261201142408/https://www.dewa.gov.ae/en/consumer/billing/tariff-calculator",
+   "archive_date": "2026-12-01",
+   "check": [
+    "Tariff Calculator",
+    "Kilowatt Hours",
+    "Cubic meter"
+   ],
+   "note": "Used to verify the code: five consumption pairs were entered by hand on 13 December 2026 and the results copied into tests/vectors.json (cases marked 'dewa_calculator'). An archive cannot keep a calculator's answers."
+  },
+  "dewa_m3_news": {
+   "title": "DEWA adopts cubic metre as the unit to measure water consumption instead of the imperial gallon starting from March 2025 billing cycle (news, 9 February 2025)",
+   "publisher": "Dubai Electricity and Water Authority (DEWA)",
+   "url": "https://www.dewa.gov.ae/en/about-us/media-publications/latest-news/2025/02/dewa-adopts-cubic-metre-as-the-unit",
+   "doc_date": "2025-02-09",
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "March 2025 billing cycle",
+    "imperial gallon"
+   ]
+  },
+  "decree1_2015": {
+   "title": "Decree No. (1) of 2015 Concerning the Sewerage Fee in the Emirate of Dubai",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2015/Decree%20No.%20%281%29%20of%202015.pdf",
+   "doc_date": "2015-02-03",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-13",
+   "manual": false,
+   "pdf": true,
+   "archive": null,
+   "archive_date": null,
+   "check": []
+  },
+  "decree47_2024": {
+   "title": "Decree No. (47) of 2024 amending Decree No. (1) of 2015 concerning the sewerage fee (Official Gazette No. 688, 13 November 2024)",
+   "publisher": "Dubai Municipality (document library)",
+   "url": "https://www.dm.gov.ae/documents/decree-no-47-of-2024-on-amendment-of-decree-no-1-of-2025-on-sewage-fee/",
+   "doc_date": "2024-07-10",
+   "language": "Arabic (official text; no English version is published)",
+   "checked": "2026-12-13",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20260607050201/https://www.dm.gov.ae/documents/decree-no-47-of-2024-on-amendment-of-decree-no-1-of-2025-on-sewage-fee/",
+   "archive_date": "2026-06-07",
+   "check": [
+    "Decree No. (47) of 2024"
+   ],
+   "note": "The page links the Gazette PDF on dmpmedia.dm.gov.ae (uploads/2024/12). The page title says 'Decree No. (1) of 2025'; the decree itself amends Decree No. (1) of 2015."
+  },
+  "uae_leasing": {
+   "title": "Leasing a property in the UAE",
+   "publisher": "The UAE Government portal (u.ae)",
+   "url": "https://u.ae/en/information-and-services/moving-to-the-uae/leasing-a-property-in-the-uae",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20261213194325/https://u.ae/en/information-and-services/moving-to-the-uae/leasing-a-property-in-the-uae",
+   "archive_date": "2026-12-13",
+   "check": [
+    "Tenants must pay housing fees to Dubai Municipality, which is calculated at the rate of 5 per cent of the yearly rental charges",
+    "added to the monthly electricity and water bills"
+   ]
+  },
+  "dm_services": {
+   "title": "Dubai Municipality Services: Adjust Housing Fees",
+   "publisher": "Dubai Municipality",
+   "url": "https://www.dm.gov.ae/dubai-municipality-services/",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": false,
+   "archive": "https://web.archive.org/web/20260611125719/https://www.dm.gov.ae/dubai-municipality-services/",
+   "archive_date": "2026-06-11",
+   "check": [
+    "Adjust Housing Fees",
+    "housing fees on leased or owned units based on rental value"
+   ]
+  },
+  "salik_rates": {
+   "title": "Variable Toll Rates",
+   "publisher": "Salik Company PJSC (Dubai's toll gate operator)",
+   "url": "https://www.salik.ae/en/Toll-Gates/variable-toll-rates",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "6 AM - 10 AM",
+    "10 AM - 4 PM",
+    "4 PM - 8 PM",
+    "8 PM - 1 AM",
+    "1 AM - 6 AM",
+    "Ramadan Timing",
+    "AED 6 + VAT",
+    "AED 4 + VAT",
+    "With effect from 1 June 2026"
+   ]
+  },
+  "salik_gates": {
+   "title": "Toll Locations (gate names and map positions)",
+   "publisher": "Salik Company PJSC",
+   "url": "https://www.salik.ae/en/Toll-Gates/toll-gates",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Al Barsha",
+    "Business Bay Crossing",
+    "Al Safa South",
+    "Jebel Ali"
+   ]
+  },
+  "salik_faq": {
+   "title": "FAQs (Tolls & Charges)",
+   "publisher": "Salik Company PJSC",
+   "url": "https://www.salik.ae/en/support/FAQs",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "within one hour, you will be charged once only",
+    "Electric vehicles are not exempted"
+   ]
+  },
+  "parkin_variable": {
+   "title": "Variable parking tariff",
+   "publisher": "Parkin Company PJSC (Dubai's public parking operator)",
+   "url": "https://www.parkin.ae/variable-parking-tariff",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Effective April 4, 2025",
+    "from 8am to 10am and from 4pm to 8pm",
+    "AED 6 for the first hour",
+    "from 10pm to 8am",
+    "Sundays and public holidays"
+   ]
+  },
+  "parkin_zones": {
+   "title": "Parking Information: SMS guide and parking zones info",
+   "publisher": "Parkin Company PJSC",
+   "url": "https://www.parkin.ae/parking-information",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Premium Roadside Parking Zone Code AP",
+    "Standard Plots Parking Zone Code B",
+    "A00000 123A",
+    "Peak hours: 8 AM to 10 AM | 4 PM to 8 PM"
+   ]
+  },
+  "rta_parking_spaces": {
+   "title": "Number of parking spaces per zone (open dataset, load of 4 November 2025)",
+   "publisher": "Roads and Transport Authority (RTA), Dubai Pulse / data.dubai",
+   "url": "https://data.dubai/",
+   "doc_date": "2025-11-04",
+   "language": "English and Arabic",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [],
+   "licence": "Dubai Open Data Licence",
+   "note": "Columns community_name_ar, community_name_en, community_num, parking_area ('AREA 365'), park_spaces_count. Downloaded with a data.dubai account; the portal has no stable per-dataset address for anonymous readers."
+  },
+  "rta_parking_rates": {
+   "title": "Parking rates (open dataset, monthly tables January 2018 to August 2025)",
+   "publisher": "Roads and Transport Authority (RTA), Dubai Pulse / data.dubai",
+   "url": "https://data.dubai/",
+   "doc_date": "2025-09-09",
+   "language": "English",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [],
+   "licence": "Dubai Open Data Licence"
+  },
+  "dm_communities": {
+   "title": "Community (Dubai Municipality community layer, edition of 15 October 2026): number and English and Arabic name of each community",
+   "publisher": "Dubai Municipality, data.dubai",
+   "url": "https://data.dubai/",
+   "doc_date": "2026-10-15",
+   "language": "English and Arabic",
+   "checked": "2026-12-13",
+   "manual": true,
+   "archive": null,
+   "archive_date": null,
+   "check": [],
+   "licence": "Dubai Open Data Licence",
+   "note": "Only the number and the two names are used. The community boundaries are not included in this repository."
+  },
+  "ecr6_2021": {
+   "title": "Executive Council Resolution No. (6) of 2021 Regulating the Provision of District Cooling Services in the Emirate of Dubai",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2021/Executive%20Council%20Resolution%20No.%20(6)%20of%202021%20Regulating%20the%20Provision%20of%20District.html",
+   "doc_date": "2021-03-04",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-13",
+   "manual": false,
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Cooling Capacity, Cooling Energy",
+    "The bills must include the following details",
+    "The SCE will approve all charges and tariffs",
+    "surcharge on low chilled water temperature"
+   ]
+  }
+ },
+ "tables": {
+  "dewa_fuel_surcharge": [
+   {
+    "month": "2019-10",
+    "electricity_aed_per_kwh": "0.065",
+    "water_aed_per_imperial_gallon": "0.0060",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20191024014656/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20191024"
+   },
+   {
+    "month": "2019-11",
+    "electricity_aed_per_kwh": "0.065",
+    "water_aed_per_imperial_gallon": "0.0060",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20191113021312/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20191113"
+   },
+   {
+    "month": "2019-12",
+    "electricity_aed_per_kwh": "0.065",
+    "water_aed_per_imperial_gallon": "0.0060",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20191216230304/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20191216"
+   },
+   {
+    "month": "2020-02",
+    "electricity_aed_per_kwh": "0.065",
+    "water_aed_per_imperial_gallon": "0.0060",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20200218093610/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20200218"
+   },
+   {
+    "month": "2020-04",
+    "electricity_aed_per_kwh": "0.065",
+    "water_aed_per_imperial_gallon": "0.0060",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20200503082445/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20200503"
+   },
+   {
+    "month": "2020-10",
+    "electricity_aed_per_kwh": "0.065",
+    "water_aed_per_imperial_gallon": "0.0060",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20201019155121/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20201019"
+   },
+   {
+    "month": "2021-01",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20210115191148/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20210115"
+   },
+   {
+    "month": "2021-02",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20210201153713/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20210201"
+   },
+   {
+    "month": "2021-04",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20210423105028/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20210423"
+   },
+   {
+    "month": "2021-05",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20210511200642/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20210511"
+   },
+   {
+    "month": "2021-08",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20210804085912/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20210804"
+   },
+   {
+    "month": "2021-09",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20210921170820/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20210921"
+   },
+   {
+    "month": "2021-10",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20211020161038/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20211020"
+   },
+   {
+    "month": "2021-12",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20220120020649/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20220120"
+   },
+   {
+    "month": "2022-04",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20220529112420/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20220529"
+   },
+   {
+    "month": "2022-07",
+    "electricity_aed_per_kwh": "0.050",
+    "water_aed_per_imperial_gallon": "0.0040",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20220709114650/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20220709"
+   },
+   {
+    "month": "2022-08",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20220808194252/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20220808"
+   },
+   {
+    "month": "2022-10",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20221001234841/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20221001"
+   },
+   {
+    "month": "2022-12",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20221214100509/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20221214"
+   },
+   {
+    "month": "2023-04",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20230601020125/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20230601"
+   },
+   {
+    "month": "2023-11",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20231202163939/https://dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20231202"
+   },
+   {
+    "month": "2024-01",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20240204174319/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20240204"
+   },
+   {
+    "month": "2024-04",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20240409070428/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20240409"
+   },
+   {
+    "month": "2024-05",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20240527153703/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20240527"
+   },
+   {
+    "month": "2024-07",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20240709103743/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20240709"
+   },
+   {
+    "month": "2024-09",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20240927095939/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20240927"
+   },
+   {
+    "month": "2024-12",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20241227173332/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20241227"
+   },
+   {
+    "month": "2025-01",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "0.0050",
+    "water_aed_per_m3": "",
+    "source_archived_copy": "https://web.archive.org/web/20250120183939/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20250120"
+   },
+   {
+    "month": "2025-05",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20250523204026/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20250523"
+   },
+   {
+    "month": "2025-06",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20250615113453/https://dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20250615"
+   },
+   {
+    "month": "2025-08",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20250804123339/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20250804"
+   },
+   {
+    "month": "2025-11",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20251118004732/https://dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20251118"
+   },
+   {
+    "month": "2025-12",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20251209095608/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20251209"
+   },
+   {
+    "month": "2026-01",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20260125105112/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20260125"
+   },
+   {
+    "month": "2026-02",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20260207195328/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20260207"
+   },
+   {
+    "month": "2026-04",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20260420055810/https://dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20260420"
+   },
+   {
+    "month": "2026-05",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20260515103709/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20260515"
+   },
+   {
+    "month": "2026-07",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20260729205303/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20260729"
+   },
+   {
+    "month": "2026-08",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20260814183715/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20260814"
+   },
+   {
+    "month": "2026-09",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20260911095604/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20260911"
+   },
+   {
+    "month": "2026-11",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20261110065919/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20261110"
+   },
+   {
+    "month": "2026-12",
+    "electricity_aed_per_kwh": "0.060",
+    "water_aed_per_imperial_gallon": "",
+    "water_aed_per_m3": "1.100",
+    "source_archived_copy": "https://web.archive.org/web/20261204115715/https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+    "copy_date": "20261204"
+   }
+  ],
+  "parking_tariffs": [
+   {
+    "zone_letters": "AP",
+    "description": "Premium Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "3.15"
+   },
+   {
+    "zone_letters": "AP",
+    "description": "Premium Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "AP",
+    "description": "Premium Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "AP",
+    "description": "Premium Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "AP",
+    "description": "Premium Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "A",
+    "description": "Standard Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "2.1"
+   },
+   {
+    "zone_letters": "A",
+    "description": "Standard Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "A",
+    "description": "Standard Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "A",
+    "description": "Standard Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "A",
+    "description": "Standard Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "BP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "3.15",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "BP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "6.3",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "BP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "9.45",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "BP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "12.6",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "BP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "5",
+    "non_peak_aed": "15.75",
+    "peak_aed": "31.5"
+   },
+   {
+    "zone_letters": "BP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "14",
+    "non_peak_aed": "42",
+    "peak_aed": "42"
+   },
+   {
+    "zone_letters": "B",
+    "description": "Standard Plots",
+    "charging_hours": "8AM -10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "3.15",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "B",
+    "description": "Standard Plots",
+    "charging_hours": "8AM -10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "6.3",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "B",
+    "description": "Standard Plots",
+    "charging_hours": "8AM -10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "9.45",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "B",
+    "description": "Standard Plots",
+    "charging_hours": "8AM -10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "12.6",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "B",
+    "description": "Standard Plots",
+    "charging_hours": "8AM -10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "5",
+    "non_peak_aed": "15.75",
+    "peak_aed": "21"
+   },
+   {
+    "zone_letters": "B",
+    "description": "Standard Plots",
+    "charging_hours": "8AM -10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "14",
+    "non_peak_aed": "31.5",
+    "peak_aed": "31.5"
+   },
+   {
+    "zone_letters": "CP",
+    "description": "Premium Roadside",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "2.1",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "CP",
+    "description": "Premium Roadside",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "5.25",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "CP",
+    "description": "Premium Roadside",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "8.4",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "CP",
+    "description": "Premium Roadside",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "11.55",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "C",
+    "description": "Standard Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "2.1",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "C",
+    "description": "Standard Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "5.25",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "C",
+    "description": "Standard Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "C",
+    "description": "Standard Roadside",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "11.55",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "DP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "2.1",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "DP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "4.2",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "DP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "5.25",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "DP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "7.35",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "DP",
+    "description": "Premium Plots",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "14",
+    "non_peak_aed": "31.5",
+    "peak_aed": "31.5"
+   },
+   {
+    "zone_letters": "D",
+    "description": "Standard Plots",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "2.1",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "D",
+    "description": "Standard Plots",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "4.2",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "D",
+    "description": "Standard Plots",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "5.25",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "D",
+    "description": "Standard Plots",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "7.35",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "D",
+    "description": "Standard Plots",
+    "charging_hours": "8AM to 10PM",
+    "days": "Monday to Saturday",
+    "duration_hours": "14",
+    "non_peak_aed": "21",
+    "peak_aed": "21"
+   },
+   {
+    "zone_letters": "E",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "10.5",
+    "peak_aed": "10.5"
+   },
+   {
+    "zone_letters": "E",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "21",
+    "peak_aed": "21"
+   },
+   {
+    "zone_letters": "E",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "31.5",
+    "peak_aed": "31.5"
+   },
+   {
+    "zone_letters": "E",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "42",
+    "peak_aed": "42"
+   },
+   {
+    "zone_letters": "F",
+    "description": "Dubai Knowledge Park / Dubai Media City / Dubai Internet City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "2.1"
+   },
+   {
+    "zone_letters": "F",
+    "description": "Dubai Knowledge Park / Dubai Media City / Dubai Internet City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "F",
+    "description": "Dubai Knowledge Park / Dubai Media City / Dubai Internet City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "F",
+    "description": "Dubai Knowledge Park / Dubai Media City / Dubai Internet City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "F",
+    "description": "Dubai Knowledge Park / Dubai Media City / Dubai Internet City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "F",
+    "description": "Dubai Knowledge Park / Dubai Media City / Dubai Internet City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "5",
+    "non_peak_aed": "21",
+    "peak_aed": "21"
+   },
+   {
+    "zone_letters": "F",
+    "description": "Dubai Knowledge Park / Dubai Media City / Dubai Internet City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "6",
+    "non_peak_aed": "25.2",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "F",
+    "description": "Dubai Knowledge Park / Dubai Media City / Dubai Internet City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "7",
+    "non_peak_aed": "29.4",
+    "peak_aed": "29.4"
+   },
+   {
+    "zone_letters": "F",
+    "description": "Dubai Knowledge Park / Dubai Media City / Dubai Internet City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "14",
+    "non_peak_aed": "33.6",
+    "peak_aed": "33.6"
+   },
+   {
+    "zone_letters": "GP",
+    "description": "Burj Khalifa / Dubai Health Care City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "GP",
+    "description": "Burj Khalifa / Dubai Health Care City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "GP",
+    "description": "Burj Khalifa / Dubai Health Care City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "GP",
+    "description": "Burj Khalifa / Dubai Health Care City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "GP",
+    "description": "Business Bay",
+    "charging_hours": "8:00am to 11:59pm",
+    "days": "Everyday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "GP",
+    "description": "Business Bay",
+    "charging_hours": "8:00am to 11:59pm",
+    "days": "Everyday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "GP",
+    "description": "Business Bay",
+    "charging_hours": "8:00am to 11:59pm",
+    "days": "Everyday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "GP",
+    "description": "Business Bay",
+    "charging_hours": "8:00am to 11:59pm",
+    "days": "Everyday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "G",
+    "description": "Dubai Hills",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "G",
+    "description": "Dubai Hills",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "G",
+    "description": "Dubai Hills",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "G",
+    "description": "Dubai Hills",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "H",
+    "description": "Damac Hills",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "2.1"
+   },
+   {
+    "zone_letters": "H",
+    "description": "Damac Hills",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "H",
+    "description": "Damac Hills",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "H",
+    "description": "Damac Hills",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "H",
+    "description": "Damac Hills",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "I",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "10.5",
+    "peak_aed": "10.5"
+   },
+   {
+    "zone_letters": "I",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "21",
+    "peak_aed": "21"
+   },
+   {
+    "zone_letters": "I",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "31.5",
+    "peak_aed": "31.5"
+   },
+   {
+    "zone_letters": "I",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "42",
+    "peak_aed": "42"
+   },
+   {
+    "zone_letters": "J",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "3.15"
+   },
+   {
+    "zone_letters": "J",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "J",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "J",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "J",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "23.1",
+    "peak_aed": "29.4"
+   },
+   {
+    "zone_letters": "K",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "3.15"
+   },
+   {
+    "zone_letters": "K",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "K",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "K",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "K",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "K",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "5",
+    "non_peak_aed": "21",
+    "peak_aed": "31.5"
+   },
+   {
+    "zone_letters": "K",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "6",
+    "non_peak_aed": "25.2",
+    "peak_aed": "37.8"
+   },
+   {
+    "zone_letters": "K",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "14",
+    "non_peak_aed": "42",
+    "peak_aed": "42"
+   },
+   {
+    "zone_letters": "L",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "3.15"
+   },
+   {
+    "zone_letters": "L",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "L",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "L",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "L",
+    "description": "Jumeirah Lakes Towers (JLT)",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "23.1",
+    "peak_aed": "29.4"
+   },
+   {
+    "zone_letters": "M",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "2.1"
+   },
+   {
+    "zone_letters": "M",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "M",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "M",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "M",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "MP",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "3.15"
+   },
+   {
+    "zone_letters": "MP",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "MP",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "MP",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "MP",
+    "description": "Mosques",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "3",
+    "non_peak_aed": "10.5",
+    "peak_aed": "10.5"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "4",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "5",
+    "non_peak_aed": "14.7",
+    "peak_aed": "14.7"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "6",
+    "non_peak_aed": "16.8",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "7",
+    "non_peak_aed": "18.9",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "8",
+    "non_peak_aed": "21",
+    "peak_aed": "21"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "9",
+    "non_peak_aed": "23.1",
+    "peak_aed": "23.1"
+   },
+   {
+    "zone_letters": "N",
+    "description": "Al Qouz Ind.second",
+    "charging_hours": "24 Hours",
+    "days": "Monday-Sunday",
+    "duration_hours": "24",
+    "non_peak_aed": "31.5",
+    "peak_aed": "31.5"
+   },
+   {
+    "zone_letters": "Q",
+    "description": "International City",
+    "charging_hours": "8:00 am to 00:00",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "2.1"
+   },
+   {
+    "zone_letters": "Q",
+    "description": "International City",
+    "charging_hours": "8:00 am to 00:00",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "3.15",
+    "peak_aed": "3.15"
+   },
+   {
+    "zone_letters": "Q",
+    "description": "International City",
+    "charging_hours": "8:00 am to 00:00",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "6.3",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "Q",
+    "description": "International City",
+    "charging_hours": "8:00 am to 00:00",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "9.45",
+    "peak_aed": "9.45"
+   },
+   {
+    "zone_letters": "Q",
+    "description": "International City",
+    "charging_hours": "8:00 am to 00:00",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "12.5",
+    "peak_aed": "12.5"
+   },
+   {
+    "zone_letters": "Q",
+    "description": "International City",
+    "charging_hours": "8:00 am to 00:00",
+    "days": "Monday to Saturday",
+    "duration_hours": "5",
+    "non_peak_aed": "15.75",
+    "peak_aed": "15.75"
+   },
+   {
+    "zone_letters": "Q",
+    "description": "International City",
+    "charging_hours": "8:00 am to 00:00",
+    "days": "Monday to Saturday",
+    "duration_hours": "6",
+    "non_peak_aed": "18.9",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "Q",
+    "description": "International City",
+    "charging_hours": "8:00 am to 00:00",
+    "days": "Monday to Saturday",
+    "duration_hours": "7",
+    "non_peak_aed": "23.1",
+    "peak_aed": "23.1"
+   },
+   {
+    "zone_letters": "Q",
+    "description": "International City",
+    "charging_hours": "8:00 am to 00:00",
+    "days": "Monday to Saturday",
+    "duration_hours": "16",
+    "non_peak_aed": "26.25",
+    "peak_aed": "26.25"
+   },
+   {
+    "zone_letters": "S",
+    "description": "Dubai Sports City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "2.1",
+    "peak_aed": "2.1"
+   },
+   {
+    "zone_letters": "S",
+    "description": "Dubai Sports City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "S",
+    "description": "Dubai Sports City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "6.3",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "S",
+    "description": "Dubai Sports City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "S",
+    "description": "Dubai Sports City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "5",
+    "non_peak_aed": "10.5",
+    "peak_aed": "10.5"
+   },
+   {
+    "zone_letters": "S",
+    "description": "Dubai Sports City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "6",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "S",
+    "description": "Dubai Sports City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "7",
+    "non_peak_aed": "14.7",
+    "peak_aed": "14.7"
+   },
+   {
+    "zone_letters": "S",
+    "description": "Dubai Sports City",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "14",
+    "non_peak_aed": "21",
+    "peak_aed": "21"
+   },
+   {
+    "zone_letters": "T",
+    "description": "Dubai Studio City/Dubai Outsource City/Jumeirah Village Triangle",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "2.1"
+   },
+   {
+    "zone_letters": "T",
+    "description": "Dubai Studio City/Dubai Outsource City/Jumeirah Village Triangle",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "T",
+    "description": "Dubai Studio City/Dubai Outsource City/Jumeirah Village Triangle",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "T",
+    "description": "Dubai Studio City/Dubai Outsource City/Jumeirah Village Triangle",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "T",
+    "description": "Dubai Studio City/Dubai Outsource City/Jumeirah Village Triangle",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "T",
+    "description": "Dubai Studio City/Dubai Outsource City/Jumeirah Village Triangle",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "5",
+    "non_peak_aed": "21",
+    "peak_aed": "21"
+   },
+   {
+    "zone_letters": "T",
+    "description": "Dubai Studio City/Dubai Outsource City/Jumeirah Village Triangle",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "6",
+    "non_peak_aed": "25.2",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "T",
+    "description": "Dubai Studio City/Dubai Outsource City/Jumeirah Village Triangle",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "7",
+    "non_peak_aed": "29.4",
+    "peak_aed": "29.4"
+   },
+   {
+    "zone_letters": "T",
+    "description": "Dubai Studio City/Dubai Outsource City/Jumeirah Village Triangle",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "14",
+    "non_peak_aed": "37.8",
+    "peak_aed": "37.8"
+   },
+   {
+    "zone_letters": "V",
+    "description": "Fruits and Vegetables Market",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "1",
+    "non_peak_aed": "2.1",
+    "peak_aed": "2.1"
+   },
+   {
+    "zone_letters": "V",
+    "description": "Fruits and Vegetables Market",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "2",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "V",
+    "description": "Fruits and Vegetables Market",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "3",
+    "non_peak_aed": "6.3",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "V",
+    "description": "Fruits and Vegetables Market",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "4",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "V",
+    "description": "Fruits and Vegetables Market",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "5",
+    "non_peak_aed": "10.5",
+    "peak_aed": "10.5"
+   },
+   {
+    "zone_letters": "V",
+    "description": "Fruits and Vegetables Market",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "6",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "V",
+    "description": "Fruits and Vegetables Market",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "7",
+    "non_peak_aed": "14.7",
+    "peak_aed": "14.7"
+   },
+   {
+    "zone_letters": "V",
+    "description": "Fruits and Vegetables Market",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "24",
+    "non_peak_aed": "31.5",
+    "peak_aed": "31.5"
+   },
+   {
+    "zone_letters": "WP",
+    "description": "Al Kifaf",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "3.15"
+   },
+   {
+    "zone_letters": "WP",
+    "description": "Al Kifaf",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "WP",
+    "description": "Al Kifaf",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "WP",
+    "description": "Al Kifaf",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "WP",
+    "description": "Al Kifaf",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "25.2"
+   },
+   {
+    "zone_letters": "W",
+    "description": "Al Qusais First, Al Karama, Madinat Dubai Al Melaheyah",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "2.1"
+   },
+   {
+    "zone_letters": "W",
+    "description": "Al Qusais First, Al Karama, Madinat Dubai Al Melaheyah",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "4.2"
+   },
+   {
+    "zone_letters": "W",
+    "description": "Al Qusais First, Al Karama, Madinat Dubai Al Melaheyah",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "8.4"
+   },
+   {
+    "zone_letters": "W",
+    "description": "Al Qusais First, Al Karama, Madinat Dubai Al Melaheyah",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "W",
+    "description": "Al Qusais First, Al Karama, Madinat Dubai Al Melaheyah",
+    "charging_hours": "24 Hours",
+    "days": "Monday to Sunday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.8",
+    "peak_aed": "16.8"
+   },
+   {
+    "zone_letters": "X",
+    "description": "Trade Center First, Trade Center Second, Zaa’beel Second",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "0.5",
+    "non_peak_aed": "2.1",
+    "peak_aed": "3.15"
+   },
+   {
+    "zone_letters": "X",
+    "description": "Trade Center First, Trade Center Second, Zaa’beel Second",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "1",
+    "non_peak_aed": "4.2",
+    "peak_aed": "6.3"
+   },
+   {
+    "zone_letters": "X",
+    "description": "Trade Center First, Trade Center Second, Zaa’beel Second",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "2",
+    "non_peak_aed": "8.4",
+    "peak_aed": "12.6"
+   },
+   {
+    "zone_letters": "X",
+    "description": "Trade Center First, Trade Center Second, Zaa’beel Second",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "3",
+    "non_peak_aed": "12.6",
+    "peak_aed": "18.9"
+   },
+   {
+    "zone_letters": "X",
+    "description": "Trade Center First, Trade Center Second, Zaa’beel Second",
+    "charging_hours": "8am to 10pm",
+    "days": "Monday to Saturday",
+    "duration_hours": "4",
+    "non_peak_aed": "16.6",
+    "peak_aed": "25.2"
+   }
+  ],
+  "salik_gates": [
+   {
+    "gate": "Al Barsha",
+    "lat": "25.1175861",
+    "lon": "55.1923500"
+   },
+   {
+    "gate": "Al Garhoud Bridge",
+    "lat": "25.2316036",
+    "lon": "55.3355000"
+   },
+   {
+    "gate": "Business Bay Crossing",
+    "lat": "25.2240600",
+    "lon": "55.3412628"
+   },
+   {
+    "gate": "Al Maktoum Bridge",
+    "lat": "25.2532673",
+    "lon": "55.3222923"
+   },
+   {
+    "gate": "Al Mamzar South",
+    "lat": "25.2863255",
+    "lon": "55.3592500"
+   },
+   {
+    "gate": "Al Mamzar North",
+    "lat": "25.2968540",
+    "lon": "55.3610725"
+   },
+   {
+    "gate": "Al Safa South",
+    "lat": "25.1782837",
+    "lon": "55.2473600"
+   },
+   {
+    "gate": "Al Safa North",
+    "lat": "25.1940250",
+    "lon": "55.2619500"
+   },
+   {
+    "gate": "Airport Tunnel",
+    "lat": "25.2491300",
+    "lon": "55.3872100"
+   },
+   {
+    "gate": "Jebel Ali",
+    "lat": "25.0279617",
+    "lon": "55.1012878"
+   }
+  ],
+  "dm_communities": [
+   {
+    "community_no": "101",
+    "name_en": "NAKHLAT DEIRA",
+    "name_ar": "نخلة ديره",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "111",
+    "name_en": "AL CORNICHE",
+    "name_ar": "الكورنيش",
+    "rta_paid_parking_area": "AREA 111",
+    "rta_paid_parking_spaces": "566"
+   },
+   {
+    "community_no": "112",
+    "name_en": "AL RAS",
+    "name_ar": "الراس",
+    "rta_paid_parking_area": "AREA 112",
+    "rta_paid_parking_spaces": "1441"
+   },
+   {
+    "community_no": "113",
+    "name_en": "AL DAGHAYA",
+    "name_ar": "الضغاية",
+    "rta_paid_parking_area": "AREA 113",
+    "rta_paid_parking_spaces": "485"
+   },
+   {
+    "community_no": "114",
+    "name_en": "AL BUTEEN",
+    "name_ar": "البطين",
+    "rta_paid_parking_area": "AREA 114",
+    "rta_paid_parking_spaces": "4137"
+   },
+   {
+    "community_no": "115",
+    "name_en": "AL SABKHA",
+    "name_ar": "السبخة",
+    "rta_paid_parking_area": "AREA 115",
+    "rta_paid_parking_spaces": "2530"
+   },
+   {
+    "community_no": "116",
+    "name_en": "AYAL NASIR",
+    "name_ar": "عيال ناصر",
+    "rta_paid_parking_area": "AREA 116",
+    "rta_paid_parking_spaces": "1840"
+   },
+   {
+    "community_no": "117",
+    "name_en": "AL MURAR",
+    "name_ar": "المرر",
+    "rta_paid_parking_area": "AREA 117",
+    "rta_paid_parking_spaces": "2025"
+   },
+   {
+    "community_no": "118",
+    "name_en": "NAIF",
+    "name_ar": "نايف",
+    "rta_paid_parking_area": "AREA 118",
+    "rta_paid_parking_spaces": "2056"
+   },
+   {
+    "community_no": "119",
+    "name_en": "AL RIGGA",
+    "name_ar": "الرقة",
+    "rta_paid_parking_area": "AREA 119",
+    "rta_paid_parking_spaces": "2325"
+   },
+   {
+    "community_no": "121",
+    "name_en": "CORNICHE DEIRA",
+    "name_ar": "كورنيش ديره",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "122",
+    "name_en": "AL BARAHA",
+    "name_ar": "البراحة",
+    "rta_paid_parking_area": "AREA 122",
+    "rta_paid_parking_spaces": "2914"
+   },
+   {
+    "community_no": "123",
+    "name_en": "AL MUTEENA",
+    "name_ar": "المطينة",
+    "rta_paid_parking_area": "AREA 123",
+    "rta_paid_parking_spaces": "2566"
+   },
+   {
+    "community_no": "124",
+    "name_en": "AL MURAQQABAT",
+    "name_ar": "المرقبات",
+    "rta_paid_parking_area": "AREA 124",
+    "rta_paid_parking_spaces": "3848"
+   },
+   {
+    "community_no": "125",
+    "name_en": "RIGGAT AL BUTEEN",
+    "name_ar": "رقة البطين",
+    "rta_paid_parking_area": "AREA 125",
+    "rta_paid_parking_spaces": "2594"
+   },
+   {
+    "community_no": "126",
+    "name_en": "ABU HAIL",
+    "name_ar": "أبو هيل",
+    "rta_paid_parking_area": "AREA 126",
+    "rta_paid_parking_spaces": "67"
+   },
+   {
+    "community_no": "127",
+    "name_en": "HOR AL ANZ",
+    "name_ar": "هور العنز",
+    "rta_paid_parking_area": "AREA 127",
+    "rta_paid_parking_spaces": "4045"
+   },
+   {
+    "community_no": "128",
+    "name_en": "AL KHABAISI",
+    "name_ar": "الخبيصي",
+    "rta_paid_parking_area": "AREA 128",
+    "rta_paid_parking_spaces": "793"
+   },
+   {
+    "community_no": "129",
+    "name_en": "PORT SAEED",
+    "name_ar": "بور سعيد",
+    "rta_paid_parking_area": "AREA 129",
+    "rta_paid_parking_spaces": "4717"
+   },
+   {
+    "community_no": "131",
+    "name_en": "AL HAMRIYA PORT",
+    "name_ar": "ميناء الحمرية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "132",
+    "name_en": "AL WUHEIDA",
+    "name_ar": "الوحيدة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "133",
+    "name_en": "HOR AL ANZ EAST",
+    "name_ar": "هور العنز شرق",
+    "rta_paid_parking_area": "AREA 133",
+    "rta_paid_parking_spaces": "3273"
+   },
+   {
+    "community_no": "134",
+    "name_en": "AL MAMZAR",
+    "name_ar": "الممزر",
+    "rta_paid_parking_area": "AREA 134",
+    "rta_paid_parking_spaces": "301"
+   },
+   {
+    "community_no": "213",
+    "name_en": "NADD SHAMMA",
+    "name_ar": "ند شما",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "214",
+    "name_en": "AL GARHOUD",
+    "name_ar": "القرهود",
+    "rta_paid_parking_area": "AREA 214",
+    "rta_paid_parking_spaces": "4435"
+   },
+   {
+    "community_no": "215",
+    "name_en": "UMM RAMOOL",
+    "name_ar": "أم رمول",
+    "rta_paid_parking_area": "AREA 215",
+    "rta_paid_parking_spaces": "769"
+   },
+   {
+    "community_no": "216",
+    "name_en": "AL RASHIDIYA",
+    "name_ar": "الراشدية",
+    "rta_paid_parking_area": "AREA 216",
+    "rta_paid_parking_spaces": "297"
+   },
+   {
+    "community_no": "221",
+    "name_en": "DUBAI INT'L AIRPORT",
+    "name_ar": "مطار دبي الدولي",
+    "rta_paid_parking_area": "AREA 221",
+    "rta_paid_parking_spaces": "737"
+   },
+   {
+    "community_no": "226",
+    "name_en": "AL TWAR FIRST",
+    "name_ar": "الطوار الأولى",
+    "rta_paid_parking_area": "AREA 226",
+    "rta_paid_parking_spaces": "1016"
+   },
+   {
+    "community_no": "227",
+    "name_en": "AL TWAR SECOND",
+    "name_ar": "الطوار الثانية",
+    "rta_paid_parking_area": "AREA 227",
+    "rta_paid_parking_spaces": "172"
+   },
+   {
+    "community_no": "228",
+    "name_en": "AL TWAR THIRD",
+    "name_ar": "الطوار الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "231",
+    "name_en": "AL NAHDA FIRST",
+    "name_ar": "النهدة الأولى",
+    "rta_paid_parking_area": "AREA 231",
+    "rta_paid_parking_spaces": "947"
+   },
+   {
+    "community_no": "232",
+    "name_en": "AL QUSAIS",
+    "name_ar": "القصيص",
+    "rta_paid_parking_area": "AREA 232",
+    "rta_paid_parking_spaces": "2243"
+   },
+   {
+    "community_no": "233",
+    "name_en": "AL TWAR FIFTH",
+    "name_ar": "الطوار الخامسة",
+    "rta_paid_parking_area": "AREA 233",
+    "rta_paid_parking_spaces": "1069"
+   },
+   {
+    "community_no": "234",
+    "name_en": "AL TWAR FOURTH",
+    "name_ar": "الطوار الرابعة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "241",
+    "name_en": "AL NAHDA SECOND",
+    "name_ar": "النهدة الثانية",
+    "rta_paid_parking_area": "AREA 241",
+    "rta_paid_parking_spaces": "5366"
+   },
+   {
+    "community_no": "242",
+    "name_en": "AL QUSAIS IND. FIRST",
+    "name_ar": "القصيص الصناعية الأولى",
+    "rta_paid_parking_area": "AREA 242",
+    "rta_paid_parking_spaces": "349"
+   },
+   {
+    "community_no": "243",
+    "name_en": "AL QUSAIS IND. SECOND",
+    "name_ar": "القصيص الصناعية الثانية",
+    "rta_paid_parking_area": "AREA 243",
+    "rta_paid_parking_spaces": "196"
+   },
+   {
+    "community_no": "244",
+    "name_en": "MUHAISANAH THIRD",
+    "name_ar": "محيصنة الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "245",
+    "name_en": "MUHAISANAH FOURTH",
+    "name_ar": "محيصنة الرابعة",
+    "rta_paid_parking_area": "AREA 245",
+    "rta_paid_parking_spaces": "175"
+   },
+   {
+    "community_no": "246",
+    "name_en": "AL QUSAIS IND. THIRD",
+    "name_ar": "القصيص الصناعية الثالثة",
+    "rta_paid_parking_area": "AREA 246",
+    "rta_paid_parking_spaces": "139"
+   },
+   {
+    "community_no": "247",
+    "name_en": "AL QUSAIS IND. FOURTH",
+    "name_ar": "القصيص الصناعية الرابعة",
+    "rta_paid_parking_area": "AREA 247",
+    "rta_paid_parking_spaces": "145"
+   },
+   {
+    "community_no": "248",
+    "name_en": "AL QUSAIS IND. FIFTH",
+    "name_ar": "القصيص الصناعية الخامسة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "251",
+    "name_en": "MIRDIF",
+    "name_ar": "مردف",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "252",
+    "name_en": "MUSHRAIF",
+    "name_ar": "مشرف",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "261",
+    "name_en": "MUHAISNAH FIRST",
+    "name_ar": "محيصنة الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "262",
+    "name_en": "AL MIZHAR FIRST",
+    "name_ar": "المزهر الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "263",
+    "name_en": "AL MIZHAR SECOND",
+    "name_ar": "المزهر الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "264",
+    "name_en": "MUHAISANAH SECOND",
+    "name_ar": "محيصنة الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "265",
+    "name_en": "AL MIZHAR FOURTH",
+    "name_ar": "المزهر الرابعة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "266",
+    "name_en": "AL MIZHAR THIRD",
+    "name_ar": "المزهر الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "267",
+    "name_en": "MUHAISANAH FIFTH",
+    "name_ar": "محيصنة الخامسة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "268",
+    "name_en": "OUD AL MUTEENA",
+    "name_ar": "عود المطينة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "271",
+    "name_en": "WADI ALAMARDI",
+    "name_ar": "وادي العمردي",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "281",
+    "name_en": "AL KHWANEEJ FIRST",
+    "name_ar": "الخوانيج الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "282",
+    "name_en": "AL KHWANEEJ SECOND",
+    "name_ar": "الخوانيج الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "283",
+    "name_en": "ALEYAS",
+    "name_ar": "العياص",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "284",
+    "name_en": "AL TTAY",
+    "name_ar": "الطي",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "302",
+    "name_en": "JUMEIRA BAY",
+    "name_ar": "جميرا باي",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "303",
+    "name_en": "WORLD ISLANDS",
+    "name_ar": "جزر العالم",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "304",
+    "name_en": "JUMEIRA ISLAND 2",
+    "name_ar": "جزيرة جميرا الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "311",
+    "name_en": "AL SHINDAGHA",
+    "name_ar": "الشندغة",
+    "rta_paid_parking_area": "AREA 311",
+    "rta_paid_parking_spaces": "713"
+   },
+   {
+    "community_no": "312",
+    "name_en": "AL SOUQ AL KABEER",
+    "name_ar": "السوق الكبير",
+    "rta_paid_parking_area": "AREA 312",
+    "rta_paid_parking_spaces": "2643"
+   },
+   {
+    "community_no": "313",
+    "name_en": "AL HAMRIYA",
+    "name_ar": "الحمرية",
+    "rta_paid_parking_area": "AREA 313",
+    "rta_paid_parking_spaces": "1668"
+   },
+   {
+    "community_no": "314",
+    "name_en": "UMM HURAIR FIRST",
+    "name_ar": "أم هرير الأولى",
+    "rta_paid_parking_area": "AREA 314",
+    "rta_paid_parking_spaces": "774"
+   },
+   {
+    "community_no": "315",
+    "name_en": "UMM HURAIR SECOND",
+    "name_ar": "أم هرير الثانية",
+    "rta_paid_parking_area": "AREA 315",
+    "rta_paid_parking_spaces": "2497"
+   },
+   {
+    "community_no": "316",
+    "name_en": "AL RAFFA",
+    "name_ar": "الرفاعة",
+    "rta_paid_parking_area": "AREA 316",
+    "rta_paid_parking_spaces": "3266"
+   },
+   {
+    "community_no": "317",
+    "name_en": "MANKHOOL",
+    "name_ar": "منخول",
+    "rta_paid_parking_area": "AREA 317",
+    "rta_paid_parking_spaces": "2518"
+   },
+   {
+    "community_no": "318",
+    "name_en": "AL KARAMA",
+    "name_ar": "الكرامة",
+    "rta_paid_parking_area": "AREA 318",
+    "rta_paid_parking_spaces": "10210"
+   },
+   {
+    "community_no": "319",
+    "name_en": "OUD METHA",
+    "name_ar": "عود ميثاء",
+    "rta_paid_parking_area": "AREA 319",
+    "rta_paid_parking_spaces": "4164"
+   },
+   {
+    "community_no": "321",
+    "name_en": "MADINAT DUBAI AL MELAHEYAH",
+    "name_ar": "مدينة دبي الملاحية",
+    "rta_paid_parking_area": "AREA 321",
+    "rta_paid_parking_spaces": "370"
+   },
+   {
+    "community_no": "322",
+    "name_en": "AL HUDAIBA",
+    "name_ar": "الحضيبة",
+    "rta_paid_parking_area": "AREA 322",
+    "rta_paid_parking_spaces": "1515"
+   },
+   {
+    "community_no": "323",
+    "name_en": "AL JAFILIYA",
+    "name_ar": "الجافلية",
+    "rta_paid_parking_area": "AREA 323",
+    "rta_paid_parking_spaces": "945"
+   },
+   {
+    "community_no": "324",
+    "name_en": "AL KIFAF",
+    "name_ar": "الكفاف",
+    "rta_paid_parking_area": "AREA 324",
+    "rta_paid_parking_spaces": "325"
+   },
+   {
+    "community_no": "325",
+    "name_en": "ZAA'BEEL FIRST",
+    "name_ar": "زعبيل الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "326",
+    "name_en": "AL JADAF",
+    "name_ar": "الجداف",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "332",
+    "name_en": "JUMEIRA FIRST",
+    "name_ar": "جميرا الأولى",
+    "rta_paid_parking_area": "AREA 332",
+    "rta_paid_parking_spaces": "694"
+   },
+   {
+    "community_no": "333",
+    "name_en": "AL BADA'",
+    "name_ar": "البدع",
+    "rta_paid_parking_area": "AREA 333",
+    "rta_paid_parking_spaces": "1410"
+   },
+   {
+    "community_no": "334",
+    "name_en": "AL SATWA",
+    "name_ar": "السطوة",
+    "rta_paid_parking_area": "AREA 334",
+    "rta_paid_parking_spaces": "997"
+   },
+   {
+    "community_no": "335",
+    "name_en": "TRADE CENTER FIRST",
+    "name_ar": "المركز التجاري الأولى",
+    "rta_paid_parking_area": "AREA 335",
+    "rta_paid_parking_spaces": "1418"
+   },
+   {
+    "community_no": "336",
+    "name_en": "TRADE CENTER SECOND",
+    "name_ar": "المركز التجاري الثانية",
+    "rta_paid_parking_area": "AREA 336",
+    "rta_paid_parking_spaces": "945"
+   },
+   {
+    "community_no": "337",
+    "name_en": "ZAA'BEEL SECOND",
+    "name_ar": "زعبيل الثانية",
+    "rta_paid_parking_area": "AREA 337",
+    "rta_paid_parking_spaces": "532"
+   },
+   {
+    "community_no": "342",
+    "name_en": "JUMEIRA SECOND",
+    "name_ar": "جميرا الثانية",
+    "rta_paid_parking_area": "AREA 342",
+    "rta_paid_parking_spaces": "167"
+   },
+   {
+    "community_no": "343",
+    "name_en": "AL WASL",
+    "name_ar": "الوصل",
+    "rta_paid_parking_area": "AREA 343",
+    "rta_paid_parking_spaces": "3019"
+   },
+   {
+    "community_no": "345",
+    "name_en": "BURJ KHALIFA",
+    "name_ar": "برج خليفة",
+    "rta_paid_parking_area": "AREA 345",
+    "rta_paid_parking_spaces": "365"
+   },
+   {
+    "community_no": "346",
+    "name_en": "BUSINESS BAY",
+    "name_ar": "الخليج التجاري",
+    "rta_paid_parking_area": "AREA 346",
+    "rta_paid_parking_spaces": "250"
+   },
+   {
+    "community_no": "347",
+    "name_en": "AL MERKADH",
+    "name_ar": "المركاض",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "352",
+    "name_en": "JUMEIRA THIRD",
+    "name_ar": "جميرا الثالثة",
+    "rta_paid_parking_area": "AREA 352",
+    "rta_paid_parking_spaces": "402"
+   },
+   {
+    "community_no": "353",
+    "name_en": "AL SAFA FIRST",
+    "name_ar": "الصفا الأولى",
+    "rta_paid_parking_area": "AREA 353",
+    "rta_paid_parking_spaces": "267"
+   },
+   {
+    "community_no": "354",
+    "name_en": "AL QOUZ FIRST",
+    "name_ar": "القوز الأولى",
+    "rta_paid_parking_area": "AREA 354",
+    "rta_paid_parking_spaces": "486"
+   },
+   {
+    "community_no": "355",
+    "name_en": "GHADEER AL TAIR",
+    "name_ar": "غدير الطير",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "356",
+    "name_en": "UMM SUQEIM FIRST",
+    "name_ar": "أم سقيم الأولى",
+    "rta_paid_parking_area": "AREA 356",
+    "rta_paid_parking_spaces": "260"
+   },
+   {
+    "community_no": "357",
+    "name_en": "AL SAFA SECOND",
+    "name_ar": "الصفا الثانية",
+    "rta_paid_parking_area": "AREA 357",
+    "rta_paid_parking_spaces": "84"
+   },
+   {
+    "community_no": "358",
+    "name_en": "AL QOUZ THIRD",
+    "name_ar": "القوز الثالثة",
+    "rta_paid_parking_area": "AREA 358",
+    "rta_paid_parking_spaces": "660"
+   },
+   {
+    "community_no": "359",
+    "name_en": "AL QOUZ FOURTH",
+    "name_ar": "القوز الرابعة",
+    "rta_paid_parking_area": "AREA 359",
+    "rta_paid_parking_spaces": "190"
+   },
+   {
+    "community_no": "362",
+    "name_en": "UMM SUQEIM SECOND",
+    "name_ar": "أم سقيم الثانية",
+    "rta_paid_parking_area": "AREA 362",
+    "rta_paid_parking_spaces": "192"
+   },
+   {
+    "community_no": "363",
+    "name_en": "AL MANARA",
+    "name_ar": "المنارة",
+    "rta_paid_parking_area": "AREA 363",
+    "rta_paid_parking_spaces": "352"
+   },
+   {
+    "community_no": "364",
+    "name_en": "AL QOUZ IND.FIRST",
+    "name_ar": "القوز الصناعية الأولى",
+    "rta_paid_parking_area": "AREA 364",
+    "rta_paid_parking_spaces": "1031"
+   },
+   {
+    "community_no": "365",
+    "name_en": "AL QOUZ IND.SECOND",
+    "name_ar": "القوز الصناعية الثانية",
+    "rta_paid_parking_area": "AREA 365",
+    "rta_paid_parking_spaces": "1"
+   },
+   {
+    "community_no": "366",
+    "name_en": "UMM SUQEIM THIRD",
+    "name_ar": "أم سقيم الثالثة",
+    "rta_paid_parking_area": "AREA 366",
+    "rta_paid_parking_spaces": "42"
+   },
+   {
+    "community_no": "367",
+    "name_en": "UMM AL SHEIF",
+    "name_ar": "أم الشيف",
+    "rta_paid_parking_area": "AREA 367",
+    "rta_paid_parking_spaces": "20"
+   },
+   {
+    "community_no": "368",
+    "name_en": "AL QOUZ IND.THIRD",
+    "name_ar": "القوز الصناعية الثالثة",
+    "rta_paid_parking_area": "AREA 368",
+    "rta_paid_parking_spaces": "787"
+   },
+   {
+    "community_no": "369",
+    "name_en": "AL QOUZ IND.FOURTH",
+    "name_ar": "القوز الصناعية الرابعة",
+    "rta_paid_parking_area": "AREA 369",
+    "rta_paid_parking_spaces": "45"
+   },
+   {
+    "community_no": "372",
+    "name_en": "AL SAFOUH FIRST",
+    "name_ar": "الصفوح الأولى",
+    "rta_paid_parking_area": "AREA 372",
+    "rta_paid_parking_spaces": "15"
+   },
+   {
+    "community_no": "373",
+    "name_en": "AL BARSHA FIRST",
+    "name_ar": "البرشاء الأولى",
+    "rta_paid_parking_area": "AREA 373",
+    "rta_paid_parking_spaces": "3661"
+   },
+   {
+    "community_no": "375",
+    "name_en": "AL BARSHA THIRD",
+    "name_ar": "البرشاء الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "376",
+    "name_en": "AL BARSHA SECOND",
+    "name_ar": "البرشاء الثانية",
+    "rta_paid_parking_area": "AREA 376",
+    "rta_paid_parking_spaces": "1132"
+   },
+   {
+    "community_no": "381",
+    "name_en": "NAKHLAT JUMEIRA",
+    "name_ar": "نخلة جميرا",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "382",
+    "name_en": "AL SAFOUH SECOND",
+    "name_ar": "الصفوح الثانية",
+    "rta_paid_parking_area": "AREA 382",
+    "rta_paid_parking_spaces": "9906"
+   },
+   {
+    "community_no": "383",
+    "name_en": "AL THANYAH FIRST",
+    "name_ar": "الثنيه الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "384",
+    "name_en": "AL THANYAH SECOND",
+    "name_ar": "الثنيه الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "388",
+    "name_en": "AL THANYAH THIRD",
+    "name_ar": "الثنيه الثالثة",
+    "rta_paid_parking_area": "AREA 388",
+    "rta_paid_parking_spaces": "150"
+   },
+   {
+    "community_no": "392",
+    "name_en": "MARSA DUBAI",
+    "name_ar": "مرسى دبي",
+    "rta_paid_parking_area": "AREA 392",
+    "rta_paid_parking_spaces": "782"
+   },
+   {
+    "community_no": "393",
+    "name_en": "AL THANYAH FIFTH",
+    "name_ar": "الثنيه الخامسة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "394",
+    "name_en": "AL THANYAH  FOURTH",
+    "name_ar": "الثنيه الرابعة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "412",
+    "name_en": "AL KHEERAN",
+    "name_ar": "الخيران",
+    "rta_paid_parking_area": "AREA 412",
+    "rta_paid_parking_spaces": "69"
+   },
+   {
+    "community_no": "413",
+    "name_en": "RAS AL KHOR",
+    "name_ar": "راس الخور",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "415",
+    "name_en": "AL KHEERAN FIRST",
+    "name_ar": "الخيران الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "416",
+    "name_en": "NADD AL HAMAR",
+    "name_ar": "ند الحمر",
+    "rta_paid_parking_area": "AREA 416",
+    "rta_paid_parking_spaces": "77"
+   },
+   {
+    "community_no": "421",
+    "name_en": "AL WARQA'A FIRST",
+    "name_ar": "الورقاء الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "422",
+    "name_en": "AL WARQA'A SECOND",
+    "name_ar": "الورقاء الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "423",
+    "name_en": "AL WARQA'A THIRD",
+    "name_ar": "الورقاء الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "424",
+    "name_en": "AL WARQA'A FOURTH",
+    "name_ar": "الورقاء الرابعة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "425",
+    "name_en": "AL WARQA'A FIFTH",
+    "name_ar": "الورقاء الخامسة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "431",
+    "name_en": "AL ATHBAH",
+    "name_ar": "العذبة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "501",
+    "name_en": "NAKHLAT JABAL ALI",
+    "name_ar": "نخلة جبل علي",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "502",
+    "name_en": "AL WAJEHA AL BAHRIAH",
+    "name_ar": "الواجهة البحرية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "511",
+    "name_en": "HESSYAN FIRST",
+    "name_ar": "حصيان الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "512",
+    "name_en": "HESSYAN SECOND",
+    "name_ar": "حصيان الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "513",
+    "name_en": "SAIH SHUAIB 1",
+    "name_ar": "سيح شعيب 1",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "516",
+    "name_en": "JABAL ALI INDUSTRIAL THIRD",
+    "name_ar": "جبل علي الصناعية الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "518",
+    "name_en": "JABAL ALI INDUSTRIAL SECOND",
+    "name_ar": "جبل علي الصناعية الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "521",
+    "name_en": "MADINAT AL MATAAR",
+    "name_ar": "مدينة المطار",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "531",
+    "name_en": "SAIH SHUAIB 2",
+    "name_ar": "سيح شعيب 2",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "532",
+    "name_en": "SAIH SHUAIB 3",
+    "name_ar": "سيح شعيب 3",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "533",
+    "name_en": "SAIH SHUAIB 4",
+    "name_ar": "سيح شعيب 4",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "591",
+    "name_en": "JABAL ALI FIRST",
+    "name_ar": "جبل علي الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "592",
+    "name_en": "JABAL ALI SECOND",
+    "name_ar": "جبل علي الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "593",
+    "name_en": "JABAL ALI THIRD",
+    "name_ar": "جبل علي الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "594",
+    "name_en": "MENA JABAL ALI",
+    "name_ar": "ميناء جبل علي",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "597",
+    "name_en": "DUBAI INVESTMENT PARK SECOND",
+    "name_ar": "مجمع دبي للاستثمار الثاني",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "598",
+    "name_en": "DUBAI INVESTMENT PARK FIRST",
+    "name_ar": "مجمع دبي للاستثمار الأول",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "599",
+    "name_en": "JABAL ALI INDUSTRIAL FIRST",
+    "name_ar": "جبل علي الصناعية الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "611",
+    "name_en": "BU KADRA",
+    "name_ar": "بو كدرة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "612",
+    "name_en": "RAS AL KHOR IND. FIRST",
+    "name_ar": "رأس الخور الصناعية الأولى",
+    "rta_paid_parking_area": "AREA 612",
+    "rta_paid_parking_spaces": "65"
+   },
+   {
+    "community_no": "613",
+    "name_en": "RAS AL KHOR IND. SECOND",
+    "name_ar": "رأس الخور الصناعية الثانية",
+    "rta_paid_parking_area": "AREA 613",
+    "rta_paid_parking_spaces": "719"
+   },
+   {
+    "community_no": "614",
+    "name_en": "RAS AL KHOR IND. THIRD",
+    "name_ar": "رأس الخور الصناعية الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "615",
+    "name_en": "NADD AL SHIBA SECOND",
+    "name_ar": "ند الشبا الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "616",
+    "name_en": "NADD AL SHIBA THIRD",
+    "name_ar": "ند الشبا الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "617",
+    "name_en": "NADD AL SHIBA FOURTH",
+    "name_ar": "ند الشبا الرابعة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "618",
+    "name_en": "NADD AL SHIBA FIRST",
+    "name_ar": "ند الشبا الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "621",
+    "name_en": "WARSAN FIRST",
+    "name_ar": "ورسان الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "622",
+    "name_en": "WARSAN SECOND",
+    "name_ar": "ورسان الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "624",
+    "name_en": "WARSAN FOURTH",
+    "name_ar": "ورسان الرابعة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "626",
+    "name_en": "NADD HESSA",
+    "name_ar": "ند حصه",
+    "rta_paid_parking_area": "AREA 626",
+    "rta_paid_parking_spaces": "2340"
+   },
+   {
+    "community_no": "631",
+    "name_en": "HADAEQ SHEIKH MOHAMMED BIN RASHID",
+    "name_ar": "حدائق الشيخ محمد بن راشد",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "643",
+    "name_en": "WADI AL SAFA 2",
+    "name_ar": "وادي الصفا 2",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "645",
+    "name_en": "WADI AL SAFA 3",
+    "name_ar": "وادي الصفا 3",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "646",
+    "name_en": "WADI AL SAFA 4",
+    "name_ar": "وادي الصفا 4",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "648",
+    "name_en": "WADI AL SAFA 5",
+    "name_ar": "وادي الصفا 5",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "664",
+    "name_en": "WADI AL SAFA 6",
+    "name_ar": "وادي الصفا 6",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "665",
+    "name_en": "WADI AL SAFA 7",
+    "name_ar": "وادي الصفا 7",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "671",
+    "name_en": "AL BARSHA SOUTH FIRST",
+    "name_ar": "البرشاء جنوب الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "672",
+    "name_en": "AL BARSHA SOUTH SECOND",
+    "name_ar": "البرشاء جنوب الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "673",
+    "name_en": "AL BARSHA SOUTH THIRD",
+    "name_ar": "البرشاء جنوب الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "674",
+    "name_en": "AL HEBIAH FIRST",
+    "name_ar": "الحبيه الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "675",
+    "name_en": "AL HEBIAH SECOND",
+    "name_ar": "الحبيه الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "676",
+    "name_en": "AL HEBIAH THIRD",
+    "name_ar": "الحبيه الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "677",
+    "name_en": "AL HEBIAH SIXTH",
+    "name_ar": "الحبيه السادسة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "681",
+    "name_en": "AL BARSHA SOUTH FOURTH",
+    "name_ar": "البرشاء جنوب الرابعة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "682",
+    "name_en": "AL HEBIAH FOURTH",
+    "name_ar": "الحبيه الرابعة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "683",
+    "name_en": "AL HEBIAH FIFTH",
+    "name_ar": "الحبيه الخامسة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "684",
+    "name_en": "AL BARSHA SOUTH FIFTH",
+    "name_ar": "البرشاء جنوب الخامسة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "685",
+    "name_en": "ME'AISEM FIRST",
+    "name_ar": "معيصم الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "686",
+    "name_en": "ME'AISEM SECOND",
+    "name_ar": "معيصم الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "711",
+    "name_en": "AL AWIR FIRST",
+    "name_ar": "العوير الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "721",
+    "name_en": "AL AWIR SECOND",
+    "name_ar": "العوير الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "724",
+    "name_en": "ENKHALI",
+    "name_ar": "نخلي",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "727",
+    "name_en": "AL WOHOOSH",
+    "name_ar": "الوحوش",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "731",
+    "name_en": "LEHBAB FIRST",
+    "name_ar": "لهباب الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "735",
+    "name_en": "AL MERYAL",
+    "name_ar": "المريال",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "736",
+    "name_en": "NAZWAH",
+    "name_ar": "نزوه",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "811",
+    "name_en": "WARSAN THIRD",
+    "name_ar": "ورسان الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "812",
+    "name_en": "AL ROWAIYAH FIRST",
+    "name_ar": "الرويه الأولى",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "813",
+    "name_en": "AL ROWAIYAH SECOND",
+    "name_ar": "الرويه الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "814",
+    "name_en": "AL ROWAIYAH THIRD",
+    "name_ar": "الرويه الثالثة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "821",
+    "name_en": "MEREIYEEL",
+    "name_ar": "مرييل",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "824",
+    "name_en": "UMM AL DAMAN",
+    "name_ar": "أم الدمن",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "826",
+    "name_en": "LE HEMAIRA",
+    "name_ar": "الحميرا",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "831",
+    "name_en": "LEHBAB SECOND",
+    "name_ar": "لهباب الثانية",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "835",
+    "name_en": "UMM AL MO'MENEEN",
+    "name_ar": "أم المؤمنين",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "841",
+    "name_en": "MARGHAM",
+    "name_ar": "مرغم",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "845",
+    "name_en": "AL MAHA",
+    "name_ar": "المها",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "847",
+    "name_en": "UMM ESELAY",
+    "name_ar": "أم السلي",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "851",
+    "name_en": "REMAH",
+    "name_ar": "رماح",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "857",
+    "name_en": "MARGAB",
+    "name_ar": "مرقب",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "861",
+    "name_en": "YARAAH",
+    "name_ar": "يراح",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "891",
+    "name_en": "HATTA",
+    "name_ar": "حتا",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "911",
+    "name_en": "MADINAT HIND 1",
+    "name_ar": "مدينة هند 1",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "912",
+    "name_en": "MADINAT HIND 2",
+    "name_ar": "مدينة هند 2",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "913",
+    "name_en": "MADINAT HIND 3",
+    "name_ar": "مدينة هند 3",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "914",
+    "name_en": "MADINAT HIND 4",
+    "name_ar": "مدينة هند 4",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "915",
+    "name_en": "AL YUFRAH 1",
+    "name_ar": "اليفره 1",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "917",
+    "name_en": "AL MARMOOM",
+    "name_ar": "المرموم",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "919",
+    "name_en": "AL YUFRAH 2",
+    "name_ar": "اليفره 2",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "921",
+    "name_en": "AL YALAYIS 1",
+    "name_ar": "اليلايس 1",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "922",
+    "name_en": "AL YALAYIS 2",
+    "name_ar": "اليلايس 2",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "923",
+    "name_en": "AL YALAYIS 3",
+    "name_ar": "اليلايس 3",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "924",
+    "name_en": "AL YALAYIS 4",
+    "name_ar": "اليلايس 4",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "925",
+    "name_en": "AL YALAYIS 5",
+    "name_ar": "اليلايس 5",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "931",
+    "name_en": "AL LESAILY",
+    "name_ar": "الليسيلي",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "941",
+    "name_en": "GRAYTEESAH",
+    "name_ar": "قريطيسه",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "945",
+    "name_en": "AL FAGAA",
+    "name_ar": "الفقع",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "951",
+    "name_en": "SAIH AL SALAM",
+    "name_ar": "سيح السلم",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "956",
+    "name_en": "AL HATHMAH",
+    "name_ar": "الحثمة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "961",
+    "name_en": "MADINAT LATIFA",
+    "name_ar": "مدينة لطيفة",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "967",
+    "name_en": "GHADEER BARASHY",
+    "name_ar": "غدير براشي",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "971",
+    "name_en": "SAIH AL DAHAL",
+    "name_ar": "سيح الدحل",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "975",
+    "name_en": "AL O'SHOOSH",
+    "name_ar": "العشوش",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "978",
+    "name_en": "SAIH SHUA'ALAH",
+    "name_ar": "سيح شعيله",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "981",
+    "name_en": "MUGATRAH",
+    "name_ar": "مقطره",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "987",
+    "name_en": "AL LAYAN 1",
+    "name_ar": "الليان 1",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "988",
+    "name_en": "AL LAYAN 2",
+    "name_ar": "الليان 2",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   },
+   {
+    "community_no": "991",
+    "name_en": "HEFAIR",
+    "name_ar": "حفير",
+    "rta_paid_parking_area": "",
+    "rta_paid_parking_spaces": ""
+   }
+  ]
+ }
+}

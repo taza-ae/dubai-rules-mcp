@@ -1,0 +1,1094 @@
+{
+ "name": "dubai-property-rules",
+ "version": "1.0.1",
+ "credit": "Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0",
+ "rules": [
+  {
+   "id": "dld.transfer_fee",
+   "title": "Fee for registering a property sale (transfer fee)",
+   "value": 0.04,
+   "unit": "share of the sale value",
+   "formula": "0.04 × sale value",
+   "applies_to": "registering the sale of a completed property in the Real Property Register",
+   "payer": "Seller and buyer in equal shares unless agreed otherwise (ECR 30/2013, art. 3(1)). The DLD page shows Seller 2%, Buyer 2%.",
+   "effective_from": "2013-09-18",
+   "effective_from_basis": "date of issue; in force on publication in the Official Gazette (art. 11)",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecr30_2013",
+     "where": "Schedule, item 1 (4% of the value of the sale contract); art. 3(1)"
+    },
+    {
+     "id": "dld_sale",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "see_also": "https://taza.ae/buy/",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.oqood_fee",
+   "title": "Fee for registering an off-plan sale in the interim register (Oqood)",
+   "value": 0.04,
+   "unit": "share of the sale value",
+   "formula": "0.04 × sale value",
+   "applies_to": "first sale of an off-plan unit by the developer, registered on the Oqood portal",
+   "payer": "DLD page: the seller (developer) 2% and the purchaser 2% of the sale value. The sale contract may agree otherwise (ECR 30/2013, art. 3(1)).",
+   "effective_from": "2013-09-18",
+   "effective_from_basis": "date of issue of ECR 30/2013, whose schedule covers completed, under-construction and off-plan property (art. 2); in force on publication",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_initial_sale",
+     "where": "Fees"
+    },
+    {
+     "id": "ecr30_2013",
+     "where": "art. 2; Schedule, item 1"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.oqood_registration_deadline",
+   "title": "Deadline for registering an off-plan sale contract",
+   "value": 90,
+   "unit": "days from signing the sale and purchase contract",
+   "applies_to": "off-plan sale and purchase contracts between a developer and a purchaser",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the page; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_initial_sale",
+     "where": "Terms, item 3"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.oqood_developer_fee",
+   "title": "Developer's self-registration fee on the Oqood portal",
+   "value": 1000,
+   "unit": "AED per registration",
+   "applies_to": "provisional (off-plan) sale registered by the developer on the Oqood portal",
+   "payer": "listed by DLD as a fee of the developers' portal; who bears it is a matter of the sale contract",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the page; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_initial_sale",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Not added by purchase_costs(), which counts the purchaser's lines.",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.title_deed_fee",
+   "title": "Title deed issuance fee",
+   "value": 250,
+   "unit": "AED per title deed",
+   "applies_to": "issuing a title deed on a sale; also listed for a mortgage on a property with an ordinary or usufruct title deed",
+   "effective_from": "2013-09-18",
+   "effective_from_basis": "date of issue of ECR 30/2013; in force on publication",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecr30_2013",
+     "where": "Schedule, item 22"
+    },
+    {
+     "id": "dld_sale",
+     "where": "Fees, Additional Fees"
+    },
+    {
+     "id": "dld_mortgage",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.map_fee",
+   "title": "Map fee on a sale",
+   "value": {
+    "apartment_or_villa": 250,
+    "land_unified_map": 225,
+    "land_outside_dm": 100
+   },
+   "unit": "AED per sale",
+   "applies_to": "apartment_or_villa: villas and apartments; land_unified_map: land on the unified map of Dubai Municipality; land_outside_dm: land outside the jurisdiction of Dubai Municipality",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the page; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_sale",
+     "where": "Fees, Additional Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.knowledge_fee",
+   "title": "Knowledge fee",
+   "value": 10,
+   "unit": "AED per procedure",
+   "applies_to": "each registration procedure (sale, initial sale, mortgage, Ejari)",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the pages; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_sale",
+     "where": "Fees"
+    },
+    {
+     "id": "dld_initial_sale",
+     "where": "Fees"
+    },
+    {
+     "id": "dld_mortgage",
+     "where": "Fees"
+    },
+    {
+     "id": "dld_ejari",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.innovation_fee",
+   "title": "Innovation fee",
+   "value": 10,
+   "unit": "AED per procedure",
+   "applies_to": "each registration procedure (sale, initial sale, mortgage, Ejari)",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the pages; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_sale",
+     "where": "Fees"
+    },
+    {
+     "id": "dld_initial_sale",
+     "where": "Fees"
+    },
+    {
+     "id": "dld_mortgage",
+     "where": "Fees"
+    },
+    {
+     "id": "dld_ejari",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.trustee_fee_sale",
+   "title": "Real estate registration trustee (service partner) fee on a sale",
+   "value": [
+    {
+     "sale_value_lt": 500000,
+     "fee": 2000
+    },
+    {
+     "sale_value_gte": 500000,
+     "fee": 4000
+    }
+   ],
+   "unit": "AED per sale, before VAT",
+   "formula": "2,000 if the sale value is below AED 500,000, otherwise 4,000; plus VAT (see uae.vat_rate): AED 2,100 or 4,200",
+   "applies_to": "sales registered through a Real Estate Registration Trustee office",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the pages; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_sale",
+     "where": "Fees, Service Partner Fees"
+    },
+    {
+     "id": "dld_sale_mortgaged",
+     "where": "Fees (AED 2,100 / AED 4,200 with VAT)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "uae.vat_rate",
+   "title": "VAT on trustee (service partner) fees",
+   "value": 0.05,
+   "unit": "share of the service partner fee",
+   "applies_to": "service partner (trustee) fees listed by DLD with '+ VAT'; DLD's own registration fees are listed without VAT",
+   "effective_from": null,
+   "effective_from_basis": "rate shown by the DLD pages' own totals (4,000 → 4,200; 2,000 → 2,100; 55 → 2.75 VAT); in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_sale_mortgaged",
+     "where": "Fees"
+    },
+    {
+     "id": "dld_ejari",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.mortgage_registration_fee",
+   "title": "Fee for registering a mortgage",
+   "value": 0.0025,
+   "unit": "share of the mortgage (debt) value",
+   "formula": "0.0025 × loan amount",
+   "applies_to": "registering a mortgage on a completed or an off-plan property",
+   "payer": "Unless agreed otherwise, the person to whom the rights are transferred (ECR 30/2013, art. 3(5)); the loan agreement decides who bears it.",
+   "effective_from": "2013-09-18",
+   "effective_from_basis": "date of issue of ECR 30/2013; in force on publication",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecr30_2013",
+     "where": "Schedule, item 10; art. 3(5)"
+    },
+    {
+     "id": "dld_mortgage",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.trustee_fee_mortgage",
+   "title": "Trustee (service partner) fee on a mortgage registration",
+   "value": {
+    "completed": 4000,
+    "off_plan": 5000
+   },
+   "unit": "AED per mortgage, before VAT",
+   "formula": "4,000 (completed property) or 5,000 (provisional, Oqood) plus VAT; for a completed property the fee is not charged when the mortgage is registered on the same day as the sale",
+   "applies_to": "mortgage registrations through a trustee office",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the pages; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_mortgage",
+     "where": "Fees, Service partners fees"
+    },
+    {
+     "id": "dld_sale_mortgaged",
+     "where": "Fees, Note (exemption when registered on the same day)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "purchase"
+  },
+  {
+   "id": "dld.mortgage_release_fee",
+   "title": "Fee for discharging (releasing) a mortgage",
+   "value": 1000,
+   "unit": "AED per mortgage",
+   "applies_to": "removing a mortgage from the register, for example when a mortgaged home is sold",
+   "effective_from": "2013-09-18",
+   "effective_from_basis": "date of issue of ECR 30/2013; in force on publication",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecr30_2013",
+     "where": "Schedule, item 13"
+    },
+    {
+     "id": "dld_sale_mortgaged",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "The DLD page for selling a mortgaged property lists AED 1,000 and also 'AED 1,290 fee for the mortgage release procedure' and 'AED 315 fee for the registrar to release the mortgage'. The page does not say how these lines relate; both are recorded and the legal fee of the schedule is the value. Not used by purchase_costs().",
+   "topic": "purchase"
+  },
+  {
+   "id": "cbuae.ltv",
+   "title": "Maximum loan-to-value ratio, version 2 (current)",
+   "value": [
+    {
+     "buyer": "uae_national",
+     "home": "first",
+     "property_value_lte": 5000000,
+     "ltv_max": 0.85
+    },
+    {
+     "buyer": "uae_national",
+     "home": "first",
+     "property_value_gt": 5000000,
+     "ltv_max": 0.75
+    },
+    {
+     "buyer": "uae_national",
+     "home": "second_or_investment",
+     "ltv_max": 0.65
+    },
+    {
+     "buyer": "expatriate",
+     "home": "first",
+     "property_value_lt": 5000000,
+     "ltv_max": 0.8
+    },
+    {
+     "buyer": "expatriate",
+     "home": "first",
+     "property_value_gt": 5000000,
+     "ltv_max": 0.7
+    },
+    {
+     "buyer": "expatriate",
+     "home": "second_or_investment",
+     "ltv_max": 0.6
+    },
+    {
+     "buyer": "any",
+     "home": "off_plan",
+     "ltv_max": 0.5
+    }
+   ],
+   "unit": "share of the appraised value of the property",
+   "applies_to": "mortgage loans by banks, finance companies and other financial institutions in the UAE. 'first' is the first house / owner occupier (one property per borrower); 'off_plan' applies regardless of purpose, value or category of purchaser.",
+   "effective_from": "2020-04-08",
+   "effective_from_basis": "date of the consolidated version 2, which carries the amendment by Board Resolution 31/2/2020; the Rulebook does not state the resolution's own commencement date",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_mortgage_regs",
+     "where": "Article (3), 2. Loan to Value Ratio (LTV)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "For an expatriate's first home the text says 'less than AED 5 million' (80%) and 'more than AED 5 million' (70%); a value of exactly AED 5,000,000 is covered by neither. max_loan() applies the lower cap (70%) to it and says so in its result. GCC nationals: the Regulations name UAE nationals and expatriates only.",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.ltv",
+   "title": "Maximum loan-to-value ratio, version 1 (as first issued)",
+   "value": [
+    {
+     "buyer": "uae_national",
+     "home": "first",
+     "property_value_lte": 5000000,
+     "ltv_max": 0.8
+    },
+    {
+     "buyer": "uae_national",
+     "home": "first",
+     "property_value_gt": 5000000,
+     "ltv_max": 0.7
+    },
+    {
+     "buyer": "uae_national",
+     "home": "second_or_investment",
+     "ltv_max": 0.65
+    },
+    {
+     "buyer": "expatriate",
+     "home": "first",
+     "property_value_lt": 5000000,
+     "ltv_max": 0.75
+    },
+    {
+     "buyer": "expatriate",
+     "home": "first",
+     "property_value_gt": 5000000,
+     "ltv_max": 0.65
+    },
+    {
+     "buyer": "expatriate",
+     "home": "second_or_investment",
+     "ltv_max": 0.6
+    },
+    {
+     "buyer": "any",
+     "home": "off_plan",
+     "ltv_max": 0.5
+    }
+   ],
+   "unit": "share of the appraised value of the property",
+   "applies_to": "as version 2. Version 1 also allowed up to 85% for a UAE national's guaranteed loan under a local housing programme, for a property of AED 5 million or less.",
+   "effective_from": "2013-12-28",
+   "effective_from_basis": "effective date stated by the CBUAE Rulebook for Circular 31/2013",
+   "effective_to": "2020-04-07",
+   "sources": [
+    {
+     "id": "cbuae_mortgage_regs_v1",
+     "where": "Article (3), 2. Loan to Value Ratio (LTV); 4. Maximum Financing Amount"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.tenor_max",
+   "title": "Maximum term of a mortgage loan",
+   "value": 25,
+   "unit": "years",
+   "applies_to": "all mortgage loans",
+   "effective_from": "2013-12-28",
+   "effective_from_basis": "effective date stated by the CBUAE Rulebook for Circular 31/2013; unchanged in version 2",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_mortgage_regs",
+     "where": "Article (3), 3. Maximum Term of Loan"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.max_age_at_last_payment",
+   "title": "Maximum age at the last repayment",
+   "value": null,
+   "unit": "years",
+   "applies_to": "all mortgage loans",
+   "effective_from": "2020-04-08",
+   "effective_from_basis": "consolidated version 2",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_mortgage_regs",
+     "where": "Article (3), 3. Maximum Term of Loan"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Version 2 leaves the age to each lender's risk management and lending policies. Version 1 (2013) set 70 years for UAE nationals and 65 for expatriates (70 if self-employed).",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.dbr_max",
+   "title": "Maximum debt burden ratio",
+   "value": 0.5,
+   "unit": "share of gross salary and regular income",
+   "formula": "all monthly debt repayments ≤ 0.5 × gross monthly income; tested at 2 to 4 percentage points above the loan's current rate",
+   "applies_to": "all mortgage loans; the 50% cap itself comes from the Regulations Regarding Bank Loans and Other Services Offered to Individual Customers",
+   "effective_from": "2013-12-28",
+   "effective_from_basis": "effective date stated by the CBUAE Rulebook for Circular 31/2013",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_mortgage_regs",
+     "where": "Article (3), 1. Debt Burden Ratio (DBR)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "For an investment property at least two months' rent are deducted from the income used. Past the expected retirement age, the balance must be serviceable at a DBR of 50% of post-retirement income.",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.dbr_stress_test",
+   "title": "Stress test on the debt burden ratio",
+   "value": {
+    "min_pp": 2,
+    "max_pp": 4
+   },
+   "unit": "percentage points above the current rate on the loan",
+   "applies_to": "all mortgage loans, depending on where rates are in the cycle",
+   "effective_from": "2013-12-28",
+   "effective_from_basis": "effective date stated by the CBUAE Rulebook for Circular 31/2013",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_mortgage_regs",
+     "where": "Article (3), 1. Debt Burden Ratio (DBR)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.income_multiple_max",
+   "title": "Maximum loan as a multiple of annual income",
+   "value": {
+    "uae_national": 8,
+    "expatriate": 7
+   },
+   "unit": "years of annual income",
+   "applies_to": "all mortgage loans",
+   "effective_from": "2013-12-28",
+   "effective_from_basis": "effective date stated by the CBUAE Rulebook for Circular 31/2013",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_mortgage_regs",
+     "where": "Article (3), 4. Maximum Financing Amount"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.interest_only_max",
+   "title": "Longest period without repayment of principal",
+   "value": 5,
+   "unit": "years from the first drawdown",
+   "applies_to": "investment loans only",
+   "effective_from": "2013-12-28",
+   "effective_from_basis": "effective date stated by the CBUAE Rulebook for Circular 31/2013",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_mortgage_regs",
+     "where": "Article (3), 6. Interest Only Period"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.down_payment_source",
+   "title": "Down payment from the borrower's own resources",
+   "value": true,
+   "unit": "rule",
+   "formula": "the down payment may not come from other borrowing, including personal loans or credit cards",
+   "applies_to": "all mortgage loans",
+   "effective_from": "2013-12-28",
+   "effective_from_basis": "effective date stated by the CBUAE Rulebook for Circular 31/2013",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_mortgage_regs",
+     "where": "Article (2), 4. Appropriate Loan to Value Ratio (LTV)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.early_settlement_fee_cap",
+   "title": "Cap on the early (or partial) settlement fee of a home loan",
+   "value": {
+    "rate": 0.01,
+    "max_aed": 10000
+   },
+   "unit": "share of the outstanding balance, capped in AED",
+   "formula": "min(0.01 × outstanding balance, 10,000)",
+   "applies_to": "home loans by banks and finance companies; the same cap applies to partial settlement",
+   "effective_from": "2019-10-08",
+   "effective_from_basis": "effective date of Notice 3986/2019 stated by the CBUAE Rulebook",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_fee_caps",
+     "where": "Appendix 2, Home Loans, items 35 and 41"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "mortgage"
+  },
+  {
+   "id": "cbuae.home_loan_fee_caps",
+   "title": "Other caps on home-loan fees",
+   "value": {
+    "late_payment_max": 700,
+    "liability_letter": 85,
+    "other_certificate": 75,
+    "non_standard_statement": 100,
+    "property_swap_admin_max": 1320,
+    "noc": 150,
+    "clearance_letter": 95,
+    "other_letters": 90
+   },
+   "unit": "AED",
+   "applies_to": "home loans by banks and finance companies; property_swap_admin_max includes the valuation",
+   "effective_from": "2019-10-08",
+   "effective_from_basis": "effective date of Notice 3986/2019 stated by the CBUAE Rulebook (the notice that sets the current Appendix 2)",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "cbuae_fee_caps",
+     "where": "Appendix 2, Home Loans, items 34 to 43"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "mortgage"
+  },
+  {
+   "id": "rent.increase_cap",
+   "title": "Maximum rent increase when a lease is renewed",
+   "value": [
+    {
+     "gap_max": 10,
+     "max_increase": 0
+    },
+    {
+     "gap_min": 11,
+     "gap_max": 20,
+     "max_increase": 5
+    },
+    {
+     "gap_min": 21,
+     "gap_max": 30,
+     "max_increase": 10
+    },
+    {
+     "gap_min": 31,
+     "gap_max": 40,
+     "max_increase": 15
+    },
+    {
+     "gap_gt": 40,
+     "max_increase": 20
+    }
+   ],
+   "unit": "gap and increase in percent; the increase is a percent of the current rent",
+   "formula": "gap = (average rent of similar units − current rent) / average rent × 100; the band of the gap gives the maximum increase",
+   "applies_to": "renewal of lease contracts by all landlords in Dubai, private or public, including special development zones and free zones such as the DIFC (art. 2). The average rent of similar units is the one in the Rent Index of the Emirate of Dubai approved by RERA (art. 3), today the DLD Rental Index calculator.",
+   "effective_from": "2013-12-18",
+   "effective_from_basis": "in force on the day of issue (art. 4)",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "decree43_2013",
+     "where": "Articles (1) to (4)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "The decree states the bands in whole percents (up to 10%; 11% to 20%; 21% to 30%; 31% to 40%; more than 40%). For a gap that falls between two bands, such as 10.5%, max_rent_increase() uses the lower band: a gap above 10 and up to 20 gives 5%, above 20 and up to 30 gives 10%, and so on. A rent at or above the average gives no increase. The index value itself comes only from the official DLD calculator; this library does not estimate it.",
+   "topic": "rent"
+  },
+  {
+   "id": "rent.change_notice",
+   "title": "Notice before changing the terms of a lease, including the rent",
+   "value": 90,
+   "unit": "days before the lease expires",
+   "applies_to": "either party that wishes to amend any term of a lease contract at renewal, unless the parties agreed otherwise",
+   "effective_from": "2008-12-01",
+   "effective_from_basis": "date of issue of Law No. 33 of 2008, which replaced art. 14 of Law No. 26 of 2007; in force on publication in the Official Gazette",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "law33_2008",
+     "where": "art. 14 of Law No. 26 of 2007 as replaced"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "Before the amendment, art. 14 of Law No. 26 of 2007 asked for the same 90 days' notice for not renewing or amending.",
+   "topic": "rent"
+  },
+  {
+   "id": "rent.eviction_notice",
+   "title": "Notice of eviction at the end of a lease",
+   "value": 12,
+   "unit": "months before the date of eviction",
+   "applies_to": "eviction on expiry for the grounds of art. 25(2): demolition or reconstruction, renovation or maintenance that cannot be done with the tenant in place, the owner's own use or use by a first-degree relative, or sale; served through a notary public or by registered mail",
+   "effective_from": "2008-12-01",
+   "effective_from_basis": "date of issue of Law No. 33 of 2008, which replaced art. 25; in force on publication in the Official Gazette",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "law33_2008",
+     "where": "art. 25(2) of Law No. 26 of 2007 as replaced"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "After retaking a residential home for own use, the landlord may not let it to a third party for at least 2 years (3 years for non-residential property), art. 26.",
+   "topic": "rent"
+  },
+  {
+   "id": "ejari.registration_fee",
+   "title": "Fee for registering or renewing a tenancy contract (Ejari)",
+   "value": {
+    "online": {
+     "registration": 100,
+     "knowledge": 10,
+     "innovation": 10,
+     "service_partner": 55,
+     "vat": 2.75,
+     "total": 177.75
+    },
+    "trustee_centre": {
+     "registration": 100,
+     "knowledge": 10,
+     "innovation": 10,
+     "service_partner": 95,
+     "vat": 4.75,
+     "total": 220
+    }
+   },
+   "unit": "AED per contract",
+   "applies_to": "online: through the Dubai REST app or the DLD website; trustee_centre: at a Real Estate Services Trustee centre",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the page; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_ejari",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "For a trustee centre the page gives the service partners' fee as 'AED 95 + VAT' and the total as AED 220; the parts add up to 219.75. The total is the page's own figure.",
+   "topic": "rent"
+  },
+  {
+   "id": "golden_visa.property_threshold",
+   "title": "Minimum property value for a real estate investor's golden residence permit",
+   "value": 2000000,
+   "unit": "AED",
+   "applies_to": "one or more properties in Dubai wholly owned in the applicant's name. DLD: purchase value at the time of purchase equal to or more than AED 2 million. GDRFA: total value of one or more properties of at least AED 2 million, certified by a DLD property status certificate (a valuation by a DLD-licensed office may be accepted).",
+   "conditions": {
+    "several_properties": "allowed: the values are added (DLD, GDRFA)",
+    "mortgaged": "allowed (DLD, GDRFA); DLD asks for a no-objection letter from the bank that states the paid amount and the balance",
+    "joint_ownership": "the applicant's own share must be worth at least AED 2 million (GDRFA)",
+    "lien": "a lien is placed on the property for the life of the permit (GDRFA)",
+    "in_uae": "the applicant must be inside the UAE (DLD)"
+   },
+   "effective_from": null,
+   "effective_from_basis": "not stated on the pages; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_golden_visa",
+     "where": "description and Terms"
+    },
+    {
+     "id": "gdrfa_golden_visa",
+     "where": "Real Estate Investment"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "see_also": "https://taza.ae/golden-visa/",
+   "note": "The DLD page's description also says that for a mortgaged property a bank letter 'indicating AED 2 million paid amount' is needed, while its Terms ask only for a letter stating the paid amount and the balance; ask DLD which applies to a given case. Off-plan property is not addressed on either page.",
+   "topic": "golden_visa"
+  },
+  {
+   "id": "golden_visa.validity",
+   "title": "Validity of the real estate investor's golden residence permit",
+   "value": 10,
+   "unit": "years, renewable",
+   "applies_to": "permits issued in Dubai through DLD and GDRFA Dubai",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the pages; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_golden_visa",
+     "where": "description"
+    },
+    {
+     "id": "gdrfa_golden_visa",
+     "where": "description"
+    },
+    {
+     "id": "uae_golden_visa",
+     "where": "categories table"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "note": "The federal portal u.ae lists '5 years (real estate investments)' in its category table, while the Dubai pages of DLD and GDRFA, the issuing bodies, say 10 years. The value follows the issuing bodies.",
+   "topic": "golden_visa"
+  },
+  {
+   "id": "golden_visa.fees",
+   "title": "Fees for the investor's 10-year permit through DLD",
+   "value": {
+    "medical_examination": 700,
+    "emirates_id_10y": 1153,
+    "residency_permit_10y": 2856.75,
+    "dld_fee": 4020,
+    "administrative": 1155,
+    "total": 9884.75,
+    "family_member_permit_10y": 5774.5,
+    "family_file_opening": 318.75,
+    "per_sponsored_person": 100
+   },
+   "unit": "AED",
+   "applies_to": "applications for the real estate investor's golden residence permit through DLD's accredited centres; family lines apply to each sponsored spouse, child or parent",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the page; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_golden_visa",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-13",
+   "topic": "golden_visa"
+  }
+ ],
+ "sources": {
+  "ecr30_2013": {
+   "title": "Executive Council Resolution No. (30) of 2013 Approving Fees of the Land Department",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2013/ECR%2030%20of%202013.html",
+   "doc_date": "2013-09-18",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-13",
+   "archive": "https://web.archive.org/web/20261011190203/https://dlp.dubai.gov.ae/Legislation%20Reference/2013/ECR%2030%20of%202013.html",
+   "archive_date": "2026-10-11",
+   "check": [
+    "4% of the",
+    "0.25% of the mortgage (debt) value",
+    "Discharging a mortgage",
+    "shared equally by the seller and purchaser"
+   ]
+  },
+  "dld_sale": {
+   "title": "Property Sale Registration (e-service page, Fees section)",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/request-for-sale-registration",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Seller: 2% of the sale value",
+    "Buyer: 2% of the sale value",
+    "AED 250 Title Deed Certificate Issuance Fee",
+    "AED 4,000 + VAT If the sale value is AED 500,000 or more",
+    "AED 2,000 + VAT If the sale value is less than AED 500,000"
+   ]
+  },
+  "dld_sale_mortgaged": {
+   "title": "Registering the sale of a mortgaged property (e-service page, Fees section)",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/registering-the-sale-of-a-mortgaged-property/",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "archive": "https://web.archive.org/web/20261016232850/https://dubailand.gov.ae/en/eservices/registering-the-sale-of-a-mortgaged-property",
+   "archive_date": "2026-10-16",
+   "check": [
+    "the fee will be 2100 AED",
+    "the fee will be AED 4,200",
+    "AED 1,290 fee for the mortgage release procedure",
+    "The registrar's fees will be exempted in the event that a mortgage is registered on the same day"
+   ]
+  },
+  "dld_initial_sale": {
+   "title": "Request to register the initial sale (Oqood, off-plan; e-service page, Fees section)",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/request-to-register-the-initial-sale/",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "The seller: 2% of the sale value",
+    "The purchaser: 2% of the sale value",
+    "AED 1000 fee",
+    "within 90 days from the date of signing the contract"
+   ]
+  },
+  "dld_mortgage": {
+   "title": "Mortgage registration application (e-service page, Fees section)",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/request-for-mortgage-registration/",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "0.25% of the mortgage value",
+    "AED 4,000 service fee",
+    "AED 5,000 service fee"
+   ]
+  },
+  "dld_ejari": {
+   "title": "Register / renew a tenancy contract, Ejari (e-service page, Fees section)",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/registration-and-renewal-of-lease-application/",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Total: 177.75 AED",
+    "Total: 220 AED",
+    "AED 100 for registering a tenancy contract"
+   ]
+  },
+  "dld_golden_visa": {
+   "title": "Request for Golden Visa, real estate investor (e-service page)",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/request-for-golden-visa-investor/",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "equal to or more than 2 million AED at the time of purchase",
+    "The property may be mortgaged",
+    "The total is AED 9,884.75"
+   ]
+  },
+  "gdrfa_golden_visa": {
+   "title": "Issuing a golden residence permit for investors",
+   "publisher": "General Directorate of Residency and Foreigners Affairs, Dubai (GDRFA)",
+   "url": "https://gdrfad.gov.ae/en/node/13914",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "mortgaged property is acceptable",
+    "the value of the share must not be less than AED 2 million",
+    "place a lien on the property"
+   ]
+  },
+  "uae_golden_visa": {
+   "title": "Golden visa (UAE Government portal)",
+   "publisher": "UAE Government portal u.ae (TDRA)",
+   "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-13",
+   "archive": "https://web.archive.org/web/20261209083857/https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa",
+   "archive_date": "2026-12-09",
+   "check": [
+    "5 years (real estate investments)",
+    "Minimum capital of AED 2 million"
+   ]
+  },
+  "cbuae_mortgage_regs": {
+   "title": "Regulations Regarding Mortgage Loans (Circular 31/2013), consolidated version 2 as of 8 April 2020",
+   "publisher": "Central Bank of the UAE, CBUAE Rulebook",
+   "url": "https://rulebook.centralbank.ae/node/2850",
+   "pdf": "https://rulebook.centralbank.ae/sites/default/files/en_net_file_store/CBUAE_EN_2850_VER2.pdf",
+   "doc_date": "2020-04-08",
+   "language": "English and Arabic",
+   "checked": "2026-12-13",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Effective from 28/12/2013",
+    "maximum 80% of the value of the property",
+    "maximum 70% of the value of the property",
+    "60% of the value of the property, regardless of value",
+    "is 50% regardless of purpose, value, or category of purchaser",
+    "The maximum tenor of the mortgage loan is 25 years"
+   ]
+  },
+  "cbuae_mortgage_regs_v1": {
+   "title": "Regulations Regarding Mortgage Loans (Circular 31/2013), version 1 as first issued",
+   "publisher": "Central Bank of the UAE, CBUAE Rulebook",
+   "url": "https://rulebook.centralbank.ae/sites/default/files/en_net_file_store/CBUAE_EN_2850_VER1.pdf",
+   "doc_date": "2013-10-28",
+   "language": "English and Arabic (scanned PDF)",
+   "checked": "2026-12-13",
+   "archive": "https://web.archive.org/web/20250120064126/https://rulebook.centralbank.ae/sites/default/files/en_net_file_store/CBUAE_EN_2850_VER1.pdf",
+   "archive_date": "2025-01-20",
+   "check": []
+  },
+  "cbuae_fee_caps": {
+   "title": "Notice 3986/2019: amendments to Appendix 2 of Regulation 29/2011 (maximum fees on retail products)",
+   "publisher": "Central Bank of the UAE, CBUAE Rulebook",
+   "url": "https://rulebook.centralbank.ae/node/4067",
+   "doc_date": "2019-10-08",
+   "language": "English",
+   "checked": "2026-12-13",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Effective from 8/10/2019",
+    "Max 1% of outstanding balance or 10,000, whichever is less",
+    "Max 700"
+   ]
+  },
+  "decree43_2013": {
+   "title": "Decree No. (43) of 2013 Determining Rent Increase for Real Property in the Emirate of Dubai",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%20No.%20(43)%20of%202013%20Determining%20Rent%20Increase%20for%20Real%20Property.html",
+   "doc_date": "2013-12-18",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-13",
+   "archive": "https://web.archive.org/web/20261206194412/https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%20No.%20(43)%20of%202013%20Determining%20Rent%20Increase%20for%20Real%20Property.html",
+   "archive_date": "2026-12-06",
+   "check": [
+    "no Rent increase, where the Rent",
+    "twenty percent (20%) of the Rent",
+    "Rent Index of"
+   ]
+  },
+  "law26_2007": {
+   "title": "Law No. (26) of 2007 Regulating the Relationship between Landlords and Tenants in the Emirate of Dubai",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20(26)%20of%202007.html",
+   "doc_date": "2007",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-13",
+   "archive": "https://web.archive.org/web/20261130051051/https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20(26)%20of%202007.html",
+   "archive_date": "2026-11-30",
+   "check": [
+    "Lease Contract"
+   ]
+  },
+  "law33_2008": {
+   "title": "Law No. (33) of 2008 Amending Law No. (26) of 2007 (text of the amended law)",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20(33)%20of%202008%20Amending%20Law%20No.%20(26)%20of%202007.html",
+   "doc_date": "2008",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-13",
+   "archive": "https://web.archive.org/web/20261130051051/https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20(33)%20of%202008%20Amending%20Law%20No.%20(26)%20of%202007.html",
+   "archive_date": "2026-11-30",
+   "check": [
+    "no less than ninety (90) days before the date on which the Lease Contract expires",
+    "twelve (12) months"
+   ]
+  }
+ }
+}

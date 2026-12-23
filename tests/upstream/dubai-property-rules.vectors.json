@@ -1,0 +1,48 @@
+{
+  "about": "Shared test cases for the Python and JavaScript libraries. Each expected figure was worked out by hand from the rule records and their sources; 'why' shows the sum. Argument names are the Python ones; the JavaScript runner converts them to camelCase. Only the keys given in 'expect' are compared.",
+  "on": "2026-12-13",
+  "cases": [
+    {"fn": "purchase_costs", "args": [1500000], "expect": {"total": 64720}, "why": "60,000 transfer + 250 title deed + 250 map + 4,200 trustee (4,000 + 5% VAT) + 10 + 10"},
+    {"fn": "purchase_costs", "args": [1500000], "kwargs": {"loan": 1200000}, "expect": {"total": 67990}, "why": "64,720 + 3,000 mortgage (0.25%) + 250 title deed + 10 + 10; trustee fee waived, same day"},
+    {"fn": "purchase_costs", "args": [1500000], "kwargs": {"loan": 1200000, "mortgage_same_day": false}, "expect": {"total": 72190}, "why": "67,990 + 4,200 mortgage trustee fee (4,000 + VAT)"},
+    {"fn": "purchase_costs", "args": [450000], "expect": {"total": 20620}, "why": "18,000 + 250 + 250 + 2,100 (2,000 + VAT, price below 500,000) + 20"},
+    {"fn": "purchase_costs", "args": [500000], "expect": {"total": 24720}, "why": "20,000 + 250 + 250 + 4,200 (price of 500,000 or more) + 20"},
+    {"fn": "purchase_costs", "args": [1000000], "kwargs": {"property_kind": "land_outside_dm"}, "expect": {"total": 44570}, "why": "40,000 + 250 + 100 map (land outside Dubai Municipality) + 4,200 + 20"},
+    {"fn": "purchase_costs", "args": [2000000], "kwargs": {"off_plan": true}, "expect": {"total": 80020}, "why": "80,000 Oqood (4%) + 10 + 10"},
+    {"fn": "purchase_costs", "args": [2000000], "kwargs": {"off_plan": true, "loan": 1000000}, "expect": {"total": 87790}, "why": "80,020 + 2,500 mortgage + 10 + 10 + 5,250 Oqood mortgage trustee fee (5,000 + VAT)"},
+    {"fn": "purchase_costs", "args": [1234567], "kwargs": {"loan": 987654}, "expect": {"total": 56841.82}, "why": "49,382.68 + 250 + 250 + 4,200 + 20 + 2,469.14 (2,469.135 rounded half up) + 250 + 20"},
+
+    {"fn": "max_loan", "args": [1500000], "expect": {"ltv": 0.8, "max_loan": 1200000, "min_down_payment": 300000}, "why": "expatriate, first home below AED 5M: 80%"},
+    {"fn": "max_loan", "args": [5000000], "expect": {"ltv": 0.7, "max_loan": 3500000}, "why": "exactly AED 5M is outside both bands of the text; lower cap 70%"},
+    {"fn": "max_loan", "args": [6000000], "expect": {"ltv": 0.7, "max_loan": 4200000, "note": null}, "why": "expatriate, first home above AED 5M: 70%"},
+    {"fn": "max_loan", "args": [5000000], "kwargs": {"buyer": "uae_national"}, "expect": {"ltv": 0.85, "max_loan": 4250000}, "why": "UAE national, first home of AED 5M or less: 85%"},
+    {"fn": "max_loan", "args": [7000000], "kwargs": {"buyer": "uae_national"}, "expect": {"ltv": 0.75, "max_loan": 5250000}, "why": "UAE national, first home above AED 5M: 75%"},
+    {"fn": "max_loan", "args": [2000000], "kwargs": {"buyer": "uae_national", "first_home": false}, "expect": {"ltv": 0.65, "max_loan": 1300000}, "why": "UAE national, second home: 65%"},
+    {"fn": "max_loan", "args": [2000000], "kwargs": {"first_home": false}, "expect": {"ltv": 0.6, "max_loan": 1200000}, "why": "expatriate, second home: 60%"},
+    {"fn": "max_loan", "args": [3000000], "kwargs": {"buyer": "uae_national", "off_plan": true}, "expect": {"ltv": 0.5, "max_loan": 1500000}, "why": "off-plan, any buyer: 50%"},
+    {"fn": "max_loan", "args": [1500000], "kwargs": {"on": "2019-01-01"}, "expect": {"ltv": 0.75, "max_loan": 1125000}, "why": "version 1 of the regulation: expatriate first home below AED 5M, 75%"},
+    {"fn": "max_loan", "args": [6000000], "kwargs": {"buyer": "uae_national", "on": "2019-01-01"}, "expect": {"ltv": 0.7}, "why": "version 1: UAE national first home above AED 5M, 70%"},
+
+    {"fn": "max_rent_increase", "args": [100000, 100000], "expect": {"gap_pct": 0, "max_increase_pct": 0, "max_new_rent": 100000}, "why": "rent at the average: no increase"},
+    {"fn": "max_rent_increase", "args": [120000, 100000], "expect": {"gap_pct": -20, "max_increase_pct": 0, "max_new_rent": 120000}, "why": "rent above the average: no increase"},
+    {"fn": "max_rent_increase", "args": [90000, 100000], "expect": {"gap_pct": 10, "max_increase_pct": 0, "max_new_rent": 90000}, "why": "10% below: band a, no increase"},
+    {"fn": "max_rent_increase", "args": [89500, 100000], "expect": {"gap_pct": 10.5, "max_increase_pct": 5, "max_new_rent": 93975}, "why": "10.5% below: above 10, read as band b, 5%"},
+    {"fn": "max_rent_increase", "args": [89000, 100000], "expect": {"gap_pct": 11, "max_increase_pct": 5, "max_new_rent": 93450}, "why": "11% below: band b, 5%"},
+    {"fn": "max_rent_increase", "args": [80000, 100000], "expect": {"gap_pct": 20, "max_increase_pct": 5, "max_new_rent": 84000}, "why": "20% below: band b, 5%"},
+    {"fn": "max_rent_increase", "args": [79500, 100000], "expect": {"gap_pct": 20.5, "max_increase_pct": 10, "max_new_rent": 87450}, "why": "20.5% below: band c, 10%"},
+    {"fn": "max_rent_increase", "args": [70000, 100000], "expect": {"gap_pct": 30, "max_increase_pct": 10, "max_new_rent": 77000}, "why": "30% below: band c, 10%"},
+    {"fn": "max_rent_increase", "args": [60000, 100000], "expect": {"gap_pct": 40, "max_increase_pct": 15, "max_new_rent": 69000}, "why": "40% below: band d, 15%"},
+    {"fn": "max_rent_increase", "args": [59000, 100000], "expect": {"gap_pct": 41, "max_increase_pct": 20, "max_new_rent": 70800}, "why": "more than 40% below: band e, 20%"},
+
+    {"fn": "ejari_fee", "args": ["online"], "expect": 177.75, "why": "100 + 10 + 10 + 55 + 2.75 VAT"},
+    {"fn": "ejari_fee", "args": ["trustee_centre"], "expect": 220, "why": "total stated by DLD"},
+
+    {"fn": "golden_visa_eligible", "args": [2000000], "expect": {"eligible": true, "threshold": 2000000}, "why": "AED 2M or more"},
+    {"fn": "golden_visa_eligible", "args": [1999999], "expect": {"eligible": false}, "why": "below AED 2M"},
+    {"fn": "golden_visa_eligible", "args": [3000000], "kwargs": {"own_share_value": 1500000}, "expect": {"eligible": false, "value_counted": 1500000}, "why": "joint ownership: the applicant's own share counts"},
+
+    {"fn": "early_settlement_fee", "args": [500000], "expect": 5000, "why": "1% of 500,000"},
+    {"fn": "early_settlement_fee", "args": [1000000], "expect": 10000, "why": "1% = 10,000, the cap"},
+    {"fn": "early_settlement_fee", "args": [2000000], "expect": 10000, "why": "1% would be 20,000; capped at 10,000"}
+  ]
+}

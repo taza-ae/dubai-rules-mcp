@@ -1,0 +1,68 @@
+{
+ "built_from": [
+  {
+   "repository": "taza-ae/dubai-golden-visa-line",
+   "url": "https://github.com/taza-ae/dubai-golden-visa-line",
+   "version": "1.0.2",
+   "released": "2026-12-17",
+   "commit": "93be7692f80c115aaa54810227e22c383efbc263",
+   "commit_date": "2026-12-23"
+  },
+  {
+   "repository": "taza-ae/dubai-home-running-costs",
+   "url": "https://github.com/taza-ae/dubai-home-running-costs",
+   "version": "1.0.1",
+   "released": "2026-12-17",
+   "commit": "1f724325966d0a99d2498b0e9357d5e925d10668",
+   "commit_date": "2026-12-23"
+  },
+  {
+   "repository": "taza-ae/dubai-move-in-costs",
+   "url": "https://github.com/taza-ae/dubai-move-in-costs",
+   "version": "1.0.1",
+   "released": "2026-12-17",
+   "commit": "4b62dc73e42f1d05b494d34837e04ba69b74be0a",
+   "commit_date": "2026-12-23"
+  },
+  {
+   "repository": "taza-ae/dubai-property-glossary",
+   "url": "https://github.com/taza-ae/dubai-property-glossary",
+   "version": "1.0.1",
+   "released": "2026-12-17",
+   "commit": "43e4c320fc92fa1f514379b15ee3a910ef2bbec2",
+   "commit_date": "2026-12-23"
+  },
+  {
+   "repository": "taza-ae/dubai-property-rules",
+   "url": "https://github.com/taza-ae/dubai-property-rules",
+   "version": "1.0.1",
+   "released": "2026-12-17",
+   "commit": "d094be93b490906af8fff2d3874abef0d8d7ae65",
+   "commit_date": "2026-12-23"
+  },
+  {
+   "repository": "taza-ae/dubai-rent-cheques",
+   "url": "https://github.com/taza-ae/dubai-rent-cheques",
+   "version": "1.0.1",
+   "released": "2026-12-17",
+   "commit": "2c884b008a02948d4732f8fd1d3f90c13e1254ac",
+   "commit_date": "2026-12-23"
+  },
+  {
+   "repository": "taza-ae/makani",
+   "url": "https://github.com/taza-ae/makani",
+   "version": "1.0.1",
+   "released": "2026-12-17",
+   "commit": "3b4f63bb4b7e2b1819d5ebee464032991e81b8d4",
+   "commit_date": "2026-12-23"
+  },
+  {
+   "repository": "taza-ae/uae-emirates-property-rules",
+   "url": "https://github.com/taza-ae/uae-emirates-property-rules",
+   "version": "1.0.1",
+   "released": "2026-12-17",
+   "commit": "13135c2ee988e0c27d349caecc79c06b88c292b8",
+   "commit_date": "2026-12-23"
+  }
+ ]
+}
