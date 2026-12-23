@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A rule in one of the tables is wrong or out of date
+    url: https://github.com/taza-ae/dubai-property-rules/issues/new/choose
+    about: The rules live in their own repositories. Report a changed fee or law there, with a link to the official page.
+  - name: Prices and rents of Dubai homes
+    url: https://taza.ae/
+    about: This server holds rules and fees. Prices and rents are on the free map at taza.ae.

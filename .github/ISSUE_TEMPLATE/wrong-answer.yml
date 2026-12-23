@@ -1,0 +1,25 @@
+name: The server gave a wrong or unhelpful answer
+description: A tool returned a wrong value, a wrong source, or turned away a question it should answer
+labels: ["answer"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and arguments
+      placeholder: 'dubai_rent_increase_cap(current_rent=80000, index_average=100000)'
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What it returned
+      description: Paste the result, or the part that is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the official source says
+      description: A link to the law or the authority's page, and the figure or wording there.
+    validations:
+      required: true

@@ -1,0 +1,38 @@
+name: refresh tables
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin the current upstream commits and rebuild the bundle
+        run: python tools/sync_upstream.py --update
+      - name: Stop here when nothing moved
+        id: diff
+        run: |
+          if git diff --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Test the new bundle
+        if: steps.diff.outputs.changed == 'yes'
+        run: pip install -e ".[test]" && pytest -q
+      - name: Open a pull request with the new tables
+        if: steps.diff.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="tables-$(date -u +%Y%m%d)"
+          git config user.name "Taza"
+          git config user.email "info@taza.ae"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "Follow the upstream tables to their current commits"
+          git push origin "$branch"
+          gh pr create --title "Follow the upstream tables to their current commits" --body "The weekly check found newer commits in the upstream tables. Tests pass on the rebuilt bundle. See the diff of SOURCES.md and upstream.lock.json for what moved."

@@ -1,0 +1,24 @@
+name: The server does not start or connect
+description: Installation, start-up or protocol problems
+labels: ["client"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Server version, Python version, operating system
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: How it is started
+      description: The command or the configuration block. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: What happens
+      description: The error text or log lines.
+    validations:
+      required: true
