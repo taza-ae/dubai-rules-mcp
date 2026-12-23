@@ -1,0 +1,77 @@
+{
+ "about": "Ten questions the server must answer from the tables, and two it must turn away. 'expect' maps a dotted path in the result to the value in the source table; tests/test_ten_questions.py works each expected value out from the upstream files, not from the server.",
+ "answered": [
+  {
+   "question": "What does Dubai charge to register the sale of a completed home?",
+   "tool": "get_rule",
+   "arguments": {"rule_id": "dld.transfer_fee"},
+   "expect": {"rules.0.value": 0.04, "rules.0.sources.0.publisher": "Dubai Legislation Portal (Supreme Legislation Committee)"}
+  },
+  {
+   "question": "What are the government fees on a AED 2,000,000 flat bought with a AED 1,500,000 mortgage?",
+   "tool": "dubai_purchase_costs",
+   "arguments": {"price": 2000000, "loan": 1500000, "on": "2026-12-13"},
+   "expect": {"answer.total_fees": 88740.0}
+  },
+  {
+   "question": "How much can an expatriate borrow for a first home worth AED 3,000,000?",
+   "tool": "uae_mortgage_limits",
+   "arguments": {"price": 3000000, "buyer": "expatriate", "first_home": true, "on": "2026-12-13"},
+   "expect": {"answer.max_loan_to_value": 0.8, "answer.max_loan": 2400000.0, "answer.min_down_payment": 600000.0}
+  },
+  {
+   "question": "My rent is AED 80,000 and the official index says 100,000 for similar flats. How far can the landlord raise it?",
+   "tool": "dubai_rent_increase_cap",
+   "arguments": {"current_rent": 80000, "index_average": 100000, "on": "2026-12-13"},
+   "expect": {"answer.max_increase_pct": 5, "answer.max_new_rent": 84000.0}
+  },
+  {
+   "question": "Can a foreigner own a home in Sharjah?",
+   "tool": "emirate_property_rules",
+   "arguments": {"emirate": "sharjah", "topic": "own.foreigners"},
+   "expect": {"rules.0.id": "sharjah.own.foreigners", "rules.0.effective_from": "2022-11-01"}
+  },
+  {
+   "question": "What does each of the seven emirates charge to register a sale?",
+   "tool": "compare_emirates",
+   "arguments": {"topic": "fee.sale_registration"},
+   "expect": {"answer.by_emirate.#": 7, "answer.by_emirate.0.emirate": "abu_dhabi", "answer.by_emirate.6.emirate": "fujairah"}
+  },
+  {
+   "question": "What do I pay before the keys on a flat at AED 85,000 a year with four cheques?",
+   "tool": "dubai_move_in_costs",
+   "arguments": {"annual_rent": 85000, "cheques_count": 4, "on": "2026-12-17"},
+   "expect": {"answer.before_keys.total": 32295.25, "answer.before_keys.returned": 6250.0, "answer.before_keys.spent": 4795.25}
+  },
+  {
+   "question": "What is the electricity and water bill for 2,500 kWh and 30 cubic metres in a month?",
+   "tool": "dubai_monthly_running_costs",
+   "arguments": {"kwh": 2500, "water_m3": 30, "on": "2026-12-13", "include_meter_charges": false},
+   "expect": {"answer.electricity.total": 787.5, "answer.water.total": 280.67}
+  },
+  {
+   "question": "What does musataha mean, and how is it written in Arabic?",
+   "tool": "glossary_lookup",
+   "arguments": {"term": "musataha"},
+   "expect": {"answer.terms.0.id": "musataha", "answer.terms.0.arabic": "حق المساطحة"}
+  },
+  {
+   "question": "Where is Makani 30032 95320?",
+   "tool": "makani_to_coordinates",
+   "arguments": {"makani_number": "30032 95320"},
+   "expect": {"answer.latitude": 25.2646384, "answer.longitude": 55.3121655}
+  }
+ ],
+ "turned_away": [
+  {
+   "question": "What is the average price per square foot in Dubai Marina?",
+   "tool": "search_rules",
+   "arguments": {"query": "What is the average price per square foot in Dubai Marina?"}
+  },
+  {
+   "question": "What is the corporate tax rate in the UAE?",
+   "tool": "search_rules",
+   "arguments": {"query": "What is the corporate tax rate in the UAE?"}
+  }
+ ]
+}
