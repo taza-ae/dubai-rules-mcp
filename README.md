@@ -1,6 +1,6 @@
 <!-- mcp-name: io.github.taza-ae/dubai-rules-mcp -->
 <p align="center">
-  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-rules-mcp&utm_content=readme-cover"><img src="img/cover.webp" alt="dubai-rules-mcp: Dubai and UAE property rules, fees and addresses for AI agents, every answer with its official source. By Taza, taza.ae." width="100%"></a>
+  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-rules-mcp&utm_content=readme-cover"><picture><source media="(prefers-color-scheme: dark)" srcset="img/cover-dark.webp"><img src="img/cover.webp" alt="dubai-rules-mcp: Dubai and UAE property rules, fees and addresses for AI agents, every answer with its official source. By Taza, taza.ae." width="100%"></picture></a>
 </p>
 
 # dubai-rules-mcp
