@@ -197,6 +197,43 @@ def build_golden_visa_history(src):
 
 
 # --------------------------------------------------------------------------
+# dubai-rent-cheques: the source list of SOURCES.md as data, so that a schedule or an
+# amount in words can name what it rests on
+# --------------------------------------------------------------------------
+def build_cheque_sources(src):
+    with open(os.path.join(src, "SOURCES.md"), encoding="utf-8") as f:
+        text = f.read()
+    read = re.search(r"read on (\d{1,2}) (\w+) (\d{4})", text)
+    read_iso = datetime.datetime.strptime(" ".join(read.groups()), "%d %B %Y").date().isoformat()
+
+    def rows(title):
+        m = re.search(r"^## %s\n(.*?)(?=^## |\Z)" % re.escape(title), text, re.S | re.M)
+        out = []
+        for line in m.group(1).splitlines():
+            if not line.startswith("|") or line.startswith("|---") or line.startswith("| Key") or line.startswith("| Source"):
+                continue
+            out.append([c.strip() for c in line.strip().strip("|").split("|")])
+        return out
+
+    def split(cell):
+        urls = re.findall(r"https?://[^\s,]+", cell)
+        title = re.split(r"\s+—\s+https?://", cell)[0].strip()
+        return title, urls
+
+    official = []
+    for cell, used in rows("Official texts on cheques and tenancies"):
+        title, urls = split(cell)
+        official.append({"title": title, "url": urls[0], "used_for": used})
+    arabic = []
+    for key, cell, used in rows("Arabic grammar and usage"):
+        title, urls = split(cell)
+        arabic.append({"key": key, "title": title, "urls": urls, "used_for": used})
+    if len(official) < 5 or len(arabic) < 10:
+        sys.exit("dubai-rent-cheques: SOURCES.md not parsed (%d official, %d Arabic)" % (len(official), len(arabic)))
+    return {"read_on": read_iso, "official": official, "arabic": arabic}
+
+
+# --------------------------------------------------------------------------
 def build(lock, checkouts, out):
     """Write every generated file under `out` (a copy of the repository layout)."""
     manifest = {"built_from": []}
@@ -219,6 +256,8 @@ def build(lock, checkouts, out):
                build_emirates(checkouts["uae-emirates-property-rules"]))
     write_json(os.path.join(out, PKG, "data", "golden_visa_history.json"),
                build_golden_visa_history(checkouts["dubai-golden-visa-line"]))
+    write_json(os.path.join(out, PKG, "data", "rent_cheque_sources.json"),
+               build_cheque_sources(checkouts["dubai-rent-cheques"]))
     for pkg in ("", "dubai_property_rules", "dubai_home_running_costs", "dubai_move_in_costs", "rent_cheques"):
         init = os.path.join(out, PKG, "_upstream", pkg, "__init__.py")
         if not os.path.exists(init):

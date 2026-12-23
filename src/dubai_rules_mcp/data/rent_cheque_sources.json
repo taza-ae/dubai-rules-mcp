@@ -1,0 +1,172 @@
+{
+ "read_on": "2026-12-17",
+ "official": [
+  {
+   "title": "Dubai Law No. 26 of 2007 (with Law No. 33 of 2008), Dubai Legislation Portal",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20(26)%20of%202007.pdf",
+   "used_for": "Art. 12 payment dates; Art. 20 deposit; Art. 25(1)(a) eviction for unpaid rent"
+  },
+  {
+   "title": "Dubai Land Department, Dubai Tenancy Guide (Ejari)",
+   "url": "https://dubailand.gov.ae/media/rhojzudp/ejari_guide_in_dubai_en.pdf",
+   "used_for": "Ways to pay rent"
+  },
+  {
+   "title": "Ejari Unified Tenancy Contract v1.4",
+   "url": "https://ejari.dubailand.gov.ae/PublicPages/Downloads/Unified%20Tenancy%20Contract%201.4.pdf",
+   "used_for": "\"in the manner and dates agreed with the landlord\""
+  },
+  {
+   "title": "Federal Decree-Law No. 50 of 2022, Ministry of Economy copy (English translation)",
+   "url": "https://www.moet.gov.ae/documents/20121/0/DecreeLaw_50_2022_pdf.pdf/d34d9209-b407-6e73-9acb-3b01522e94e6?t=1673496808487",
+   "used_for": "Arts. 648, 649, 667, 673–676, 684; in force 2 January 2023"
+  },
+  {
+   "title": "Federal Decree-Law No. 14 of 2020, Ministry of Justice",
+   "url": "https://www.moj.gov.ae/assets/2020/Federal%20Decree%20Law%20No.%20(14)%20of%202020%20Concerning%20the%20Commercial%20Transaction%20Law.pdf.aspx",
+   "used_for": "Repeal of Penal Code Arts. 401–403; Art. 635 bis; in force 2 January 2022"
+  },
+  {
+   "title": "Rental Disputes Centre, \"Register a Writ of Payment\"",
+   "url": "https://rdc.gov.ae/en/eservices/register-a-writ-of-payment/",
+   "used_for": "Claim on a returned rent cheque"
+  },
+  {
+   "title": "Dubai Land Department, \"Monthly Rent Payment\"",
+   "url": "https://dubailand.gov.ae/en/eservices/monthly-rent-payment",
+   "used_for": "Card instalments inside Ejari"
+  },
+  {
+   "title": "Central Bank of the UAE, Image Cheque Clearing System",
+   "url": "https://centralbank.ae/en/our-operations/payments-and-settlements/image-cheque-clearing-system-iccs/",
+   "used_for": "Same-day clearing"
+  },
+  {
+   "title": "CBUAE Rulebook, definitions",
+   "url": "https://rulebook.centralbank.ae/en/rulebook/article-1-definitions-14",
+   "used_for": "Working days Monday to Friday"
+  },
+  {
+   "title": "u.ae, working hours in the public sector",
+   "url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector",
+   "used_for": "Saturday–Sunday federal weekend"
+  }
+ ],
+ "arabic": [
+  {
+   "key": "S1",
+   "title": "King Saud University, College of Humanities, «العدد وأحكامه»",
+   "urls": [
+    "http://chss.ksu.edu.sa/en/node/5243"
+   ],
+   "used_for": "The four noun forms; 1 and 2 named after the noun as adjectives"
+  },
+  {
+   "key": "S2",
+   "title": "Al Jazeera Learning Arabic, «أحكام العدد والمعدود»",
+   "urls": [
+    "https://learning.aljazeera.net/ar/node/19761"
+   ],
+   "used_for": "Plural after 3–10, accusative after 11–99, genitive after 100 and 1000; اثنا/اثني عشر"
+  },
+  {
+   "key": "S3",
+   "title": "University of Anbar, «قواعد العدد والمعدود» (PDF)",
+   "urls": [
+    "https://www.uoanbar.edu.iq/eStoreImages/Bank/5253.pdf"
+   ],
+   "used_for": "Gender polarity, judged by the singular of the noun; 13–19"
+  },
+  {
+   "key": "S4",
+   "title": "«قواعد كتابة الأرقام بالحروف بالعربية», a grammar guide for cheque writing",
+   "urls": [
+    "https://cheques-egypt.com/blog/قواعد-كتابة-الأرقام-بالحروف-بالعربية"
+   ],
+   "used_for": "In a compound, the last number word decides the noun"
+  },
+  {
+   "key": "S5",
+   "title": "Marwan al-Bawwab and Hassan al-Tayyan, «كراسة قواعد العدد والمعدود», Kuwait Ministry of Awqaf, 2014",
+   "urls": [
+    "https://www.alukah.net/library/0/103375/"
+   ],
+   "used_for": "The same three cases; hundreds; reading order"
+  },
+  {
+   "key": "S6",
+   "title": "Mohsen Alyafei, tafqit and its successor arqam (MIT)",
+   "urls": [
+    "https://github.com/MohsenAlyafei/tafqit",
+    "https://github.com/MohsenAlyafei/arqam"
+   ],
+   "used_for": "Construct duals before a noun (ألفا ريال); ألفاً only when و follows; the unambiguous «مائة ألف وألف»; nominative on cheques"
+  },
+  {
+   "key": "S7",
+   "title": "UAE legislation portal: «(2,000) ألفا درهم» and «200 (مائتا) درهم» in federal texts",
+   "urls": [
+    "https://uaelegislation.gov.ae/ar/legislations/2243/modifications",
+    "https://uaelegislation.gov.ae/ar/legislations/4256/modifications"
+   ],
+   "used_for": "Dual losing its nun before the noun, in UAE official usage; «مائة» spelling (Decree-Law 6/2025, art. 52: https://uaelegislation.gov.ae/ar/legislations/3284)"
+  },
+  {
+   "key": "S8",
+   "title": "Muhammad Eid, «النحو المصفى»",
+   "urls": [
+    "https://shamela.ws/book/2099/704"
+   ],
+   "used_for": "ثلاثمائة … ثمانمائة … تسعمائة"
+  },
+  {
+   "key": "S9",
+   "title": "num2words issue tracker",
+   "urls": [
+    "https://github.com/savoirfairelinux/num2words/issues"
+   ],
+   "used_for": "Regression cases"
+  },
+  {
+   "key": "S10",
+   "title": "Central Bank of the UAE, banknotes and coins pages",
+   "urls": [
+    "https://centralbank.ae/ar/our-operations/currency-and-coins/circulated-currency/",
+    "https://centralbank.ae/ar/museum/"
+   ],
+   "used_for": "«10 دراهم», «50 درهماً», «10 فلوس», «50 فلساً»"
+  },
+  {
+   "key": "S11",
+   "title": "Arabic Wikipedia, «تفقيط»",
+   "urls": [
+    "https://ar.wikipedia.org/wiki/تفقيط"
+   ],
+   "used_for": "«فقط … لا غير» and its purpose"
+  },
+  {
+   "key": "S12",
+   "title": "tafqit.com FAQ (https://tafqit.com/) and arqam (S6)",
+   "urls": [
+    "https://tafqit.com/)"
+   ],
+   "used_for": "«فقط» before and «لا غير» after the whole amount, fils included"
+  },
+  {
+   "key": "S13",
+   "title": "Cambridge Dictionary blog, \"How to say numbers\"",
+   "urls": [
+    "https://dictionaryblog.cambridge.org/2016/08/31/one-thousand-one-hundred-and-ninety-three-how-to-say-numbers-1/"
+   ],
+   "used_for": "British \"and\" after hundred and before a last part under 100"
+  },
+  {
+   "key": "S14",
+   "title": "Grammarly, \"Hyphens in compound numbers\"",
+   "urls": [
+    "https://www.grammarly.com/blog/punctuation-capitalization/hyphen-in-compound-numbers/"
+   ],
+   "used_for": "twenty-one … ninety-nine"
+  }
+ ]
+}
