@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.taza-ae/dubai-rules-mcp",
+  "title": "Dubai rules by Taza",
+  "description": "Dubai and UAE property rules, fees and Makani addresses from cited tables. No prices.",
+  "websiteUrl": "https://taza.ae/",
+  "repository": {
+    "url": "https://github.com/taza-ae/dubai-rules-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "dubai-rules-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

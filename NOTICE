@@ -1,0 +1,18 @@
+dubai-rules-mcp
+Copyright 2026 Taza (https://taza.ae/)
+
+Code: MIT, see LICENSE.
+
+The tables bundled under src/dubai_rules_mcp/data and src/dubai_rules_mcp/_upstream are copies of Taza's
+published tables, CC BY 4.0, at the commits named in upstream.lock.json. The calculator code copied with them
+and the makani package are MIT. Each answer of the server names its table and carries that table's credit line:
+
+  Source: Taza (https://taza.ae), <table>, CC BY 4.0
+
+We ask apps, websites and AI products that use the server to show that line or a link to https://taza.ae near
+the answer, and to name the official source the record gives.
+
+The rules are read from official sources listed in SOURCES.md (Government of Dubai legislation, Dubai Land
+Department, Dubai Municipality, DEWA, RTA, the governments of the other emirates, the UAE Government portal,
+the Central Bank of the UAE). None of them has reviewed or endorsed this work. Makani is the address system of
+Dubai Municipality. Not legal, financial or tax advice.
