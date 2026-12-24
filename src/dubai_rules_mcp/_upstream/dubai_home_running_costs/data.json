@@ -1,6 +1,6 @@
 {
  "name": "dubai-home-running-costs",
- "version": "1.0.1",
+ "version": "1.1.0",
  "credit": "Source: Taza (https://taza.ae), dubai-home-running-costs, CC BY 4.0",
  "rules": [
   {
@@ -791,7 +791,7 @@
    "id": "parkin.premium_peak_hour",
    "title": "Premium parking at peak hours, first hour",
    "value": 6,
-   "unit": "AED for the first hour, before VAT (Parkin's zone tables show AED 6.30)",
+   "unit": "AED for the first hour, before VAT (AED 6.30 with the 5% VAT added since 1 June 2026)",
    "applies_to": "premium spaces (zone letters ending in P) in Downtown Dubai, Business Bay, Deira, Jumeirah and other high-demand areas, 08:00 to 10:00 and 16:00 to 20:00",
    "effective_from": "2025-04-04",
    "effective_from_basis": "start of the variable tariff",
@@ -810,7 +810,7 @@
    "id": "parkin.zone_tariffs",
    "title": "Fares by zone letter and duration",
    "value": "tables/parking_tariffs.csv",
-   "unit": "AED per ticket for the duration, non-peak and peak, as Parkin shows them",
+   "unit": "AED per ticket for the duration, non-peak and peak, as Parkin shows them: with 5% VAT",
    "applies_to": "31 zone tables on Parkin's 'Parking zones info' page: AP, A, BP, B, CP, C, DP, D, E, F, GP (two areas), G, H, I, J, K, L, M, MP, N, Q, S, T, V, WP, W, X",
    "effective_from": null,
    "effective_from_basis": "in force when checked",
@@ -823,7 +823,30 @@
    ],
    "kind": "primary",
    "checked": "2026-12-13",
-   "note": "The fares on the page are the round tariffs times 1.05 (AED 4 → 4.20, AED 6 → 6.30), so we read them as including 5% VAT; the page's multi-storey table says 'AED 5 + 5% VAT'. Two figures look like typing slips on the page and are kept as shown: zone Q, 4 hours, 12.5 (the pattern gives 12.60) and zone X, 4 hours non-peak, 16.6 (16.80). Only durations listed on the page are in the table; parking_fee() does not guess the others.",
+   "note": "The fares on the page include the 5% VAT added since 1 June 2026 (AED 4 → 4.20, AED 6 → 6.30; see parkin.vat): they are what a driver pays from that day. Until 31 May 2026 the round tariffs were charged, AED 4 and 6. The page's multi-storey table says 'AED 5 + 5% VAT'. Two figures look like typing slips on the page and are kept as shown: zone Q, 4 hours, 12.5 (the pattern gives 12.60) and zone X, 4 hours non-peak, 16.6 (16.80). Only durations listed on the page are in the table; parking_fee() does not guess the others.",
+   "topic": "parking"
+  },
+  {
+   "id": "parkin.vat",
+   "title": "VAT on public parking",
+   "value": 0.05,
+   "unit": "share of the parking fee",
+   "applies_to": "every public parking fee and permit; the fees before VAT did not change",
+   "effective_from": "2026-06-01",
+   "effective_from_basis": "Parkin's announcement of 22 May 2026 and note 32 to its statements for the second quarter of 2026: VAT is charged to customers on top of the tariff from 1 June 2026",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "parkin_results_q2_2026",
+     "where": "note 32"
+    },
+    {
+     "id": "parkin_press_vat",
+     "where": "whole text"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-24",
    "topic": "parking"
   },
   {
@@ -986,6 +1009,7 @@
    "language": "English",
    "checked": "2026-12-13",
    "manual": true,
+   "read_every_days": 365,
    "archive": null,
    "archive_date": null,
    "check": [
@@ -1123,6 +1147,48 @@
     "Sundays and public holidays"
    ]
   },
+  "parkin_general_info": {
+   "title": "General parking information: the zone fares as plain text",
+   "publisher": "Parkin Company PJSC",
+   "url": "https://cms.parkin.ae/en/general-parking-information",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-24",
+   "archive": null,
+   "archive_date": null,
+   "note": "The same fares as on the parking information page, on a page that a script can open. The monthly check reads the phrases below.",
+   "check": [
+    "Zone Code AP Time slot 8AM to 10PM Day slot Monday to Saturday",
+    "Cell 30 minutes 2.1 3.15 Cell 1 Hour 4.2 6.3 Cell 2 Hours 8.4 12.6",
+    "Cell 30 minutes 2.1 2.1 Cell 1 Hour 4.2 4.2 Cell 2 Hours 8.4 8.4",
+    "Cell 1 Hour 3.15 6.3 Cell 2 Hours 6.3 12.6 Cell 3 Hours 9.45 18.9",
+    "Cell 1 Hour 3.15 4.2 Cell 2 Hours 6.3 8.4 Cell 3 Hours 9.45 12.6",
+    "Cell 1 Hour 2.1 6.3 Cell 2 Hours 5.25 12.6 Cell 3 Hours 8.4 18.9",
+    "Cell 1 Hour 2.1 4.2 Cell 2 Hours 5.25 8.4 Cell 3 Hours 8.4 12.6",
+    "Cell 1 Hour 2.1 6.3 Cell 2 Hours 4.2 12.6 Cell 3 Hours 5.25 18.9",
+    "Cell 1 Hour 2.1 4.2 Cell 2 Hours 4.2 8.4 Cell 3 Hours 5.25 12.6"
+   ]
+  },
+  "parkin_results_q2_2026": {
+   "title": "Second quarter 2026 results and interim financial statements",
+   "publisher": "Parkin Company PJSC",
+   "url": "https://cms.parkin.ae/sites/default/files/2026-08/Parkin%20Q2%202026%20DFM%20+%20FS%20%5B13%20Aug%202026%5D%20ENG.pdf",
+   "doc_date": "2026-08-13",
+   "language": "English",
+   "checked": "2026-12-24",
+   "archive": null,
+   "archive_date": null
+  },
+  "parkin_press_vat": {
+   "title": "Press release: parking tariffs and VAT from 1 June 2026",
+   "publisher": "Parkin Company PJSC, carried by Zawya",
+   "url": "https://www.zawya.com/en/press-release/companies-news/parkin-aligns-parking-tariffs-with-uae-vat-requirements-effective-june-2026-337732",
+   "doc_date": "2026-05-22",
+   "language": "English",
+   "checked": "2026-12-24",
+   "archive": null,
+   "archive_date": null
+  },
   "parkin_zones": {
    "title": "Parking Information: SMS guide and parking zones info",
    "publisher": "Parkin Company PJSC",
@@ -1148,6 +1214,7 @@
    "language": "English and Arabic",
    "checked": "2026-12-13",
    "manual": true,
+   "read_every_days": 100,
    "archive": null,
    "archive_date": null,
    "check": [],
@@ -1162,6 +1229,7 @@
    "language": "English",
    "checked": "2026-12-13",
    "manual": true,
+   "read_every_days": 100,
    "archive": null,
    "archive_date": null,
    "check": [],
@@ -1175,6 +1243,7 @@
    "language": "English and Arabic",
    "checked": "2026-12-13",
    "manual": true,
+   "read_every_days": 100,
    "archive": null,
    "archive_date": null,
    "check": [],

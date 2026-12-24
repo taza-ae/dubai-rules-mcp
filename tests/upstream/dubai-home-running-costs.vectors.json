@@ -436,10 +436,11 @@
     1
    ],
    "kwargs": {
-    "peak": true
+    "peak": true,
+    "on": "2026-12-13"
    },
    "expect": 6.3,
-   "why": "Parkin zone tariff page, fares as shown (incl. VAT)"
+   "why": "Parkin zone tariff page, fares as shown, with the VAT charged since 1 June 2026"
   },
   {
    "fn": "parking_fee",
@@ -447,9 +448,11 @@
     "B",
     14
    ],
-   "kwargs": {},
+   "kwargs": {
+    "on": "2026-12-13"
+   },
    "expect": 31.5,
-   "why": "Parkin zone tariff page, fares as shown (incl. VAT)"
+   "why": "Parkin zone tariff page, fares as shown, with the VAT charged since 1 June 2026"
   },
   {
    "fn": "parking_fee",
@@ -458,10 +461,11 @@
     2
    ],
    "kwargs": {
-    "peak": true
+    "peak": true,
+    "on": "2026-12-13"
    },
    "expect": 8.4,
-   "why": "Parkin zone tariff page, fares as shown (incl. VAT)"
+   "why": "Parkin zone tariff page, fares as shown, with the VAT charged since 1 June 2026"
   },
   {
    "fn": "parking_fee",
@@ -469,9 +473,11 @@
     "A",
     1
    ],
-   "kwargs": {},
+   "kwargs": {
+    "on": "2026-12-13"
+   },
    "expect": 4.2,
-   "why": "Parkin zone tariff page, fares as shown (incl. VAT)"
+   "why": "Parkin zone tariff page, fares as shown, with the VAT charged since 1 June 2026"
   },
   {
    "fn": "monthly_costs",
@@ -514,6 +520,55 @@
     "total": 755.3
    },
    "why": "README sample 1BR, winter"
+  },
+  {
+   "fn": "parking_fee",
+   "args": [
+    "A",
+    1
+   ],
+   "kwargs": {
+    "on": "2026-06-01"
+   },
+   "expect": 4.2,
+   "why": "first day of VAT on parking: AED 4 + 5%"
+  },
+  {
+   "fn": "parking_fee",
+   "args": [
+    "A",
+    1
+   ],
+   "kwargs": {
+    "on": "2026-05-30"
+   },
+   "expect": 4.0,
+   "why": "VAT on parking starts on 1 June 2026: before it the driver paid AED 4"
+  },
+  {
+   "fn": "parking_fee",
+   "args": [
+    "AP",
+    1
+   ],
+   "kwargs": {
+    "peak": true,
+    "on": "2025-11-04"
+   },
+   "expect": 6.0,
+   "why": "premium peak hour in November 2025: AED 6, no VAT"
+  },
+  {
+   "fn": "parking_fee",
+   "args": [
+    "D",
+    3
+   ],
+   "kwargs": {
+    "on": "2025-04-04"
+   },
+   "expect": 5.0,
+   "why": "first day of the present tariff: AED 5 for three hours in a standard plot"
   }
  ]
 }

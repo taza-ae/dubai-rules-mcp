@@ -18,7 +18,7 @@ from decimal import ROUND_HALF_UP as _HALF_UP, Decimal as _D
 
 __all__ = ["data", "rule", "source", "dewa_bill", "sewerage_fee", "housing_fee", "salik_toll",
            "parking_code", "parking_fee", "monthly_costs", "fuel_surcharge_history", "GALLONS_PER_M3"]
-__version__ = "1.0.1"
+__version__ = "1.1.0"
 
 with open(_os.path.join(_os.path.dirname(__file__), "data.json"), encoding="utf-8") as _f:
     data = _json.load(_f)
@@ -46,6 +46,11 @@ def rule(rule_id, on=None):
         if (start is None or start <= on) and (end is None or on < end):
             return r
     raise KeyError("no record %s in force on %s" % (rule_id, on))
+
+
+def _first_day(rule_id):
+    """The first version of a record, whatever the date."""
+    return next(r for r in data["rules"] if r["id"] == rule_id)
 
 
 def source(source_id):
@@ -176,15 +181,27 @@ def parking_code(code):
     }
 
 
-def parking_fee(zone, hours, peak=False):
+_STANDARD = ("A", "AP", "B", "BP", "C", "CP", "D", "DP")
+
+
+def parking_fee(zone, hours, peak=False, on=None):
     """Fare for a ticket of the given length in a zone ('AP', 'B', or a full code like '365C').
 
-    Only durations Parkin lists for the zone are answered; others raise ValueError.
+    Only durations Parkin lists for the zone are answered; others raise ValueError. The fare is what a driver pays on
+    the date `on` (default today): with 5% VAT from 1 June 2026, without it before. Dates before that day are answered
+    for the standard zones A to D and their premium forms, back to 4 April 2025, the start of the present tariff.
     """
+    on = on or _today()
+    vat = _first_day("parkin.vat")
     letters = parking_code(zone)["letters"] if _CODE.match(zone) else zone.upper()
     for t in data["tables"]["parking_tariffs"]:
         if t["zone_letters"] == letters and float(t["duration_hours"]) == float(hours):
-            return float(t["peak_aed"] if peak else t["non_peak_aed"])
+            fare = float(t["peak_aed"] if peak else t["non_peak_aed"])
+            if on >= vat["effective_from"]:
+                return fare
+            if letters not in _STANDARD or on < _first_day("parkin.premium_peak_hour")["effective_from"]:
+                raise ValueError("the fare of zone %s on %s is not on record" % (letters, on))
+            return _r2(fare / (1 + vat["value"]))
     raise ValueError("Parkin lists no %g-hour fare for zone %s" % (hours, letters))
 
 

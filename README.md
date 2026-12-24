@@ -83,7 +83,7 @@ stateless) and the older handshake, so both new and old clients connect. All too
 | `aed_amount_in_words` | a dirham amount in English and Arabic words, as written on a cheque |
 | `dubai_monthly_running_costs` | electricity, water, sewerage and housing fee for one month |
 | `dubai_salik_toll` | the road toll for one gate crossing at a date and time |
-| `dubai_parking_zone` | what a public parking zone code such as `365C` means and costs |
+| `dubai_parking_zone` | what a public parking zone code such as `365C` means and costs on a given day |
 | `glossary_lookup` | a Dubai property term in English and Arabic, with the law that defines it |
 | `makani_to_coordinates` | a Makani number as latitude and longitude, offline |
 | `coordinates_to_makani` | the Makani number of a point in Dubai |
@@ -155,13 +155,13 @@ weather) and a rule id that does not exist, with the closest records when there 
 | [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules) | purchase fees, mortgage caps, rent rules, Ejari, Golden Visa threshold | 31 |
 | [uae-emirates-property-rules](https://github.com/taza-ae/uae-emirates-property-rules) | ownership, fees, rent and registry rules of the seven emirates | 74 |
 | [dubai-move-in-costs](https://github.com/taza-ae/dubai-move-in-costs) | every payment before the keys of a rented home | 16 |
-| [dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs) | utility tariffs, municipal fees, road tolls, parking | 31 |
+| [dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs) | utility tariffs, municipal fees, road tolls, parking | 32 |
 | [dubai-rent-cheques](https://github.com/taza-ae/dubai-rent-cheques) | cheque schedules and dirham amounts in words | calculator |
 | [dubai-property-glossary](https://github.com/taza-ae/dubai-property-glossary) | property terms in English and Arabic | 157 |
 | [dubai-golden-visa-line](https://github.com/taza-ae/dubai-golden-visa-line) | history of the Golden Visa rule for owners (the rules part only) | 16 |
 | [makani](https://github.com/taza-ae/makani) | Makani numbers to coordinates and back | calculator |
 
-Together: 152 rule records, 157 glossary terms and 150 distinct official sources, all listed in
+Together: 153 rule records, 157 glossary terms and 153 distinct official sources, all listed in
 [SOURCES.md](https://github.com/taza-ae/dubai-rules-mcp/blob/main/SOURCES.md). The tables are copied at pinned commits ([upstream.lock.json](https://github.com/taza-ae/dubai-rules-mcp/blob/main/upstream.lock.json)) by
 [tools/sync_upstream.py](https://github.com/taza-ae/dubai-rules-mcp/blob/main/tools/sync_upstream.py); the calculators are the upstream code, byte for byte, and in the
 records of the seven emirates only the remarks on how a page was read are left out. A weekly job checks the upstream

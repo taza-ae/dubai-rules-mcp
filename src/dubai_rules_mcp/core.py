@@ -599,17 +599,12 @@ def dubai_salik_toll(when, ramadan=False, holiday_or_event=False):
     return _frame("dubai-home-running-costs", res, recs, page=tables.PAGE_BUY_COSTS, notes=notes)
 
 
-PARKING_VAT_FROM = "2026-06-01"
-_PARKING_VAT = {
-    "title": "Condensed consolidated interim financial statements for the period ended 30 June 2026",
-    "publisher": "Parkin Company PJSC",
-    "url": "https://cms.parkin.ae/sites/default/files/2026-08/Parkin%20Q2%202026%20DFM%20+%20FS%20[13%20Aug%202026]%20ENG.pdf"
-           .replace("[", "%5B").replace("]", "%5D"),
-    "where": "Note 32: VAT of 5% on public parking, on top of the tariff, from 1 June 2026"}
-
-
-def dubai_parking_zone(code):
-    """Read a Dubai public parking zone code such as 365C, or a zone letter such as AP: its tariff and fares."""
+def dubai_parking_zone(code, on=None):
+    """Read a Dubai public parking zone code such as 365C, or a zone letter such as AP: its tariff and its fares on a day."""
+    try:
+        on = _checked_on(on) or tables.today()
+    except ValueError as e:
+        return _bad_input(str(e))
     text = "".join(str(code).split()).upper()
     tariffs = running.data["tables"]["parking_tariffs"]
     known = sorted({t["zone_letters"] for t in tariffs})
@@ -631,11 +626,33 @@ def dubai_parking_zone(code):
         if not res["fares"]:
             return _outside("The tariff table has no fares for zone letters %r." % res["letters"],
                             hint="Zone letters in the table: %s." % ", ".join(known))
-    recs = tables.by_ids("dubai-home-running-costs", ("parkin.zone_code", "parkin.zone_tariffs",
-                                                      "parkin.charging_hours", "parkin.premium_peak_hour"))
-    notes = ["Fares are in AED as Parkin shows them now, with 5% VAT inside. Parkin has charged VAT on public parking "
-             "since 1 June 2026, on top of an unchanged tariff: for a day from 4 April 2025 to 31 May 2026, divide the fare by 1.05."]
-    return _frame("dubai-home-running-costs", res, recs, sources=[_PARKING_VAT], page=tables.PAGE_BUY_COSTS, notes=notes)
+    recs = tables.by_ids("dubai-home-running-costs", ("parkin.zone_code", "parkin.zone_tariffs", "parkin.charging_hours",
+                                                      "parkin.premium_peak_hour", "parkin.vat"), on)
+    vat = next(r for r in recs if r["id"] == "parkin.vat")
+    start, percent = vat["effective_from"], "%g%%" % (vat["value"] * 100)
+    with_vat = on >= start
+    if not with_vat:
+        # the table holds the fares of today, VAT inside; its own calculator says what was paid on an earlier day
+        try:
+            for fare in [f for t in res.get("tariffs", [res]) for f in t["fares"]]:
+                for key, peak in (("non_peak", False), ("peak", True)):
+                    if fare[key] is not None:
+                        fare[key] = running.parking_fee(res["letters"], fare["hours"], peak=peak, on=on)
+        except ValueError:
+            out = _outside("The tables do not hold the fares of zone %s on %s." % (res["letters"], on),
+                           hint="On record before %s are only zones A to D and their premium forms, from 4 April 2025. "
+                                "Since %s Parkin adds %s VAT to every parking fee; the fees before VAT did not change "
+                                "that day. Ask without 'on' for the fares of today." % (start, start, percent))
+            out["sources"] = vat["sources"]
+            return out
+    res = dict(res, on=on, vat_included=with_vat)
+    if with_vat:
+        notes = ["Fares are in AED as Parkin shows them, with %s VAT inside. VAT is charged on public parking since %s, on "
+                 "top of an unchanged tariff: for an earlier day pass 'on'." % (percent, start)]
+    else:
+        notes = ["Fares are in AED as charged on %s, without VAT: Parkin adds %s VAT on top of the same tariff only since "
+                 "%s. The records below describe the fares of today, with VAT." % (on, percent, start)]
+    return _frame("dubai-home-running-costs", res, recs, page=tables.PAGE_BUY_COSTS, notes=notes)
 
 
 def _num(text):

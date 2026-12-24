@@ -19,6 +19,7 @@
   {"tool": "dubai_salik_toll", "arguments": {"when": "2026-12-14T08:15"}, "expect": {"answer.total": 6.3}},
   {"tool": "dubai_parking_zone", "arguments": {"code": "365C"}, "expect": {"answer.community_no": 365}},
   {"tool": "dubai_parking_zone", "arguments": {"code": "AP"}, "expect": {"answer.letters": "AP", "answer.premium": true}},
+  {"tool": "dubai_parking_zone", "arguments": {"code": "365C", "on": "2026-05-15"}, "expect": {"answer.vat_included": false, "answer.fares.0.hours": 1.0, "answer.fares.0.non_peak": 2.0}},
   {"tool": "glossary_lookup", "arguments": {"term": "musataha"}, "expect": {"answer.terms.0.id": "musataha"}},
   {"tool": "makani_to_coordinates", "arguments": {"makani_number": "30032 95320"}, "expect": {"answer.latitude": 25.2646384}},
   {"tool": "coordinates_to_makani", "arguments": {"latitude": 25.2646384, "longitude": 55.3121655}, "expect": {"answer.makani": "30032 95320"}},

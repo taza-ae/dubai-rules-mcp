@@ -7,6 +7,7 @@ comes from the tables bundled in the package.
 from typing import Annotated, Any, Literal, Optional
 
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
@@ -33,7 +34,27 @@ as if it came from here.
 This is information from public sources, not legal, financial or tax advice.
 """
 
-server = MCPServer(
+
+class Server(MCPServer):
+    """Refuses an argument a tool does not have. The library drops such an argument without a word, and a question
+    about a past day would then get the answer of today."""
+
+    async def list_tools(self):
+        tools = await super().list_tools()
+        for t in tools:
+            t.input_schema = dict(t.input_schema, additionalProperties=False)
+        return tools
+
+    async def call_tool(self, name, arguments, context=None):
+        known = next((t.input_schema.get("properties", {}) for t in await super().list_tools() if t.name == name), None)
+        extra = sorted(set(arguments) - set(known)) if known is not None else []
+        if extra:
+            raise ToolError("%s has no argument %s. It takes: %s." % (
+                name, ", ".join(repr(a) for a in extra), ", ".join(known) or "none"))
+        return await super().call_tool(name, arguments, context)
+
+
+server = Server(
     name="dubai-rules",
     title="Dubai rules by Taza",
     description="Dubai and UAE property rules, fees, running costs and addresses from cited tables. No prices.",
@@ -256,11 +277,14 @@ def dubai_salik_toll(
 @tool("Public parking zone")
 def dubai_parking_zone(
     code: Annotated[str, Field(description="The code on a parking sign, such as '365C', or only its zone letters, such as 'C' or 'AP'.")],
+    on: Annotated[Optional[str], Field(
+        description="Date as YYYY-MM-DD, for the fares of that day: with 5% VAT from 1 June 2026, without it before. "
+                    "Leave out for today.")] = None,
 ) -> Result:
     """Read a Dubai public parking zone code: the community it belongs to, its tariff, charging hours
     and the fare for each ticket length at peak and other hours. Zone letters alone give the tariff
-    without the community. Fares are today's, with VAT."""
-    return core.dubai_parking_zone(code)
+    without the community. Fares are those of the day asked about, today by default."""
+    return core.dubai_parking_zone(code, on=on)
 
 
 @tool("Property term in English and Arabic")

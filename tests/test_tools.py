@@ -361,8 +361,36 @@ class RunningCosts(unittest.TestCase):
             rows = [t for t in RUNNING["tables"]["parking_tariffs"] if t["zone_letters"] == letters]
             self.assertEqual(sum(len(t["fares"]) for t in res["answer"]["tariffs"]), len(rows), letters)
         self.assertIn("C", core.dubai_parking_zone("ZZ")["zone_letters"])
-        # VAT came on top of an unchanged tariff on 1 June 2026: the answer must say the fares hold it
-        self.assertTrue(any("1 June 2026" in n for n in core.dubai_parking_zone("365C")["notes"]))
+
+    def test_parking_fares_follow_the_date(self):
+        """VAT came on top of an unchanged tariff on 1 June 2026."""
+        for code in ("365C", "C"):
+            before, first = (core.dubai_parking_zone(code, on=day) for day in ("2026-05-31", "2026-06-01"))
+            rows = [r["answer"].get("tariffs", [r["answer"]])[0]["fares"] for r in (before, first)]
+            self.assertEqual((before["answer"]["vat_included"], first["answer"]["vat_included"]), (False, True))
+            for old, new in zip(*rows):
+                self.assertEqual(old["hours"], new["hours"])
+                for key in ("non_peak", "peak"):
+                    self.assertAlmostEqual(old[key] * 1.05, new[key], places=2)
+                    self.assertEqual(old[key] * 2, round(old[key] * 2), "a fare before VAT is a round one")
+            self.assertIn("without VAT", before["notes"][0])
+            self.assertIn("with 5% VAT", first["notes"][0])
+            for res in (before, first):
+                self.assertIn("2026-06-01", res["notes"][0])
+                self.assertIn("parkin.vat", [r["id"] for r in res["rules"]])
+        one_hour = [f for f in core.dubai_parking_zone("AP", on="2026-05-15")["answer"]["tariffs"][0]["fares"] if f["hours"] == 1]
+        self.assertEqual(one_hour, [{"hours": 1.0, "non_peak": 4.0, "peak": 6.0}])
+        self.assertEqual(core.dubai_parking_zone("365C")["answer"]["on"], tables.today())
+        # an answer about the past must not change the table the next answer is read from
+        self.assertEqual(core.dubai_parking_zone("AP", on="2026-12-13"), core.dubai_parking_zone("AP", on="2026-12-13"))
+        self.assertEqual(core.dubai_parking_zone("AP", on="2026-12-13")["answer"]["tariffs"][0]["fares"][1]["peak"], 6.3)
+        # not on record: other zones before VAT, every zone before the present tariff
+        for code, day in (("G", "2026-05-15"), ("365C", "2025-04-03")):
+            res = core.dubai_parking_zone(code, on=day)
+            self.assertIs(res["found"], False)
+            self.assertIn(day, res["reason"])
+            self.assertTrue(res["sources"])
+        self.assertIs(core.dubai_parking_zone("365C", on="15.05.2026")["found"], False)
 
     def test_rules_cited_are_the_table_records(self):
         res = core.dubai_monthly_running_costs(2500, 30, annual_rent=90000, on="2026-12-13")

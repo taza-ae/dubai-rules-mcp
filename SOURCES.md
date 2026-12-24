@@ -10,7 +10,7 @@ commit, and every answer names the official source the table gives for the rule.
 | Table | Version | Released | Commit | Licence |
 |---|---|---|---|---|
 | [taza-ae/dubai-golden-visa-line](https://github.com/taza-ae/dubai-golden-visa-line) | 1.0.2 | 2026-12-17 | [`56055cf`](https://github.com/taza-ae/dubai-golden-visa-line/tree/56055cf6ed3af30c5cb7c7b477273ec99165dfa6) | data and text CC BY 4.0, code MIT |
-| [taza-ae/dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs) | 1.0.1 | 2026-12-17 | [`0f6a047`](https://github.com/taza-ae/dubai-home-running-costs/tree/0f6a047c775feb7ba8873266b12a6dd6a9cf542b) | data and text CC BY 4.0, code MIT |
+| [taza-ae/dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs) | 1.1.0 | 2026-12-24 | [`cef72d1`](https://github.com/taza-ae/dubai-home-running-costs/tree/cef72d12dea385bc9fe5793e8b8582f98429abf1) | data and text CC BY 4.0, code MIT |
 | [taza-ae/dubai-move-in-costs](https://github.com/taza-ae/dubai-move-in-costs) | 1.0.2 | 2026-12-23 | [`3d1cb2f`](https://github.com/taza-ae/dubai-move-in-costs/tree/3d1cb2fce9fc58af430dd798f9c2dcb385ec7905) | data and text CC BY 4.0, code MIT |
 | [taza-ae/dubai-property-glossary](https://github.com/taza-ae/dubai-property-glossary) | 1.0.1 | 2026-12-17 | [`08252f7`](https://github.com/taza-ae/dubai-property-glossary/tree/08252f701bdc9608f6374f85971be43ae1c46d13) | data and text CC BY 4.0, code MIT |
 | [taza-ae/dubai-property-rules](https://github.com/taza-ae/dubai-property-rules) | 1.0.2 | 2026-12-17 | [`d086368`](https://github.com/taza-ae/dubai-property-rules/tree/d086368009b263b94965967581e048d8c09e67ee) | data and text CC BY 4.0, code MIT |
@@ -159,6 +159,9 @@ rule and its changes. Its sale counts are not part of this server.
 | dubai-home-running-costs | [Community (Dubai Municipality community layer, edition of 15 October 2026): number and English and Arabic name of each community](https://data.dubai/) | Dubai Municipality, data.dubai | 2026-12-13 |
 | dubai-home-running-costs | [Dubai Municipality Services: Adjust Housing Fees](https://www.dm.gov.ae/dubai-municipality-services/) | Dubai Municipality | 2026-12-13 |
 | dubai-home-running-costs | [Executive Council Resolution No. (6) of 2021 Regulating the Provision of District Cooling Services in the Emirate of Dubai](https://dlp.dubai.gov.ae/Legislation%20Reference/2021/Executive%20Council%20Resolution%20No.%20(6)%20of%202021%20Regulating%20the%20Provision%20of%20District.html) | Dubai Legislation Portal (Supreme Legislation Committee) | 2026-12-13 |
+| dubai-home-running-costs | [General parking information: the zone fares as plain text](https://cms.parkin.ae/en/general-parking-information) | Parkin Company PJSC | 2026-12-24 |
+| dubai-home-running-costs | [Press release: parking tariffs and VAT from 1 June 2026](https://www.zawya.com/en/press-release/companies-news/parkin-aligns-parking-tariffs-with-uae-vat-requirements-effective-june-2026-337732) | Parkin Company PJSC, carried by Zawya | 2026-12-24 |
+| dubai-home-running-costs | [Second quarter 2026 results and interim financial statements](https://cms.parkin.ae/sites/default/files/2026-08/Parkin%20Q2%202026%20DFM%20+%20FS%20%5B13%20Aug%202026%5D%20ENG.pdf) | Parkin Company PJSC | 2026-12-24 |
 | dubai-home-running-costs | [Variable parking tariff](https://www.parkin.ae/variable-parking-tariff) | Parkin Company PJSC (Dubai's public parking operator) | 2026-12-13 |
 | dubai-home-running-costs | [Parking Information: SMS guide and parking zones info](https://www.parkin.ae/parking-information) | Parkin Company PJSC | 2026-12-13 |
 | dubai-home-running-costs | [Parking rates (open dataset, monthly tables January 2018 to August 2025)](https://data.dubai/) | Roads and Transport Authority (RTA), Dubai Pulse / data.dubai | 2026-12-13 |
@@ -211,4 +214,4 @@ rule and its changes. Its sale counts are not part of this server.
 | dubai-golden-visa-line | [live, updated 25 Nov 2026: Abu Dhabi (for comparison): AED 2M must be "outside a mortgage", so th](https://www.added.gov.ae/en/live/long-term-residency/abu-dhabi-golden-visa/Investors/visa-for-real-estate-investors) |  | 2026-12-17 |
 | dubai-golden-visa-line | [live, updated 28 Jul 2026: Federal portal table still lists real estate investors as "5 years", w](https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa) |  | 2026-12-17 |
 
-184 sources in 6 tables.
+187 sources in 6 tables.

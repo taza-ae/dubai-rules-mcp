@@ -91,6 +91,25 @@ class Protocol(unittest.TestCase):
             res = None
         self.assertTrue(with_error is not None or res.is_error)
 
+    def test_an_argument_a_tool_does_not_have_is_refused(self):
+        """Dropped in silence, a date would bring the answer of today for a question about the past."""
+        async def go(client):
+            listed = (await client.list_tools()).tools
+            out = []
+            for name, args in (("compare_emirates", {"topic": "rent.increase", "on": "2020-01-01"}),
+                               ("dubai_parking_zone", {"code": "365C", "date": "2026-05-15"}),
+                               ("coverage", {"on": "2020-01-01"})):
+                out.append(await client.call_tool(name, args))
+            return listed, out
+        for mode in ("auto", "legacy"):
+            listed, results = run(with_client(go, mode=mode))
+            for t in listed:
+                self.assertIs(t.input_schema["additionalProperties"], False, t.name)
+            for res in results:
+                self.assertTrue(res.is_error)
+                self.assertIn("has no argument", res.content[0].text)
+            self.assertIn("It takes: code, on", results[1].content[0].text)
+
     def test_resources(self):
         async def go(client):
             listed = await client.list_resources()
