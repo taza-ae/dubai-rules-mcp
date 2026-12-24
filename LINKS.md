@@ -2,7 +2,7 @@
 
 Written by `tools/check_links.py`. Last check: 2026-12-24.
 
-170 official addresses are cited. 157 answered, 0 are gone, 13 could not be confirmed by a script.
+172 official addresses are cited. 159 answered, 0 are gone, 13 could not be confirmed by a script.
 
 ## Not confirmed: open these in a browser
 

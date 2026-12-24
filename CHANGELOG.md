@@ -3,7 +3,7 @@
 ## 0.1.1
 
 - `rent_cheque_schedule` works: in 0.1.0 it refused every rent, because a number sent as JSON reached the calculator as a float.
-- Tables brought to the current commits of their repositories. The dead u.ae address behind the Sharjah rule is replaced, and the records no longer carry remarks on how a page was read.
+- Tables brought to the current commits of their repositories. The dead u.ae address behind the Sharjah rule is replaced, and the records no longer carry technical remarks such as the error code a page gave. In `uae-emirates-property-rules` 1.0.2 the notes say more plainly what was looked at where no official rule was found; no value, article or source changed with it.
 - `golden_visa_property` with a past date no longer applies today's threshold to it: the official pages give no start date, so the answer is the history of the rule. Other tools name the rules whose start date is not stated when asked about the past. `dubai_salik_toll` gives no time-of-day toll for days before 31 January 2025.
 - Search: "DLD fee", "رسوم نقل الملكية" and other everyday names in English and Arabic lead to the rule itself; the service charge of a building and taxes the tables do not hold are turned away with the right reason.
 - `dubai_parking_zone` reads zone letters alone (`AP`) as well as a full code, and takes a date: before 1 June 2026 the fares are without VAT, and the answer says so.

@@ -16,7 +16,7 @@ commit, and every answer names the official source the table gives for the rule.
 | [taza-ae/dubai-property-rules](https://github.com/taza-ae/dubai-property-rules) | 1.0.2 | 2026-12-17 | [`d086368`](https://github.com/taza-ae/dubai-property-rules/tree/d086368009b263b94965967581e048d8c09e67ee) | data and text CC BY 4.0, code MIT |
 | [taza-ae/dubai-rent-cheques](https://github.com/taza-ae/dubai-rent-cheques) | 1.0.1 | 2026-12-17 | [`b4ec6a0`](https://github.com/taza-ae/dubai-rent-cheques/tree/b4ec6a0cb3aa47c9c1b5dee651ba2c4d92785be4) | data and text CC BY 4.0, code MIT |
 | [taza-ae/makani](https://github.com/taza-ae/makani) | 1.0.2 | 2026-12-24 | [`ca24cd8`](https://github.com/taza-ae/makani/tree/ca24cd8ec69e612f8b7b81ff353d591368e2f761) | MIT |
-| [taza-ae/uae-emirates-property-rules](https://github.com/taza-ae/uae-emirates-property-rules) | 1.0.1 | 2026-12-17 | [`c65fcdc`](https://github.com/taza-ae/uae-emirates-property-rules/tree/c65fcdc0487665da58d6d7f72262fbd992f5b6b0) | data and text CC BY 4.0, code MIT |
+| [taza-ae/uae-emirates-property-rules](https://github.com/taza-ae/uae-emirates-property-rules) | 1.0.2 | 2026-12-24 | [`04747fc`](https://github.com/taza-ae/uae-emirates-property-rules/tree/04747fc36b28f7e7c5f136a0b8308de43c22f86d) | data and text CC BY 4.0, code MIT |
 
 `makani` is used as the published Python package (a dependency), not as a copy; its test vectors
 are copied for the tests here. From `dubai-golden-visa-line` only `RULE-HISTORY.md` is read: the

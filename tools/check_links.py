@@ -32,7 +32,7 @@ def addresses():
         if row["url"]:
             out.setdefault(row["url"], set()).add(row["table"])
     for name, sources in (("dubai-rent-cheques", core.CHEQUE_SOURCES["official"]), ("makani", core._MAKANI_SOURCES),
-                          ("makani", core._ADDRESS_SOURCES), ("dubai-home-running-costs", [core._PARKING_VAT, core._SALIK_START])):
+                          ("makani", core._ADDRESS_SOURCES), ("dubai-home-running-costs", [core._SALIK_START])):
         for s in sources:
             if s["url"]:
                 out.setdefault(s["url"], set()).add(name)

@@ -59,9 +59,9 @@
   {
    "repository": "taza-ae/uae-emirates-property-rules",
    "url": "https://github.com/taza-ae/uae-emirates-property-rules",
-   "version": "1.0.1",
-   "released": "2026-12-17",
-   "commit": "c65fcdc0487665da58d6d7f72262fbd992f5b6b0",
+   "version": "1.0.2",
+   "released": "2026-12-24",
+   "commit": "04747fc36b28f7e7c5f136a0b8308de43c22f86d",
    "commit_date": "2026-12-24"
   }
  ]

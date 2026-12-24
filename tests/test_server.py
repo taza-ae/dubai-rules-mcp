@@ -1,5 +1,6 @@
 """The protocol side, through the SDK's own client connected in-process."""
 import asyncio
+import importlib.util
 import json
 import os
 import re
@@ -8,7 +9,7 @@ import unittest
 
 from mcp import Client
 
-from dubai_rules_mcp import __version__, core
+from dubai_rules_mcp import __version__, core, tables
 from dubai_rules_mcp.server import server
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -149,6 +150,17 @@ class ReadyToPublish(unittest.TestCase):
     def test_readme_names_files_that_exist(self):
         for path in re.findall(r"dubai-rules-mcp/(?:blob/)?main/([^)\"\s]+)", self.read("README.md")):
             self.assertTrue(os.path.exists(os.path.join(self.ROOT, path)), path)
+
+    def test_the_link_check_finds_its_addresses(self):
+        """The monthly check runs on its own: a name removed from core.py must fail here, not there."""
+        spec = importlib.util.spec_from_file_location("check_links", os.path.join(self.ROOT, "tools", "check_links.py"))
+        links = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(links)
+        cited = links.addresses()
+        self.assertGreater(len(cited), 150)
+        vat = next(r for r in tables.RECORDS if r["id"] == "parkin.vat")
+        for s in vat["sources"]:
+            self.assertIn(s["url"], cited)
 
     def test_readme_lists_every_tool(self):
         listed = re.findall(r"(?m)^\| `([a-z_]+)` \|", self.read("README.md"))
