@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -16,24 +16,26 @@ jobs:
           python-version: "3.12"
       - name: Pin the current upstream commits and rebuild the bundle
         run: python tools/sync_upstream.py --update
-      - name: Stop here when nothing moved
+      - name: Stop here when no table and no rule moved
         id: diff
+        # A new version number of a source with the same contents is not a reason for a release.
         run: |
-          if git diff --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+          moved="$(git diff -I '^__version__ = ' -- src ':!src/dubai_rules_mcp/data/manifest.json')"
+          if [ -z "$moved" ]; then echo "changed=no" >> "$GITHUB_OUTPUT"; echo "The tables are the same."; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Raise the version, so the new tables reach the people who installed the package
         if: steps.diff.outputs.changed == 'yes'
         run: python tools/bump.py patch "The bundled tables follow their sources to the commits in upstream.lock.json."
       - name: Test the new bundle
         if: steps.diff.outputs.changed == 'yes'
         run: pip install -e ".[test]" && pytest -q
-      - name: Open a pull request with the new tables
+      - name: Push the new tables to a branch and open an issue
         if: steps.diff.outputs.changed == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="Follow the upstream tables to their current commits"
-          if [ -n "$(gh pr list --state open --search "$title in:title" --json number --jq '.[].number')" ]; then
-            echo "A pull request with new tables is already open"; exit 0
+          if [ -n "$(gh issue list --state open --search "$title in:title" --json number --jq '.[].number')" ]; then
+            echo "An issue about new tables is already open"; exit 0
           fi
           branch="tables-$(date -u +%Y%m%d)"
           git config user.name "Taza"
@@ -42,7 +44,7 @@ jobs:
           git add -A
           git commit -m "$title"
           git push origin "$branch"
-          gh pr create --title "$title" --body "The weekly check found newer commits in the upstream tables. Tests pass on the rebuilt bundle. SOURCES.md and upstream.lock.json show what moved. After the merge: build, publish to PyPI, and the registry job follows server.json."
+          gh issue create --title "$title" --body "The weekly check found new contents in the upstream tables and pushed them to a branch: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch. Tests pass on the rebuilt bundle. SOURCES.md and upstream.lock.json show what moved. After the merge: build, publish to PyPI, and the registry job follows server.json."
   links:
     # On the first Monday of a month: ask every cited address whether it still answers, and record the day.
     runs-on: ubuntu-latest
