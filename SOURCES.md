@@ -9,14 +9,14 @@ commit, and every answer names the official source the table gives for the rule.
 
 | Table | Version | Released | Commit | Licence |
 |---|---|---|---|---|
-| [taza-ae/dubai-golden-visa-line](https://github.com/taza-ae/dubai-golden-visa-line) | 1.0.2 | 2026-12-17 | [`93be769`](https://github.com/taza-ae/dubai-golden-visa-line/tree/93be7692f80c115aaa54810227e22c383efbc263) | data and text CC BY 4.0, code MIT |
-| [taza-ae/dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs) | 1.0.1 | 2026-12-17 | [`1f72432`](https://github.com/taza-ae/dubai-home-running-costs/tree/1f724325966d0a99d2498b0e9357d5e925d10668) | data and text CC BY 4.0, code MIT |
-| [taza-ae/dubai-move-in-costs](https://github.com/taza-ae/dubai-move-in-costs) | 1.0.1 | 2026-12-17 | [`4b62dc7`](https://github.com/taza-ae/dubai-move-in-costs/tree/4b62dc73e42f1d05b494d34837e04ba69b74be0a) | data and text CC BY 4.0, code MIT |
-| [taza-ae/dubai-property-glossary](https://github.com/taza-ae/dubai-property-glossary) | 1.0.1 | 2026-12-17 | [`43e4c32`](https://github.com/taza-ae/dubai-property-glossary/tree/43e4c320fc92fa1f514379b15ee3a910ef2bbec2) | data and text CC BY 4.0, code MIT |
-| [taza-ae/dubai-property-rules](https://github.com/taza-ae/dubai-property-rules) | 1.0.1 | 2026-12-17 | [`d094be9`](https://github.com/taza-ae/dubai-property-rules/tree/d094be93b490906af8fff2d3874abef0d8d7ae65) | data and text CC BY 4.0, code MIT |
-| [taza-ae/dubai-rent-cheques](https://github.com/taza-ae/dubai-rent-cheques) | 1.0.1 | 2026-12-17 | [`2c884b0`](https://github.com/taza-ae/dubai-rent-cheques/tree/2c884b008a02948d4732f8fd1d3f90c13e1254ac) | data and text CC BY 4.0, code MIT |
-| [taza-ae/makani](https://github.com/taza-ae/makani) | 1.0.1 | 2026-12-17 | [`3b4f63b`](https://github.com/taza-ae/makani/tree/3b4f63bb4b7e2b1819d5ebee464032991e81b8d4) | MIT |
-| [taza-ae/uae-emirates-property-rules](https://github.com/taza-ae/uae-emirates-property-rules) | 1.0.1 | 2026-12-17 | [`13135c2`](https://github.com/taza-ae/uae-emirates-property-rules/tree/13135c2ee988e0c27d349caecc79c06b88c292b8) | data and text CC BY 4.0, code MIT |
+| [taza-ae/dubai-golden-visa-line](https://github.com/taza-ae/dubai-golden-visa-line) | 1.0.2 | 2026-12-17 | [`56055cf`](https://github.com/taza-ae/dubai-golden-visa-line/tree/56055cf6ed3af30c5cb7c7b477273ec99165dfa6) | data and text CC BY 4.0, code MIT |
+| [taza-ae/dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs) | 1.0.1 | 2026-12-17 | [`0f6a047`](https://github.com/taza-ae/dubai-home-running-costs/tree/0f6a047c775feb7ba8873266b12a6dd6a9cf542b) | data and text CC BY 4.0, code MIT |
+| [taza-ae/dubai-move-in-costs](https://github.com/taza-ae/dubai-move-in-costs) | 1.0.2 | 2026-12-23 | [`3d1cb2f`](https://github.com/taza-ae/dubai-move-in-costs/tree/3d1cb2fce9fc58af430dd798f9c2dcb385ec7905) | data and text CC BY 4.0, code MIT |
+| [taza-ae/dubai-property-glossary](https://github.com/taza-ae/dubai-property-glossary) | 1.0.1 | 2026-12-17 | [`08252f7`](https://github.com/taza-ae/dubai-property-glossary/tree/08252f701bdc9608f6374f85971be43ae1c46d13) | data and text CC BY 4.0, code MIT |
+| [taza-ae/dubai-property-rules](https://github.com/taza-ae/dubai-property-rules) | 1.0.2 | 2026-12-17 | [`d086368`](https://github.com/taza-ae/dubai-property-rules/tree/d086368009b263b94965967581e048d8c09e67ee) | data and text CC BY 4.0, code MIT |
+| [taza-ae/dubai-rent-cheques](https://github.com/taza-ae/dubai-rent-cheques) | 1.0.1 | 2026-12-17 | [`b4ec6a0`](https://github.com/taza-ae/dubai-rent-cheques/tree/b4ec6a0cb3aa47c9c1b5dee651ba2c4d92785be4) | data and text CC BY 4.0, code MIT |
+| [taza-ae/makani](https://github.com/taza-ae/makani) | 1.0.2 | 2026-12-24 | [`ca24cd8`](https://github.com/taza-ae/makani/tree/ca24cd8ec69e612f8b7b81ff353d591368e2f761) | MIT |
+| [taza-ae/uae-emirates-property-rules](https://github.com/taza-ae/uae-emirates-property-rules) | 1.0.1 | 2026-12-17 | [`c65fcdc`](https://github.com/taza-ae/uae-emirates-property-rules/tree/c65fcdc0487665da58d6d7f72262fbd992f5b6b0) | data and text CC BY 4.0, code MIT |
 
 `makani` is used as the published Python package (a dependency), not as a copy; its test vectors
 are copied for the tests here. From `dubai-golden-visa-line` only `RULE-HISTORY.md` is read: the
@@ -126,7 +126,7 @@ rule and its changes. Its sale counts are not part of this server.
 | uae-emirates-property-rules | [Law No. (5) of 2024 on Leasing of Real Estate in the Emirate of Sharjah](https://og.shj.ae/TashView.aspx?I=1753688) | Sharjah Official Gazette (Legal Department, Ruler's Office) | 2026-12-17 |
 | uae-emirates-property-rules | [Law No. (6) of 2024 on Establishing and Regulating the Rental Disputes Centre](https://og.shj.ae/TashView.aspx?I=1753689) | Sharjah Official Gazette (Legal Department, Ruler's Office) | 2026-12-17 |
 | uae-emirates-property-rules | [Request to issue a certified lease contract (Tenancy Contract Services)](https://shjmun.gov.ae/servicedirectory/details/683d3a96ff3e1753c064e78c) | Sharjah City Municipality | 2026-12-17 |
-| uae-emirates-property-rules | [Buying property in the UAE (Sharjah section)](https://u.ae/en/information-and-services/moving-to-the-uae/buying-a-property) | u.ae | 2026-12-17 |
+| uae-emirates-property-rules | [Expatriates buying a property in the UAE (Sharjah section)](https://u.ae/en/information-and-services/moving-to-the-uae/expatriates-buying-a-property-in-the-uae) | u.ae | 2026-12-17 |
 | uae-emirates-property-rules | [Expatriates buying a property in the UAE](https://u.ae/en/information-and-services/moving-to-the-uae/expatriates-buying-a-property-in-the-uae) | u.ae, the UAE Government portal | 2026-12-17 |
 | uae-emirates-property-rules | [Regulations Regarding Mortgage Loans (consolidated), Article 3](https://rulebook.centralbank.ae/node/2850) | Central Bank of the UAE Rulebook | 2026-12-17 |
 | uae-emirates-property-rules | [Golden visa (residence for investors and others)](https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa) | u.ae, the UAE Government portal | 2026-12-17 |

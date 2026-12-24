@@ -13,6 +13,7 @@ Nothing here reads prices, rents or building data: the copy list below is the wh
 intake, and tests/test_scope.py checks the result.
 """
 import argparse
+import concurrent.futures
 import datetime
 import filecmp
 import json
@@ -121,6 +122,79 @@ def read_json(path):
 # --------------------------------------------------------------------------
 # uae-emirates-property-rules: one file with records, sources, emirates, topics
 # --------------------------------------------------------------------------
+# The upstream notes were written for the people who keep that table: how a page was reached,
+# which file was tried. An agent needs only what the note says about the rule, so the working
+# remarks are taken out or put in plain words here. A note that still carries one stops the build.
+_SCAN = re.compile(r"Arabic read from OCR of the scanned PDF served by Fujairah Municipality; article numbers on several "
+                   r"pages were lost in OCR and are inferred from order \([^)]*\), consistent")
+_NOTE_EDITS = [
+    (re.compile(r"\(OCR of (?:the |a )?scanned PDF\)"), "(scanned PDF)"),
+    (re.compile(r"[Nn]ot found in an official source\. Tried: ld\.uaq\.ae.*?\(none\)\."),
+     "No readable official source was found."),
+    (re.compile(r"[Nn]ot found in an official source\. Tried: fujmun\.gov\.ae.*? is 403 to scripts\."),
+     "No readable official source was found: the municipality's laws page lists only rent laws, and its land "
+     "services state no nationality rule."),
+    (re.compile(r"[Nn]ot found in an official source \(tried: [^)]*\)\."),
+     "No readable official source was found on the RAK legislation portal or the Sanad rent pages."),
+    (re.compile(r"^not found in an official source"), "Not found in an official source"),
+    (_SCAN, "The official copy is a scan; on several pages the article number is not legible and is inferred from the "
+            "order of the articles, consistent"),
+    (re.compile(r"The quoted sentence spans several OCR lines; (.+?) is as printed"), r"In the quoted sentence \1 is as printed"),
+    (re.compile(r"Arabic text of (Law 2/2007|Res\. 4/2011) is listed on adrec\.gov\.ae(?: \([^)]*\))? but blocked \(403\)\."),
+     r"The Arabic text of \1 was not compared."),
+    (re.compile(r"Arabic (Law 19/2005) consolidated text on adrec\.gov\.ae is blocked \(403\)\."),
+     r"The Arabic consolidated text of \1 was not compared."),
+    (re.compile(r" were not collected \(would need [^)]*\)\."), " are not listed here."),
+    (re.compile(r", not read: OCR of those pages failed\)"), ", not read)"),
+    (re.compile(r", seen only in search\)"), ")"),
+    (re.compile(r"; WAM page [^)]*\)"), ")"),
+    (re.compile(r" \(2023 gazette issues not fetched\)"), ""),
+    (re.compile(r" Exact quote from About page is cut at a line break in the source\."), ""),
+    (re.compile(r" \(see other_findings\)"), ""),
+    (re.compile(r"\bnot fetched\b"), "not read"),
+    (re.compile(r"min 2,500 per OCR; not verified on the page image"), "min 2,500 as read from a scan: check the page itself"),
+    (re.compile(r"The SRERD site, which may carry a current fee list, blocks scripts\."),
+     "The SRERD site may carry a newer fee list; it was not read."),
+    (re.compile(r", but the gazette search engine was not queried exhaustively"), ", but the search was not exhaustive"),
+    (re.compile(r"Website domain taken from u\.ae links; shjrerd\.gov\.ae answers scripts [^.]*, so its content was not read\."),
+     "The website address is the one u.ae gives; its content was not read."),
+    (re.compile(r"PDF is a scan; years \(([^)]*)\) read from the page image, OCR garbles them\."),
+     r"The official PDF is a scan; the years (\1) were read from the page itself."),
+    (re.compile(r", via a scripted calculator \(not read\)"), ", worked out by a calculator on the page"),
+    (re.compile(r"Read from the PDF text layer, [^.]*\. No quote copied for that reason\."),
+     "Read from the text of the PDF, not from the page image: check the page before quoting it."),
+    (re.compile(r"amount garbled in OCR"), "amount not legible in the scan"),
+    (re.compile(r"UAQ municipality sites did not respond"), "the UAQ municipality's own page was not read"),
+    (re.compile(r"A UAQ e-lease platform exists at (\S+) \(name from a search result\) but could not be opened\."),
+     r"A UAQ e-lease platform is named at \1; its content was not read."),
+    (re.compile(r" \(~480 titles, see [^)]*\.txt\)"), ""),
+    (re.compile(r"Decision texts are OCR of scanned PDFs \(Arabic read directly\)\."),
+     "The decisions are scanned PDFs, read in Arabic."),
+    (re.compile(r"\(WAM article '[^']*', blocked; Al Etihad 29 Nov 2006 pointer\)"), "(Al Etihad, 29 November 2006)"),
+    (re.compile(r" \(propdirect\)"), ""),
+    (re.compile(r"signed by the Crown Prince \([^)]*\)"), "signed by the Crown Prince"),
+    (re.compile(r"The u\.ae-supplied link (\S+) returns 404 \(stale\)\."), r"The page u.ae links for it no longer exists."),
+]
+# Words of our own workshop that have no place in an answer. tests/test_scope.py runs the
+# same check over everything the tools return.
+WORKSHOP = re.compile(r"firecrawl|playwright|puppeteer|selenium|headless|tunnel error|\bcurl\b|\bcaptcha\b|\bWAF\b|\bOCR\b|"
+                      r"returns? 40[34]\b|\(40[34]\b|\b40[34] (?:to|error)|to scripts|blocks? scripts|JS shell|postback|page-reading|web search|search result|"
+                      r"not fetched|other_findings|\bTried:|\w+_\w+\.txt|/U[s]ers/|\bTODO\b|\bFIXME\b", re.I)
+
+
+def reader_note(text, where):
+    """A note as an agent should see it: what it says about the rule, not how a page was read."""
+    for pattern, plain in _NOTE_EDITS:
+        text = pattern.sub(plain, text)
+    left = WORKSHOP.search(text)
+    if left:
+        _LEFT.append("%s: %r in: %s" % (where, left.group(0), text))
+    return text
+
+
+_LEFT = []
+
+
 def build_emirates(src):
     meta = read_json(os.path.join(src, "data", "meta.json"))
     sources = read_json(os.path.join(src, "data", "sources.json"))["sources"]
@@ -130,7 +204,16 @@ def build_emirates(src):
         doc = read_json(os.path.join(src, "data", "records", emirate + ".json"))
         for rec in doc["records"]:
             rec.setdefault("emirate", emirate)
+            where = "%s.%s" % (emirate, rec["topic"])
+            for key, text in rec.items():
+                if isinstance(text, str):
+                    rec[key] = reader_note(text, where + ", " + key)
+            for ref in rec.get("sources", []):
+                if ref.get("where"):
+                    ref["where"] = reader_note(ref["where"], where + ", source " + ref["id"])
             records.append(rec)
+    if _LEFT:
+        sys.exit("working remarks are left in the records: add edits to _NOTE_EDITS\n  " + "\n  ".join(_LEFT))
     used = sorted({s["id"] for r in records for s in r.get("sources", [])})
     missing = [s for s in used if s not in sources]
     if missing:
@@ -140,7 +223,8 @@ def build_emirates(src):
         "topics": meta["topics"],
         "federal_topics": meta["federal_topics"],
         "records": records,
-        "sources": {k: sources[k] for k in used},
+        # 'check' (phrases for upstream's own page check) and 'how_to_open' (form details) stay upstream
+        "sources": {k: {a: b for a, b in sources[k].items() if a not in ("check", "how_to_open")} for k in used},
     }
 
 
@@ -268,12 +352,21 @@ def build(lock, checkouts, out):
     write_sources_md(os.path.join(out, "SOURCES.md"), out, manifest)
 
 
-def write_sources_md(path, out, manifest):
-    """SOURCES.md: the upstream tables, then every official source they cite."""
-    sys.path.insert(0, os.path.join(out, "src"))
+def loader(out):
+    """The server's own loader, reading the tables under `out`."""
     for mod in [m for m in sys.modules if m.startswith("dubai_rules_mcp")]:
         del sys.modules[mod]
-    from dubai_rules_mcp import tables  # the same loader the server uses
+    sys.path.insert(0, os.path.join(out, "src"))
+    try:
+        from dubai_rules_mcp import tables
+        return tables
+    finally:
+        sys.path.pop(0)
+
+
+def write_sources_md(path, out, manifest):
+    """SOURCES.md: the upstream tables, then every official source they cite."""
+    tables = loader(out)
 
     lines = ["# Sources", "",
              "Generated by `tools/sync_upstream.py`. Do not edit by hand.", "",
@@ -300,6 +393,22 @@ def write_sources_md(path, out, manifest):
     lines += ["", "%d sources in %d tables." % (len(rows), len({r["table"] for r in rows})), ""]
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
+
+
+def readme_with_counts(text, out):
+    """The README with the record counts and the example's table version brought to this build."""
+    tables = loader(out)
+    counts = {"dubai-property-glossary": len(tables.GLOSSARY["terms"]),
+              "dubai-golden-visa-line": len(tables.GOLDEN_VISA_HISTORY["timeline"])}
+    for r in tables.RECORDS:
+        counts[r["table"]] = counts.get(r["table"], 0) + 1
+    for name, n in counts.items():
+        text = re.sub(r"(?m)^(\| \[%s\]\(.*\| )\d+( \|)$" % re.escape(name), r"\g<1>%d\2" % n, text)
+    text = re.sub(r"\d+ rule records, \d+ glossary terms and \d+ distinct", "%d rule records, %d glossary terms and %d distinct" % (
+        len(tables.RECORDS), len(tables.GLOSSARY["terms"]), len({s["url"] for s in tables.all_sources() if s["url"]})), text)
+    info = tables.table_info("dubai-property-rules")
+    return re.sub(r'("table": \{"name": "dubai-property-rules", "version": ")[^"]+(", "commit": ")[^"]+',
+                  r"\g<1>%s\g<2>%s" % (info["version"], info["commit"]), text)
 
 
 GENERATED = [PKG + "/_upstream", PKG + "/data", "tests/upstream", "SOURCES.md"]
@@ -338,7 +447,8 @@ def main():
 
     lock = read_json(LOCK) if os.path.exists(LOCK) else {}
     if args.update or not lock:
-        lock = {name: head_of(name) for name in NAMES}
+        with concurrent.futures.ThreadPoolExecutor(len(NAMES)) as pool:
+            lock = dict(zip(NAMES, pool.map(head_of, NAMES)))
     missing = [n for n in NAMES if n not in lock]
     if missing:
         sys.exit("upstream.lock.json has no pin for %s" % missing)
@@ -349,14 +459,20 @@ def main():
         else:
             clones = os.path.join(tmp, "clones")
             os.makedirs(clones)
-            checkouts = {n: fetch(n, lock[n], clones) for n in NAMES}
+            with concurrent.futures.ThreadPoolExecutor(len(NAMES)) as pool:
+                checkouts = dict(zip(NAMES, pool.map(lambda n: fetch(n, lock[n], clones), NAMES)))
+        # built aside first: a failure leaves the repository as it was
+        out = os.path.join(tmp, "out")
+        # the loader module is hand-written: the fresh build needs it to list the sources
+        shutil.copytree(os.path.join(ROOT, PKG), os.path.join(out, PKG),
+                        ignore=shutil.ignore_patterns("_upstream", "data", "__pycache__"))
+        build(lock, checkouts, out)
         if args.check:
-            out = os.path.join(tmp, "out")
-            # the loader module is hand-written: the fresh build needs it to list the sources
-            shutil.copytree(os.path.join(ROOT, PKG), os.path.join(out, PKG),
-                            ignore=shutil.ignore_patterns("_upstream", "data", "__pycache__"))
-            build(lock, checkouts, out)
             bad = compare(ROOT, out)
+            with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+                text = f.read()
+            if readme_with_counts(text, out) != text:
+                bad.append("README.md (record counts)")
             if bad:
                 sys.exit("generated files differ from a fresh build:\n  " + "\n  ".join(bad))
             print("generated files match the pinned upstream commits")
@@ -365,7 +481,13 @@ def main():
             p = os.path.join(ROOT, rel)
             if os.path.isdir(p):
                 shutil.rmtree(p)
-        build(lock, checkouts, ROOT)
+                shutil.copytree(os.path.join(out, rel), p, ignore=shutil.ignore_patterns("__pycache__"))
+            else:
+                shutil.copyfile(os.path.join(out, rel), p)
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            text = readme_with_counts(f.read(), out)
+        with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as f:
+            f.write(text)
     write_json(LOCK, lock)
     for b in read_json(os.path.join(ROOT, PKG, "data", "manifest.json"))["built_from"]:
         print("%-32s %s  %s" % (b["repository"], b["commit"][:7], b["commit_date"]))

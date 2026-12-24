@@ -214,5 +214,5 @@ def monthly_costs(kwh, water_m3, annual_rent=None, on=None, salik=(), include_me
 
 
 def fuel_surcharge_history():
-    """DEWA's fuel surcharge month by month, as read from archived copies of its tariff page."""
+    """DEWA's fuel surcharge for each month on record, as read from archived copies of its tariff page."""
     return data["tables"]["dewa_fuel_surcharge"]
