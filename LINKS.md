@@ -2,7 +2,7 @@
 
 Written by `tools/check_links.py`. Last check: 2026-12-24.
 
-172 official addresses are cited. 109 answered, 0 are gone, 63 could not be confirmed by a script.
+172 official addresses are cited. 107 answered, 0 are gone, 65 could not be confirmed by a script.
 
 ## Not confirmed: open these in a browser
 
@@ -65,6 +65,8 @@ Written by `tools/check_links.py`. Last check: 2026-12-24.
 | <https://www.fujmun.gov.ae/departments.aspx?lang=en> | uae-emirates-property-rules |
 | <https://www.fujmun.gov.ae/page.aspx?id=1948&template=default> | uae-emirates-property-rules |
 | <https://www.makani.ae/> | makani |
+| <https://www.moet.gov.ae/documents/20121/0/DecreeLaw_50_2022_pdf.pdf/d34d9209-b407-6e73-9acb-3b01522e94e6?t=1673496808487> | dubai-rent-cheques |
+| <https://www.moet.gov.ae/en/-/what-are-the-conditions-for-granting-a-golden-visa-to-an-investor-in-real-estate-> | dubai-golden-visa-line |
 | <https://www.rak.ae/wps/portal/rak/legislative-committee/legislation-search> | uae-emirates-property-rules |
 | <https://www.rak.ae/wps/portal/rak/legislative-committee/legislation-search/!ut/p/z1/jZDdDoIwDIWfiHQdy9gu0UTQBNEsouzGLDrJkvGTiD6_QLwF7V3b7_ScFDRcQDfm7SrTu7YxfuhLza8iTThNCM3yTRiSIxYyzrlMFOdwngCGSKlkmAkiJIl3CotivcJUMND_6MlMxeS3Xi8iW_4FliJOwEKGcggZzVpkDNR4w9vKPf30uX0LJSUUgyhAOe7MbRxDebcP8_J9ZyoLyjbQ1acLcYe6FiH7APwnZYA!/dz/d5/L0lHSkovd0RNQU5rQUVnQSEhLzROVkUvYXI!/> | uae-emirates-property-rules |
 | <https://www.salik.ae/en/Toll-Gates/toll-gates> | dubai-home-running-costs |
