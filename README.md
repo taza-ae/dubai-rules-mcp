@@ -213,13 +213,17 @@ source the record gives. For the server as a whole:
 
 Citation metadata is in [CITATION.cff](CITATION.cff).
 
-## Related
+## More open data from Taza
 
-- [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules) and [uae-emirates-property-rules](https://github.com/taza-ae/uae-emirates-property-rules): the rule tables as CSV and JSON
-- [dubai-property-law-timeline](https://github.com/taza-ae/dubai-property-law-timeline): the laws behind them, by date
-- [makani](https://github.com/taza-ae/makani): the address library, for Python and JavaScript
-- [dubai-property-glossary](https://github.com/taza-ae/dubai-property-glossary): the terms, English and Arabic
-- All open data and tools: [taza.ae/open-data](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-rules-mcp&utm_content=readme)
+- [Dubai property rules](https://github.com/taza-ae/dubai-property-rules): purchase fees, mortgage caps, rent
+  increases, Ejari and the Golden Visa as data, each with its official source
+- [Property rules of the seven emirates](https://github.com/taza-ae/uae-emirates-property-rules): ownership, fees,
+  rent rises and notice side by side, each with its source
+- [Dubai property skills](https://github.com/taza-ae/dubai-property-skills): agent skills that work out fees,
+  mortgages and rent rises from cited rules
+- [makani](https://github.com/taza-ae/makani): Dubai Makani numbers to coordinates and back, offline, for
+  JavaScript and Python
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-rules-mcp&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 ## Licence
 
