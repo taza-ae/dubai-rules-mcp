@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dubai-rules-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Model Context Protocol server for Dubai and UAE property rules, fees, running costs and Makani addresses, answered only from cited tables. No prices."
 readme = "README.md"
 requires-python = ">=3.11"

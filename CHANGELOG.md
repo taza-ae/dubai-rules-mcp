@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.2
+
+The rules and the tools are those of 0.1.1. The weekly check against the source repositories acts on changed tables only.
+The release is archived on Zenodo, so that this work can be cited by DOI.
+
 ## 0.1.1
 
 - `rent_cheque_schedule` works: in 0.1.0 it refused every rent, because a number sent as JSON reached the calculator as a float.
