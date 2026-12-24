@@ -5,6 +5,8 @@
 
 # dubai-rules-mcp
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604611.svg)](https://doi.org/10.5281/zenodo.25604611)
+
 An MCP server for **Dubai property rules and fees**: the DLD transfer fee, mortgage caps, rent increases, Ejari, the
 Golden Visa, DEWA bills, Salik and parking, the rules of all seven emirates, and Makani addresses. It is for anyone
 whose AI agent answers questions about buying, renting or running a home in Dubai. Every figure comes with the law or
@@ -220,6 +222,8 @@ Show the `credit` line of the answer, or a link to https://taza.ae, near what yo
 source the record gives. For the server as a whole:
 
 > Source: Taza (https://taza.ae), dubai-rules-mcp
+
+In a paper, please cite the DOI: https://doi.org/10.5281/zenodo.25604611
 
 Citation metadata is in [CITATION.cff](https://github.com/taza-ae/dubai-rules-mcp/blob/main/CITATION.cff).
 

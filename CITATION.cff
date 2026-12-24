@@ -10,6 +10,7 @@ date-released: "2026-12-24"
 license: MIT
 url: "https://taza.ae/"
 repository-code: "https://github.com/taza-ae/dubai-rules-mcp"
+doi: "10.5281/zenodo.25604611"
 abstract: "A Model Context Protocol server that answers questions about Dubai and UAE property rules, fees, running costs and Makani addresses only from published tables in which every figure cites its law or official page. Every answer carries the rule, the source, the date it was checked and a credit line. It holds no prices, rents or building data and says so when asked."
 keywords:
   - Dubai
