@@ -49,6 +49,9 @@ Result = dict[str, Any]
 OnDate = Annotated[Optional[str], Field(
     description="Date as YYYY-MM-DD to use the rules in force that day. Leave out for today.")]
 Emirate = Literal["abu_dhabi", "dubai", "sharjah", "ajman", "umm_al_quwain", "ras_al_khaimah", "fujairah", "uae"]
+Detail = Annotated[Literal["short", "full"], Field(
+    description="'short' keeps the answer small: each rule with its law and first source. 'full' returns whole "
+                "records with every source and note.")]
 Topic = Literal["own.foreigners", "fee.sale_registration", "fee.mortgage_registration", "rent.increase",
                 "rent.change_notice", "rent.eviction_notice", "rent.registration", "body.register", "body.disputes"]
 
@@ -113,11 +116,13 @@ def uae_mortgage_limits(
     first_home: Annotated[bool, Field(description="First home to live in; False for a second home or investment.")] = True,
     off_plan: Annotated[bool, Field(description="Property still under construction.")] = False,
     on: OnDate = None,
+    detail: Detail = "short",
 ) -> Result:
     """The largest home loan the Central Bank of the UAE allows for this buyer and property, the
     smallest down payment, and the other caps on a mortgage (term, age, debt burden, income multiple,
     early settlement fee). Federal rules: they apply in all seven emirates."""
-    return core.uae_mortgage_limits(price, buyer=buyer, first_home=first_home, off_plan=off_plan, on=on)
+    return core.uae_mortgage_limits(price, buyer=buyer, first_home=first_home, off_plan=off_plan, on=on,
+                                    detail=detail)
 
 
 @tool("Golden Visa through property")
@@ -126,12 +131,15 @@ def golden_visa_property(
         gt=0, description="Value in AED of the applicant's qualifying property in Dubai, to check against the threshold.")] = None,
     own_share_value: Annotated[Optional[float], Field(
         gt=0, description="For jointly owned property: the value of the applicant's own share.")] = None,
-    on: OnDate = None,
+    on: Annotated[Optional[str], Field(
+        description="Date as YYYY-MM-DD. The official pages give no start date for today's rule, so for a past date the "
+                    "answer is the history of the rule, not a check against the threshold. Leave out for today.")] = None,
+    detail: Detail = "short",
 ) -> Result:
     """The rule for the 10-year residence permit through owning property in Dubai: the threshold, the
     conditions (several properties, mortgage, joint ownership), the fees, how the rule changed since
     2018, and the points no official source confirms. Official and press sources are kept apart."""
-    return core.golden_visa_property(total_value=total_value, own_share_value=own_share_value, on=on)
+    return core.golden_visa_property(total_value=total_value, own_share_value=own_share_value, on=on, detail=detail)
 
 
 @tool("Property rules of one emirate")
@@ -139,21 +147,24 @@ def emirate_property_rules(
     emirate: Annotated[Emirate, Field(description="The emirate, or 'uae' for the federal rules.")],
     topic: Annotated[Optional[Topic], Field(description="One of the nine questions; leave out for all of them.")] = None,
     include_replaced: Annotated[bool, Field(description="Also return rules no longer in force.")] = False,
+    detail: Annotated[Optional[Literal["short", "full"]], Field(
+        description="Leave out for whole records on one topic and short ones on all topics; 'full' or 'short' to choose.")] = None,
 ) -> Result:
     """Who may own property and where, the fees to register a sale and a mortgage, rent increase and
     notice rules, tenancy registration, and the authorities for registration and rent disputes, for
     one of the seven emirates, each with the law and article. Dubai's rules do not apply elsewhere."""
-    return core.emirate_property_rules(emirate, topic=topic, include_replaced=include_replaced)
+    return core.emirate_property_rules(emirate, topic=topic, include_replaced=include_replaced, detail=detail)
 
 
 @tool("Compare the seven emirates")
 def compare_emirates(
     topic: Annotated[Topic, Field(description="The question to compare.")],
+    detail: Detail = "short",
 ) -> Result:
     """One question answered for all seven emirates side by side, for example the fee to register a
     sale or how far a landlord may raise the rent. A 'gap' status means no readable official source
     was found for that emirate, not that there is no rule."""
-    return core.compare_emirates(topic)
+    return core.compare_emirates(topic, detail=detail)
 
 
 @tool("Rent increase cap in Dubai")
@@ -195,7 +206,7 @@ def dubai_move_in_costs(
 def rent_cheque_schedule(
     rent: Annotated[float, Field(gt=0, description="Rent for the whole term in AED.")],
     start: Annotated[str, Field(description="First day of the tenancy, YYYY-MM-DD.")],
-    cheques_count: Annotated[int, Field(ge=1, le=24, description="Number of cheques.")] = 4,
+    cheques_count: Annotated[int, Field(ge=1, le=12, description="Number of cheques, 1 to 12.")] = 4,
     term_months: Annotated[int, Field(ge=1, le=24, description="Length of the tenancy in months.")] = 12,
     weekend: Annotated[Literal["keep", "next", "previous"], Field(
         description="What to do with a date on the UAE weekend: keep it, or move to the next or previous working day.")] = "keep",
@@ -237,16 +248,18 @@ def dubai_salik_toll(
     ramadan: Annotated[bool, Field(description="Use the Ramadan timings.")] = False,
     holiday_or_event: Annotated[bool, Field(description="A public holiday or major event day.")] = False,
 ) -> Result:
-    """The toll for one crossing of a Salik gate in Dubai at a given time, by the variable pricing bands."""
+    """The toll for one crossing of a Salik gate in Dubai at a given time, by the variable pricing bands
+    in force since 31 January 2025; VAT is added from 1 June 2026."""
     return core.dubai_salik_toll(when, ramadan=ramadan, holiday_or_event=holiday_or_event)
 
 
 @tool("Public parking zone")
 def dubai_parking_zone(
-    code: Annotated[str, Field(description="The code on a parking sign, such as '365C', or zone letters such as 'AP'.")],
+    code: Annotated[str, Field(description="The code on a parking sign, such as '365C', or only its zone letters, such as 'C' or 'AP'.")],
 ) -> Result:
     """Read a Dubai public parking zone code: the community it belongs to, its tariff, charging hours
-    and the fare for each ticket length at peak and other hours."""
+    and the fare for each ticket length at peak and other hours. Zone letters alone give the tariff
+    without the community. Fares are today's, with VAT."""
     return core.dubai_parking_zone(code)
 
 

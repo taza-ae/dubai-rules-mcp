@@ -79,8 +79,6 @@ def _sources(refs, catalogue):
             item["archived_copy"] = s["archive"]
         if s.get("kind") and s["kind"] != "primary":
             item["kind"] = s["kind"]
-        if s.get("how_to_open"):
-            item["how_to_open"] = s["how_to_open"]
         if ref.get("quote_ar"):
             item["quote_ar"] = ref["quote_ar"]
         out.append(item)
@@ -155,6 +153,12 @@ def today():
 def in_force(rec, on):
     start, end = rec.get("effective_from"), rec.get("effective_to")
     return not (start and on < start) and not (end and on > end)
+
+
+def undated_on(rec, on):
+    """True when `on` lies before the day this record was checked and the source gives no start
+    date: the table then does not know whether the rule already applied on that day."""
+    return bool(on and not rec.get("effective_from") and rec.get("checked") and on < rec["checked"])
 
 
 def find(rule_id, on=None):

@@ -6,6 +6,8 @@ the date each was checked), the table it came from, the credit line and the matc
 taza.ae page. A question the tables do not cover gets `found: false` and a plain
 statement of what the server does cover.
 """
+import datetime
+import decimal
 import json
 
 import makani as _makani
@@ -36,13 +38,43 @@ def _clean(rec):
     return {k: v for k, v in rec.items() if k != "ref"}
 
 
-def _frame(table, answer, records=(), page=None, sources=None, date_checked=None, basis=None, notes=()):
+def _short(rec, drop=()):
+    """A record cut down to what an answer must carry: the rule, its law and the first source."""
+    out = {k: rec[k] for k in ("id", "title", "place", "status", "summary", "value", "unit", "law", "article",
+                               "effective_from", "checked") if rec.get(k) not in (None, "") and k not in drop}
+    out["sources"] = [{k: s[k] for k in ("title", "url", "where") if s.get(k)} for s in rec["sources"][:1]]
+    if len(rec["sources"]) > 1:
+        out["more_sources"] = len(rec["sources"]) - 1
+    if rec.get("note"):
+        out["has_note"] = True
+    out["taza_page"] = rec["taza_page"]
+    return out
+
+
+SHORT_NOTE = ("Records are shortened here. For a record's full text, all its sources and its note (marked "
+              "'has_note'), call get_rule with the table name and its id, for example '%s', or repeat this call "
+              "with detail='full'.")
+
+
+def _undated(records, on):
+    """A note naming the rules whose source gives no start date, when the question is about a past day."""
+    ids = [r["id"] for r in records if tables.undated_on(r, on)]
+    if not ids:
+        return None
+    return ("The sources of these rules give no start date, so the tables do not say whether they already "
+            "applied on %s: %s. Say so when you answer about that day." % (on, ", ".join(ids)))
+
+
+def _frame(table, answer, records=(), page=None, sources=None, date_checked=None, basis=None, notes=(),
+           short=False, drop=()):
     """The common shape of every answer."""
     info = tables.table_info(table)
     dates = sorted(r["checked"] for r in records if r.get("checked"))
     out = {"found": True, "answer": answer}
     if records:
-        out["rules"] = [_clean(r) for r in records]
+        out["rules"] = [_short(r, drop) if short else _clean(r) for r in records]
+        if short:
+            notes = list(notes) + [SHORT_NOTE % records[0]["ref"]]
     if sources:
         out["sources"] = sources
     if date_checked:
@@ -151,10 +183,20 @@ def search_rules(query, place=None, limit=6):
         return _bad_input("unknown place %r" % place, places=sorted(_search.PLACES))
     limit = max(1, min(int(limit), 15))
     hits, verdict = _search.search(query, place=place, limit=limit)
+    closest = [_search.present(h) for h in hits[:3]] or None
     if verdict == "prices":
-        closest = [_search.present(h) for h in hits[:3]]
         return _outside("The question asks for prices, rents, yields or a judgement on a deal.",
-                        closest=closest or None, hint=PRICES_ELSEWHERE)
+                        closest=closest, hint=PRICES_ELSEWHERE)
+    if verdict == "service_charge":
+        return _outside("The question asks for the service charge of a building or an area, in dirhams. The tables hold "
+                        "no building data.", closest=closest,
+                        hint="The approved charge of each building is in the Dubai Land Department's Service Charge "
+                             "Index. What a service charge is and which law sets it: glossary_lookup.")
+    if verdict == "tax":
+        return _outside("The question is about a tax the tables do not cover. They hold registration fees, municipal "
+                        "fees and the VAT on some of those fees, not tax law.", closest=closest,
+                        hint="For UAE taxes the official sources are the Ministry of Finance (https://mof.gov.ae) and "
+                             "the Federal Tax Authority (https://tax.gov.ae).")
     if not hits:
         return _outside("No record in the tables matches %r closely enough." % query,
                         hint="Try the name of the fee or rule, or call coverage to see the topics.")
@@ -194,6 +236,7 @@ def get_rule(rule_id, on=None):
     notes = []
     if len(same) > 1:
         notes.append("This rule has %d versions; the first in 'rules' is the one in force today." % len(same))
+    notes.append(_undated(same, on))
     if others:
         answer["same_id_in_other_tables"] = [_brief(r) for r in others]
     return _frame(table, answer, same, notes=notes)
@@ -201,7 +244,6 @@ def get_rule(rule_id, on=None):
 
 def _is_date(text):
     try:
-        import datetime
         datetime.date.fromisoformat(text)
         return len(text) == 10
     except (TypeError, ValueError):
@@ -226,14 +268,18 @@ def dubai_purchase_costs(price, loan=0, off_plan=False, property_kind="apartment
     except (ValueError, KeyError) as e:
         return _bad_input(str(e).strip("'\""), property_kinds=["apartment_or_villa", "land_unified_map", "land_outside_dm"])
     ids = list(dict.fromkeys([l["rule"] for l in res["lines"]] + ["uae.vat_rate"]))
+    recs = tables.by_ids("dubai-property-rules", ids, on)
     answer = {"price": price, "loan": loan, "off_plan": off_plan, "lines": res["lines"], "total_fees": res["total"],
               "share_of_price_pct": round(res["total"] / price * 100, 3)}
     notes = ["The transfer (or Oqood) fee is shown in full. The rule's 'payer' field says who owes it by law; "
              "the sale contract may split it differently.",
              "Not included: agency commission, bank and valuation fees, developer charges. They are set by "
              "contract, not by the rules in this table."]
-    return _frame("dubai-property-rules", answer, tables.by_ids("dubai-property-rules", ids, on),
-                  page=tables.PAGE_BUY_COSTS, notes=notes)
+    if loan > price:
+        notes.insert(0, "The loan is larger than the price. The fees are worked out as asked, but no UAE bank may "
+                        "lend that much on a home: see uae_mortgage_limits. Check the figures with the user.")
+    notes.append(_undated(recs, on))
+    return _frame("dubai-property-rules", answer, recs, page=tables.PAGE_BUY_COSTS, notes=notes)
 
 
 _LOAN_CAPS = ("cbuae.ltv", "cbuae.tenor_max", "cbuae.max_age_at_last_payment", "cbuae.dbr_max",
@@ -241,8 +287,17 @@ _LOAN_CAPS = ("cbuae.ltv", "cbuae.tenor_max", "cbuae.max_age_at_last_payment", "
               "cbuae.down_payment_source", "cbuae.early_settlement_fee_cap", "cbuae.home_loan_fee_caps")
 
 
-def uae_mortgage_limits(price, buyer="expatriate", first_home=True, off_plan=False, on=None):
+DETAIL = ("short", "full")
+
+
+def _bad_detail(detail):
+    return None if detail in DETAIL else _bad_input("detail must be 'short' or 'full'")
+
+
+def uae_mortgage_limits(price, buyer="expatriate", first_home=True, off_plan=False, on=None, detail="short"):
     """The largest home loan the Central Bank's caps allow, and the other caps on a mortgage."""
+    if _bad_detail(detail):
+        return _bad_detail(detail)
     try:
         res = rules.max_loan(price, buyer=buyer, first_home=first_home, off_plan=off_plan, on=_checked_on(on))
     except (ValueError, KeyError) as e:
@@ -254,31 +309,67 @@ def uae_mortgage_limits(price, buyer="expatriate", first_home=True, off_plan=Fal
               "max_loan_to_value": res["ltv"], "max_loan": res["max_loan"],
               "min_down_payment": res["min_down_payment"], "other_caps": other}
     notes = [res["note"], "These are federal caps of the Central Bank of the UAE: they bind banks in all seven "
-                          "emirates. A bank may lend less. Fees on top of the down payment: dubai_purchase_costs."]
+                          "emirates. A bank may lend less. Fees on top of the down payment: dubai_purchase_costs.",
+             _undated(recs, on)]
+    if detail == "short":  # the other caps are already in the answer with their values
+        recs = [r for r in recs if r["id"] == "cbuae.ltv"]
     return _frame("dubai-property-rules", answer, recs, page=tables.PAGE_BUY, notes=notes)
 
 
-def golden_visa_property(total_value=None, own_share_value=None, on=None):
+def _history_short(row):
+    return {"when": row["when"], "source_type": row["source_type"], "change": row["change"],
+            "url": row["urls"][0] if row["urls"] else None}
+
+
+def golden_visa_property(total_value=None, own_share_value=None, on=None, detail="short"):
     """The Golden Visa rule for property owners in Dubai, its fees, its history and its open points."""
+    if _bad_detail(detail):
+        return _bad_detail(detail)
+    try:
+        _checked_on(on)
+    except ValueError as e:
+        return _bad_input(str(e))
     recs = tables.by_ids("dubai-property-rules", ("golden_visa.property_threshold", "golden_visa.validity",
                                                   "golden_visa.fees"), on)
     recs += tables.find("uae-emirates-property-rules:uae.golden_visa_property")[:1]
-    answer = {"threshold_aed": recs[0]["value"], "validity_years": recs[1]["value"], "fees_aed": recs[2]["value"]}
-    if total_value is not None:
-        try:
-            answer["check"] = rules.golden_visa_eligible(total_value, own_share_value, on=_checked_on(on))
-        except (ValueError, KeyError) as e:
-            return _bad_input(str(e).strip("'\""))
-        answer["check"]["means"] = ("The value counted reaches the threshold. The other conditions in the rule "
-                                    "still apply." if answer["check"]["eligible"]
-                                    else "The value counted is below the threshold.")
     h = tables.GOLDEN_VISA_HISTORY
-    answer["history"] = h["timeline"]
-    answer["not_confirmed_by_an_official_source"] = h["not_confirmed"]
-    notes = ["History rows marked 'press' rest on newspapers or law firms, not on an official text; "
-             "they are kept apart from the official ones on purpose.",
-             "Official pages disagree on some points (see the notes of each rule). Where they do, ask the "
-             "Dubai Land Department or GDRFA Dubai which applies to the case."]
+    notes = []
+    past = tables.undated_on(recs[0], on)
+    if past:
+        # the pages state today's rule without a start date: on an earlier day it may not have applied,
+        # and did not before the changes listed in the history
+        answer = {"on": on, "rule_on_that_date": "not held",
+                  "why": "The tables hold the rule as read on %s. Its official pages give no start date, so it cannot "
+                         "be applied to %s." % (recs[0]["checked"], on),
+                  "use_instead": "The history below: find the last official row dated on or before that day, and say "
+                                 "what kind of source it rests on.",
+                  "rule_as_checked": {"checked": recs[0]["checked"], "threshold_aed": recs[0]["value"],
+                                      "validity_years": recs[1]["value"], "fees_aed": recs[2]["value"]}}
+        if total_value is not None or own_share_value is not None:
+            answer["check"] = {"eligible": None, "means": "Not worked out: the threshold in force on %s is not held." % on}
+    else:
+        answer = {"threshold_aed": recs[0]["value"], "validity_years": recs[1]["value"], "fees_aed": recs[2]["value"]}
+        counted = total_value if total_value is not None else own_share_value
+        if counted is not None:
+            try:
+                answer["check"] = rules.golden_visa_eligible(counted, own_share_value, on=on)
+            except (ValueError, KeyError) as e:
+                return _bad_input(str(e).strip("'\""))
+            answer["check"]["means"] = ("The value counted reaches the threshold. The other conditions in the rule "
+                                        "still apply." if answer["check"]["eligible"]
+                                        else "The value counted is below the threshold.")
+    full = detail == "full"
+    answer["history"] = h["timeline"] if full else [_history_short(r) for r in h["timeline"]]
+    answer["not_confirmed_by_an_official_source"] = (
+        h["not_confirmed"] if full else [p["point"] for p in h["not_confirmed"]])
+    notes += ["History rows marked 'press' rest on newspapers or law firms, not on an official text; "
+              "they are kept apart from the official ones on purpose.",
+              "Official pages disagree on some points (see the notes of each rule). Where they do, ask the "
+              "Dubai Land Department or GDRFA Dubai which applies to the case."]
+    if not full:
+        recs = recs[:3]
+        notes.append("Shortened: detail='full' adds the federal record, every link of the history and the detail "
+                     "of the unconfirmed points.")
     return _frame("dubai-property-rules", answer, recs, page=tables.PAGE_GOLDEN_VISA, notes=notes)
 
 
@@ -301,8 +392,14 @@ def _topic_ids():
     return [t["id"] for t in tables.EMIRATES["topics"]]
 
 
-def emirate_property_rules(emirate, topic=None, include_replaced=False):
-    """The property rules of one emirate (or the federal ones), by topic."""
+def emirate_property_rules(emirate, topic=None, include_replaced=False, detail=None):
+    """The property rules of one emirate (or the federal ones), by topic.
+
+    Full records for one topic, short ones for a whole emirate, unless `detail` says otherwise.
+    """
+    detail = detail or ("full" if topic else "short")
+    if _bad_detail(detail):
+        return _bad_detail(detail)
     place = _emirate(emirate)
     if not place:
         return _bad_input("unknown emirate %r" % emirate,
@@ -317,17 +414,22 @@ def emirate_property_rules(emirate, topic=None, include_replaced=False):
     answer = {"emirate": place, "topic": topic, "records": len(recs),
               "summaries": [{"id": r["id"], "topic": r["topic"], "status": r["status"], "summary": r["summary"]}
                             for r in recs]}
+    short = detail == "short"
     notes = []
     if gaps:
         notes.append("Status 'gap' means no readable official source was found for that point: %s. "
                      "Say so instead of guessing." % ", ".join(gaps))
     if place != "dubai":
         notes.append("Dubai's rules do not carry over to other emirates. Each emirate sets its own.")
-    return _frame("uae-emirates-property-rules", answer, recs, notes=notes)
+    # in the short form the summary is already above
+    return _frame("uae-emirates-property-rules", answer, recs, notes=notes, short=short,
+                  drop=("summary", "place", "value", "unit") if short else ())
 
 
-def compare_emirates(topic):
+def compare_emirates(topic, detail="short"):
     """One topic across the seven emirates."""
+    if _bad_detail(detail):
+        return _bad_detail(detail)
     if topic not in _topic_ids():
         return _bad_input("unknown topic %r" % topic, topics=[{"id": t["id"], "question": t["question_en"]}
                                                                for t in tables.EMIRATES["topics"]])
@@ -340,7 +442,9 @@ def compare_emirates(topic):
               "by_emirate": [{"emirate": r["place"], "status": r["status"], "summary": r["summary"],
                               "law": r.get("law"), "effective_from": r.get("effective_from")} for r in recs]}
     notes = ["Status 'gap' means no readable official source was found; it does not mean there is no rule."]
-    return _frame("uae-emirates-property-rules", answer, recs, notes=notes)
+    short = detail == "short"
+    return _frame("uae-emirates-property-rules", answer, recs, notes=notes, short=short,
+                  drop=("summary", "place", "status", "value", "unit", "law", "effective_from", "title") if short else ())
 
 
 # --------------------------------------------------------------------------
@@ -358,7 +462,8 @@ def dubai_rent_increase_cap(current_rent, index_average, on=None):
               "max_new_rent": res["max_new_rent"]}
     notes = ["index_average is the average rent of similar units from the official DLD Rental Index calculator. "
              "This server does not hold or estimate it: the user reads it there and passes it in.",
-             "The notice needed before changing the rent is in the rule rent.change_notice, included below."]
+             "The notice needed before changing the rent is in the rule rent.change_notice, included below.",
+             _undated(recs, on)]
     return _frame("dubai-property-rules", answer, recs, page=tables.PAGE_RENT, notes=notes)
 
 
@@ -383,15 +488,31 @@ def dubai_move_in_costs(annual_rent, home="flat", furnished=False, cheques_count
              if custom else None,
              "Not included: district cooling, gas and internet deposits and a building's move-in permit, "
              "which the providers quote case by case (records cooling.account, gas.account, internet.setup, "
-             "building.move_in_permit)."]
+             "building.move_in_permit).", _undated(recs, on)]
     return _frame("dubai-move-in-costs", answer, recs, page=tables.PAGE_HOME, notes=notes)
+
+
+def _dirhams(amount):
+    """An amount as the exact text the cheque calculator asks for.
+
+    JSON has one number type, so 100000 may arrive as 100000.0; the calculator refuses floats
+    because 0.1 + 0.2 is not 0.3. The shortest text of the number is what the user typed.
+    """
+    if amount is None or isinstance(amount, (bool, str)):
+        return amount
+    try:
+        text = format(decimal.Decimal(str(amount)), "f")
+    except decimal.InvalidOperation:
+        raise ValueError("not an amount: %r" % amount)
+    whole, _, fils = text.partition(".")
+    return whole + ("." + fils if fils.strip("0") else "")
 
 
 def rent_cheque_schedule(rent, start, cheques_count=4, term_months=12, weekend="keep", deposit=None):
     """Dates and amounts of the rent cheques of a tenancy, with the amounts in words."""
     try:
-        res = cheques.schedule(rent, start, cheques=cheques_count, term_months=term_months, weekend=weekend,
-                               deposit=deposit)
+        res = cheques.schedule(_dirhams(rent), start, cheques=cheques_count, term_months=term_months,
+                               weekend=weekend, deposit=_dirhams(deposit))
     except (ValueError, TypeError) as e:
         return _bad_input(str(e), weekend_options=["keep", "next", "previous"])
     notes = ["Dubai's tenancy law leaves rent dates to the contract and sets no number of cheques (Law No. 26 "
@@ -405,7 +526,7 @@ def rent_cheque_schedule(rent, start, cheques_count=4, term_months=12, weekend="
 def aed_amount_in_words(amount):
     """A dirham amount in English and Arabic words, as written on a cheque."""
     try:
-        fils = cheques.to_fils(amount)
+        fils = cheques.to_fils(_dirhams(amount))
         answer = {"amount": cheques.format_aed(fils), "fils": fils,
                   "english": cheques.words_en(fils), "arabic": cheques.words_ar(fils)}
     except (ValueError, TypeError) as e:
@@ -444,8 +565,21 @@ def dubai_monthly_running_costs(kwh, water_m3, annual_rent=None, on=None, includ
     notes = ["District cooling is not included: its price is set per building by the provider.",
              "The fuel surcharge is set month by month; 'on' picks the month. Without the yearly rent the "
              "housing fee (rule dm.housing_fee) is left out."]
-    return _frame("dubai-home-running-costs", answer, tables.by_ids("dubai-home-running-costs", ids, on),
-                  page=tables.PAGE_BUY_COSTS, notes=notes)
+    if include_meter_charges:
+        notes.append("Monthly meter service charges are included; DEWA's own tariff calculator leaves them out. "
+                     "Pass include_meter_charges=false to match it.")
+    recs = tables.by_ids("dubai-home-running-costs", ids, on)
+    notes.append(_undated(recs, on))
+    return _frame("dubai-home-running-costs", answer, recs, page=tables.PAGE_BUY_COSTS, notes=notes)
+
+
+# The toll table holds the prices by time of day. They began on this day; before it there was one flat toll.
+SALIK_BANDS_FROM = "2025-01-31"
+_SALIK_START = {
+    "title": "Salik announces implementation of variable toll pricing effective January 31, 2025",
+    "publisher": "Salik Company PJSC",
+    "url": "https://www.salik.ae/en/news/salik-announces-implementation-of-variable-toll-pricing-effective-january-31-2025",
+    "where": "the first day of the prices by time of day"}
 
 
 def dubai_salik_toll(when, ramadan=False, holiday_or_event=False):
@@ -454,25 +588,58 @@ def dubai_salik_toll(when, ramadan=False, holiday_or_event=False):
         res = running.salik_toll(when, ramadan=ramadan, holiday_or_event=holiday_or_event)
     except (ValueError, KeyError, TypeError, IndexError) as e:
         return _bad_input("'when' must be local time as YYYY-MM-DDTHH:MM (%s)" % str(e).strip("'\""))
+    if when[:10] < SALIK_BANDS_FROM:
+        out = _outside("The toll by time of day began on %s, and the tables hold no earlier toll." % SALIK_BANDS_FROM,
+                       hint="The history of the toll since 2007 is in https://github.com/taza-ae/dubai-salik-parkin.")
+        out["sources"] = [_SALIK_START]
+        return out
     recs = tables.by_ids("dubai-home-running-costs", ("salik.toll", "salik.vat", "salik.paired_gates"), when[:10])
     notes = ["Ramadan timings and public-holiday days are not worked out from the date: pass ramadan or "
              "holiday_or_event when they apply."]
     return _frame("dubai-home-running-costs", res, recs, page=tables.PAGE_BUY_COSTS, notes=notes)
 
 
+PARKING_VAT_FROM = "2026-06-01"
+_PARKING_VAT = {
+    "title": "Condensed consolidated interim financial statements for the period ended 30 June 2026",
+    "publisher": "Parkin Company PJSC",
+    "url": "https://cms.parkin.ae/sites/default/files/2026-08/Parkin%20Q2%202026%20DFM%20+%20FS%20[13%20Aug%202026]%20ENG.pdf"
+           .replace("[", "%5B").replace("]", "%5D"),
+    "where": "Note 32: VAT of 5% on public parking, on top of the tariff, from 1 June 2026"}
+
+
 def dubai_parking_zone(code):
-    """Read a Dubai public parking zone code such as 365C: its tariff and fares."""
-    try:
-        res = running.parking_code(str(code).strip())
-    except (ValueError, TypeError) as e:
-        return _bad_input(str(e))
-    if not res["fares"]:
-        return _outside("The tariff table has no fares for zone letters %r." % res["letters"],
-                        hint="Zone letters in the table: %s." % ", ".join(
-                            sorted({t["zone_letters"] for t in running.data["tables"]["parking_tariffs"]})))
+    """Read a Dubai public parking zone code such as 365C, or a zone letter such as AP: its tariff and fares."""
+    text = "".join(str(code).split()).upper()
+    tariffs = running.data["tables"]["parking_tariffs"]
+    known = sorted({t["zone_letters"] for t in tariffs})
+    if text in known:
+        rows = [t for t in tariffs if t["zone_letters"] == text]
+        kinds = list(dict.fromkeys((t["description"], t["charging_hours"], t["days"]) for t in rows))
+        res = {"letters": text, "premium": text.endswith("P") and len(text) == 2,
+               "tariffs": [{"tariff": d, "charging_hours": h, "days": days,
+                            "fares": [{"hours": float(t["duration_hours"]), "non_peak": _num(t["non_peak_aed"]),
+                                       "peak": _num(t["peak_aed"])}
+                                      for t in rows if (t["description"], t["charging_hours"], t["days"]) == (d, h, days)]}
+                           for d, h, days in kinds]}
+    else:
+        try:
+            res = running.parking_code(text)
+        except (ValueError, TypeError):
+            return _bad_input("%r is neither a zone code (three digits and one or two letters, like 365C) nor a zone "
+                              "letter" % code, zone_letters=known)
+        if not res["fares"]:
+            return _outside("The tariff table has no fares for zone letters %r." % res["letters"],
+                            hint="Zone letters in the table: %s." % ", ".join(known))
     recs = tables.by_ids("dubai-home-running-costs", ("parkin.zone_code", "parkin.zone_tariffs",
                                                       "parkin.charging_hours", "parkin.premium_peak_hour"))
-    return _frame("dubai-home-running-costs", res, recs, page=tables.PAGE_BUY_COSTS)
+    notes = ["Fares are in AED as Parkin shows them now, with 5% VAT inside. Parkin has charged VAT on public parking "
+             "since 1 June 2026, on top of an unchanged tariff: for a day from 4 April 2025 to 31 May 2026, divide the fare by 1.05."]
+    return _frame("dubai-home-running-costs", res, recs, sources=[_PARKING_VAT], page=tables.PAGE_BUY_COSTS, notes=notes)
+
+
+def _num(text):
+    return float(text) if text not in (None, "") else None
 
 
 # --------------------------------------------------------------------------

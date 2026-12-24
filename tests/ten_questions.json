@@ -44,7 +44,7 @@
    "expect": {"answer.before_keys.total": 32295.25, "answer.before_keys.returned": 6250.0, "answer.before_keys.spent": 4795.25}
   },
   {
-   "question": "What is the electricity and water bill for 2,500 kWh and 30 cubic metres in a month?",
+   "question": "What is the electricity and water bill for 2,500 kWh and 30 cubic metres in a month, without the meter charges?",
    "tool": "dubai_monthly_running_costs",
    "arguments": {"kwh": 2500, "water_m3": 30, "on": "2026-12-13", "include_meter_charges": false},
    "expect": {"answer.electricity.total": 787.5, "answer.water.total": 280.67}

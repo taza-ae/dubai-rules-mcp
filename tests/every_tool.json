@@ -1,0 +1,27 @@
+{
+ "about": "One working call for every tool, sent over stdio the way a client sends it. 'expect' maps a dotted path in the result to the value it must have.",
+ "calls": [
+  {"tool": "coverage", "arguments": {}, "expect": {"answer.tables.#": 8}},
+  {"tool": "search_rules", "arguments": {"query": "how much is the DLD fee"}, "expect": {"answer.results.0.id": "dubai-property-rules:dld.transfer_fee"}},
+  {"tool": "get_rule", "arguments": {"rule_id": "dld.transfer_fee"}, "expect": {"rules.0.value": 0.04}},
+  {"tool": "dubai_purchase_costs", "arguments": {"price": 2000000, "loan": 1500000, "on": "2026-12-13"}, "expect": {"answer.total_fees": 88740.0}},
+  {"tool": "uae_mortgage_limits", "arguments": {"price": 3000000}, "expect": {"answer.max_loan": 2400000.0}},
+  {"tool": "golden_visa_property", "arguments": {"total_value": 2000000}, "expect": {"answer.check.eligible": true}},
+  {"tool": "emirate_property_rules", "arguments": {"emirate": "sharjah"}, "expect": {"answer.emirate": "sharjah"}},
+  {"tool": "compare_emirates", "arguments": {"topic": "rent.increase"}, "expect": {"answer.by_emirate.#": 7}},
+  {"tool": "dubai_rent_increase_cap", "arguments": {"current_rent": 80000, "index_average": 100000}, "expect": {"answer.max_new_rent": 84000.0}},
+  {"tool": "dubai_move_in_costs", "arguments": {"annual_rent": 85000, "on": "2026-12-17"}, "expect": {"answer.before_keys.total": 32295.25}},
+  {"tool": "rent_cheque_schedule", "arguments": {"rent": 100000, "start": "2027-01-01"}, "expect": {"answer.rows.#": 4, "answer.rows.0.amount_fils": 2500000, "answer.rows.3.amount_fils": 2500000, "answer.rows.1.date": "2027-04-01"}},
+  {"tool": "rent_cheque_schedule", "arguments": {"rent": 100000.5, "start": "2027-01-01", "cheques_count": 1, "deposit": 5000}, "expect": {"answer.rows.0.amount_fils": 10000050, "answer.deposit.amount_fils": 500000}},
+  {"tool": "rent_cheque_schedule", "arguments": {"rent": "100000", "start": "2027-01-01", "cheques_count": 12}, "expect": {"answer.rows.#": 12, "answer.rent_fils": 10000000}},
+  {"tool": "aed_amount_in_words", "arguments": {"amount": "12,500.50"}, "expect": {"answer.fils": 1250050}},
+  {"tool": "dubai_monthly_running_costs", "arguments": {"kwh": 2500, "water_m3": 30, "on": "2026-12-13", "include_meter_charges": false}, "expect": {"answer.electricity.total": 787.5}},
+  {"tool": "dubai_salik_toll", "arguments": {"when": "2026-12-14T08:15"}, "expect": {"answer.total": 6.3}},
+  {"tool": "dubai_parking_zone", "arguments": {"code": "365C"}, "expect": {"answer.community_no": 365}},
+  {"tool": "dubai_parking_zone", "arguments": {"code": "AP"}, "expect": {"answer.letters": "AP", "answer.premium": true}},
+  {"tool": "glossary_lookup", "arguments": {"term": "musataha"}, "expect": {"answer.terms.0.id": "musataha"}},
+  {"tool": "makani_to_coordinates", "arguments": {"makani_number": "30032 95320"}, "expect": {"answer.latitude": 25.2646384}},
+  {"tool": "coordinates_to_makani", "arguments": {"latitude": 25.2646384, "longitude": 55.3121655}, "expect": {"answer.makani": "30032 95320"}},
+  {"tool": "uae_address", "arguments": {"emirate": "Dubai", "area": "Deira"}, "expect": {"answer.emirate.code": "AE-DU"}}
+ ]
+}

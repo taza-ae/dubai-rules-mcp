@@ -1,0 +1,4 @@
+{
+ "about": "Addresses that answered 404 when tools/check_links.py asked. The tables must not cite them again.",
+ "dead": ["https://u.ae/en/information-and-services/moving-to-the-uae/buying-a-property"]
+}

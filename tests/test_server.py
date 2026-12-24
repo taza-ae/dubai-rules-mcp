@@ -2,6 +2,8 @@
 import asyncio
 import json
 import os
+import re
+import sys
 import unittest
 
 from mcp import Client
@@ -101,6 +103,37 @@ class Protocol(unittest.TestCase):
         self.assertEqual([t.uri_template for t in templates.resource_templates], ["dubai-rules://rule/{rule_id}"])
         self.assertEqual(json.loads(cov.contents[0].text), core.coverage())
         self.assertEqual(json.loads(one.contents[0].text)["rules"][0]["value"], 0.04)
+
+
+class ReadyToPublish(unittest.TestCase):
+    """What PyPI and the registry show has to stand on its own, away from the repository."""
+
+    ROOT = os.path.dirname(HERE)
+
+    def read(self, name):
+        with open(os.path.join(self.ROOT, name), encoding="utf-8") as f:
+            return f.read()
+
+    def test_one_version_everywhere(self):
+        sys.path.insert(0, os.path.join(self.ROOT, "tools"))
+        import bump
+        found = {v for vs in bump.versions().values() for v in vs}
+        self.assertEqual(found, {__version__}, bump.versions())
+        self.assertIn("## %s\n" % __version__, self.read("CHANGELOG.md"))
+
+    def test_readme_has_no_relative_address(self):
+        text = self.read("README.md")
+        relative = re.findall(r"\]\((?!https?://|mailto:)[^)]*\)", text) + re.findall(
+            r"(?:src|srcset|href)=\"(?!https?://)[^\"]*\"", text)
+        self.assertEqual(relative, [], "PyPI shows this page: a relative link or picture is dead there")
+
+    def test_readme_names_files_that_exist(self):
+        for path in re.findall(r"dubai-rules-mcp/(?:blob/)?main/([^)\"\s]+)", self.read("README.md")):
+            self.assertTrue(os.path.exists(os.path.join(self.ROOT, path)), path)
+
+    def test_readme_lists_every_tool(self):
+        listed = re.findall(r"(?m)^\| `([a-z_]+)` \|", self.read("README.md"))
+        self.assertEqual([t for t in listed if t in TOOLS], TOOLS)
 
 
 if __name__ == "__main__":

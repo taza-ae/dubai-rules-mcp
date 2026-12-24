@@ -1,11 +1,21 @@
 """What the server must not hold, and how it answers when asked for it."""
+import json
 import os
 import re
+import sys
 import unittest
 
 from dubai_rules_mcp import core, search, tables
 
 PKG = os.path.dirname(os.path.abspath(tables.__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
+from sync_upstream import WORKSHOP  # noqa: E402  the one list of words that belong to our workshop
+
+
+def load(name):
+    with open(os.path.join(HERE, name), encoding="utf-8") as f:
+        return json.load(f)
 
 PRICE_QUESTIONS = [
     "What is the average price per square foot in Dubai Marina?",
@@ -77,6 +87,60 @@ class Scope(unittest.TestCase):
                     core.compare_emirates("prices"), core.dubai_salik_toll("yesterday")):
             self.assertIs(res["found"], False)
             self.assertTrue(res["reason"])
+
+
+class Search(unittest.TestCase):
+    Q = load("search_questions.json")
+
+    def test_the_right_rule_comes_first(self):
+        for q in self.Q["answered"]:
+            with self.subTest(q["query"]):
+                res = core.search_rules(q["query"])
+                self.assertIs(res["found"], True, res.get("reason"))
+                self.assertEqual(res["answer"]["results"][0]["id"], q["first"])
+
+    def test_what_the_tables_do_not_hold_is_refused_for_the_right_reason(self):
+        for q in self.Q["refused"]:
+            with self.subTest(q["query"]):
+                res = core.search_rules(q["query"])
+                self.assertIs(res["found"], False)
+                self.assertIn(q["refused"], res["reason"])
+
+    def test_refusals_offer_the_closest_record(self):
+        self.assertEqual(core.search_rules("property tax in Dubai")["closest"][0]["id"], "dubai-property-rules:dld.transfer_fee")
+        self.assertEqual(core.search_rules("service charge per sq ft in Princess Tower")["closest"][0]["id"],
+                         "dubai-property-glossary:service-charge")
+
+
+class NoWorkshopWords(unittest.TestCase):
+    """How a page was fetched is our business, not the reader's: no tool names, no HTTP codes, no file names."""
+
+    def clean(self, what, text):
+        text = re.sub(r"https?://[^\s\"']+", "", text)  # an address may hold any digits
+        found = WORKSHOP.search(text)
+        self.assertIsNone(found, "%s: %r in ...%s..." % (
+            what, found and found.group(0), found and text[max(0, found.start() - 80):found.end() + 80]))
+
+    def test_every_record(self):
+        for r in tables.RECORDS:
+            self.clean(r["ref"], json.dumps(core.get_rule(r["ref"]), ensure_ascii=False))
+
+    def test_every_tool(self):
+        for c in load("every_tool.json")["calls"]:
+            self.clean(c["tool"], json.dumps(getattr(core, c["tool"])(**c["arguments"]), ensure_ascii=False))
+        self.clean("golden visa, full", json.dumps(core.golden_visa_property(detail="full"), ensure_ascii=False))
+
+    def test_the_list_catches_what_version_0_1_0_let_through(self):
+        for text in ("connection failed; firecrawl once: tunnel error", "WAM page is a JS shell and firecrawl failed",
+                     "local legislation (403 to scripts)", "see rak_legportal_title_list.txt"):
+            self.assertRegex(text, WORKSHOP)
+
+
+class Links(unittest.TestCase):
+    def test_no_address_known_to_be_dead(self):
+        dead = load("dead_links.json")["dead"]
+        cited = {s["url"] for s in tables.all_sources()}
+        self.assertEqual(sorted(cited & set(dead)), [])
 
 
 class NothingButRulesInThePackage(unittest.TestCase):

@@ -131,6 +131,10 @@ class PropertyRules(unittest.TestCase):
             ids = {r["id"] for r in res["rules"]}
             self.assertTrue({l["rule"] for l in res["answer"]["lines"]} <= ids, "every line must have its rule")
 
+    def test_a_loan_above_the_price_is_pointed_out(self):
+        self.assertIn("larger than the price", core.dubai_purchase_costs(1000000, loan=2000000)["notes"][0])
+        self.assertNotIn("larger than the price", core.dubai_purchase_costs(1000000, loan=800000)["notes"][0])
+
     def test_mortgage_limits(self):
         cases = self.cases("max_loan")
         self.assertGreaterEqual(len(cases), 5)
@@ -160,7 +164,9 @@ class PropertyRules(unittest.TestCase):
     def test_golden_visa(self):
         threshold = next(r["value"] for r in RULES["rules"] if r["id"] == "golden_visa.property_threshold")
         fees = next(r["value"] for r in RULES["rules"] if r["id"] == "golden_visa.fees")
-        res = core.golden_visa_property()
+        res = core.golden_visa_property(detail="full")
+        short = core.golden_visa_property()
+        self.assertEqual([r["change"] for r in short["answer"]["history"]], [r["change"] for r in HISTORY["timeline"]])
         self.assertEqual(res["answer"]["threshold_aed"], threshold)
         self.assertEqual(res["answer"]["fees_aed"], fees)
         self.assertEqual(res["answer"]["history"], HISTORY["timeline"])
@@ -175,6 +181,61 @@ class PropertyRules(unittest.TestCase):
         self.assertEqual(kinds, {"official", "press"})
 
 
+class PastDates(unittest.TestCase):
+    """A rule whose source gives no start date must not be applied to an earlier day in silence."""
+
+    def test_golden_visa_in_2020_is_not_judged_by_todays_threshold(self):
+        # in 2020 the property route asked for AED 5 million and gave 5 years (history, 24 Nov 2018)
+        for value in (1000000, 2000000, 9000000):
+            res = core.golden_visa_property(value, on="2020-01-01")
+            self.assertIsNone(res["answer"]["check"]["eligible"])
+            self.assertNotIn("threshold_aed", res["answer"])
+            self.assertEqual(res["answer"]["rule_on_that_date"], "not held")
+            self.assertTrue(any("AED 5M" in r["change"] for r in res["answer"]["history"]))
+        checked = next(r["checked"] for r in RULES["rules"] if r["id"] == "golden_visa.property_threshold")
+        self.assertIs(core.golden_visa_property(2000000, on=checked)["answer"]["check"]["eligible"], True)
+        self.assertIs(core.golden_visa_property(2000000, on="last year")["found"], False)
+
+    def test_undated_rules_are_named_when_the_question_is_about_the_past(self):
+        for res in (core.dubai_purchase_costs(1000000, on="2015-06-01"), core.get_rule("golden_visa.validity", on="2019-01-01"),
+                    core.dubai_move_in_costs(85000, on="2026-03-01")):
+            self.assertTrue(any("give no start date" in n for n in res["notes"]), res["notes"])
+        self.assertFalse(any("give no start date" in n for n in core.dubai_purchase_costs(1000000).get("notes", [])))
+
+    def test_no_time_of_day_toll_before_it_began(self):
+        self.assertIs(core.dubai_salik_toll("2025-01-30T08:00")["found"], False)
+        self.assertIs(core.dubai_salik_toll("2025-01-31T08:00")["found"], True)
+        self.assertEqual(core.dubai_salik_toll("2026-05-31T18:00")["answer"]["vat"], 0)
+        self.assertGreater(core.dubai_salik_toll("2026-06-01T18:00")["answer"]["vat"], 0)
+
+
+class Size(unittest.TestCase):
+    """An agent pays for every byte it reads: the default answers stay small, the full ones are on request."""
+
+    @staticmethod
+    def size(res):
+        return len(json.dumps(res, ensure_ascii=False).encode("utf-8"))
+
+    def test_default_answers_are_short(self):
+        for topic in EMIRATES["topics"]:
+            res = core.compare_emirates(topic["id"])
+            self.assertLess(self.size(res), 8000, topic["id"])
+            for r in res["rules"]:
+                whole = core.get_rule("uae-emirates-property-rules:" + r["id"])["rules"][0]
+                self.assertEqual([s["url"] for s in r["sources"]], [s["url"] for s in whole["sources"][:1]],
+                                 "short, but never without its source")
+        for e in EMIRATES["emirates"]:
+            self.assertLess(self.size(core.emirate_property_rules(e["id"])), 11000, e["id"])
+        self.assertLess(self.size(core.golden_visa_property(2000000)), 15000)
+        self.assertLess(self.size(core.uae_mortgage_limits(2000000)), 6000)
+
+    def test_the_full_record_is_one_call_away(self):
+        for r in core.compare_emirates("own.foreigners")["rules"]:
+            whole = core.get_rule("uae-emirates-property-rules:" + r["id"])["rules"][0]
+            self.assertEqual(whole["sources"][0]["url"], r["sources"][0]["url"])
+            self.assertEqual("note" in whole, r.get("has_note", False))
+
+
 class SevenEmirates(unittest.TestCase):
     def test_every_record_is_served_unchanged(self):
         by_place = {}
@@ -182,7 +243,7 @@ class SevenEmirates(unittest.TestCase):
             by_place.setdefault(rec["emirate"], []).append(rec)
         self.assertEqual(len(by_place), 8)  # seven emirates and the federal level
         for place, recs in by_place.items():
-            res = core.emirate_property_rules(place, include_replaced=True)
+            res = core.emirate_property_rules(place, include_replaced=True, detail="full")
             got = {r["id"]: r for r in res["rules"]}
             self.assertEqual(set(got), {r["id"] for r in recs})
             for rec in recs:
@@ -295,6 +356,13 @@ class RunningCosts(unittest.TestCase):
         self.assertEqual(len(got), len(fares))
         self.assertEqual(got[0]["non_peak"], float(fares[0]["non_peak_aed"]))
         self.assertIs(core.dubai_parking_zone("not a code")["found"], False)
+        for letters in {t["zone_letters"] for t in RUNNING["tables"]["parking_tariffs"]}:
+            res = core.dubai_parking_zone(letters.lower())
+            rows = [t for t in RUNNING["tables"]["parking_tariffs"] if t["zone_letters"] == letters]
+            self.assertEqual(sum(len(t["fares"]) for t in res["answer"]["tariffs"]), len(rows), letters)
+        self.assertIn("C", core.dubai_parking_zone("ZZ")["zone_letters"])
+        # VAT came on top of an unchanged tariff on 1 June 2026: the answer must say the fares hold it
+        self.assertTrue(any("1 June 2026" in n for n in core.dubai_parking_zone("365C")["notes"]))
 
     def test_rules_cited_are_the_table_records(self):
         res = core.dubai_monthly_running_costs(2500, 30, annual_rent=90000, on="2026-12-13")
@@ -321,6 +389,14 @@ class Cheques(unittest.TestCase):
             self.assertEqual(sum(r["amount_fils"] for r in res["answer"]["rows"]), c["result"]["rent_fils"])
             used += 1
         self.assertGreaterEqual(used, 15)
+
+    def test_a_number_from_json_is_read_like_its_text(self):
+        want = core.rent_cheque_schedule("100000", "2027-01-01")["answer"]
+        for rent in (100000, 100000.0):
+            self.assertEqual(core.rent_cheque_schedule(rent, "2027-01-01")["answer"], want)
+        self.assertEqual(core.rent_cheque_schedule(99999.95, "2027-01-01", cheques_count=1)["answer"]["rent_fils"], 9999995)
+        self.assertEqual(core.rent_cheque_schedule(100000, "2027-01-01", deposit=0.0)["answer"]["deposit"], None)
+        self.assertIs(core.rent_cheque_schedule(100000.555, "2027-01-01")["found"], False)
 
     def test_amounts_in_words(self):
         cases = vectors("dubai-rent-cheques.amounts.json")["cases"]
