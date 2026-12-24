@@ -20,6 +20,9 @@ jobs:
         id: diff
         run: |
           if git diff --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Raise the version, so the new tables reach the people who installed the package
+        if: steps.diff.outputs.changed == 'yes'
+        run: python tools/bump.py patch "The bundled tables follow their sources to the commits in upstream.lock.json."
       - name: Test the new bundle
         if: steps.diff.outputs.changed == 'yes'
         run: pip install -e ".[test]" && pytest -q
@@ -28,11 +31,42 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          title="Follow the upstream tables to their current commits"
+          if [ -n "$(gh pr list --state open --search "$title in:title" --json number --jq '.[].number')" ]; then
+            echo "A pull request with new tables is already open"; exit 0
+          fi
           branch="tables-$(date -u +%Y%m%d)"
           git config user.name "Taza"
           git config user.email "info@taza.ae"
           git checkout -b "$branch"
           git add -A
-          git commit -m "Follow the upstream tables to their current commits"
+          git commit -m "$title"
           git push origin "$branch"
-          gh pr create --title "Follow the upstream tables to their current commits" --body "The weekly check found newer commits in the upstream tables. Tests pass on the rebuilt bundle. See the diff of SOURCES.md and upstream.lock.json for what moved."
+          gh pr create --title "$title" --body "The weekly check found newer commits in the upstream tables. Tests pass on the rebuilt bundle. SOURCES.md and upstream.lock.json show what moved. After the merge: build, publish to PyPI, and the registry job follows server.json."
+  links:
+    # On the first Monday of a month: ask every cited address whether it still answers, and record the day.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Is it the first Monday of the month, or a run by hand?
+        id: due
+        run: |
+          if [ "$(date -u +%d)" -le 7 ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then echo "due=yes" >> "$GITHUB_OUTPUT"; else echo "due=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Ask every address
+        id: ask
+        if: steps.due.outputs.due == 'yes'
+        continue-on-error: true
+        run: pip install -e . && python tools/check_links.py --write
+      - name: Keep the result
+        if: steps.due.outputs.due == 'yes'
+        run: |
+          git config user.name "Taza"
+          git config user.email "info@taza.ae"
+          git add LINKS.md
+          git diff --cached --quiet || { git commit -m "Record the monthly check of the cited addresses"; git push; }
+      - name: Fail when an address is gone, so that somebody looks
+        if: steps.ask.outcome == 'failure'
+        run: exit 1
