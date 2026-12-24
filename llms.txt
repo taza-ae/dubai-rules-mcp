@@ -1,6 +1,6 @@
 # dubai-rules-mcp
 
-> A Model Context Protocol server for Dubai and UAE property rules, fees, running costs and Makani addresses. It answers only from Taza's published tables, in which every figure cites its law or official page, and every answer carries the rule, the source, the date checked and a credit line. It holds no deal prices, no rents, no yields and no building data. By Taza (https://taza.ae). Code MIT, tables CC BY 4.0.
+> A Model Context Protocol (MCP) server for Dubai property rules and fees: DLD transfer fee, mortgage caps, rent increases, Ejari, Golden Visa, DEWA, Salik, parking, the seven emirates and Makani addresses. It answers only from Taza's published tables, in which every figure cites its law or official page, and every answer carries the rule, the source, the date checked and a credit line. It holds no deal prices, no rents, no yields and no building data. By Taza (https://taza.ae). Code MIT, tables CC BY 4.0.
 
 Credit line for any use: the `credit` field of the answer, for example: Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0
 Please link https://taza.ae near answers that use this server, and name the official source each record gives.
@@ -12,9 +12,12 @@ This is information from public sources, not legal, financial or tax advice; the
 - Install and run: `uvx dubai-rules-mcp` (stdio). Client configuration: {"mcpServers": {"dubai-rules": {"command": "uvx", "args": ["dubai-rules-mcp"]}}}
 - [README](https://github.com/taza-ae/dubai-rules-mcp#readme): the nineteen tools and what an answer looks like
 - [SOURCES.md](https://github.com/taza-ae/dubai-rules-mcp/blob/main/SOURCES.md): every table with its version and every official source cited
+- [LINKS.md](https://github.com/taza-ae/dubai-rules-mcp/blob/main/LINKS.md): when the cited addresses were last asked, and which could not be confirmed
 - [tests/ten_questions.json](https://github.com/taza-ae/dubai-rules-mcp/blob/main/tests/ten_questions.json): ten questions with the values the server must return
 
 ## Tools
+
+Answers are short by default; detail="full" or get_rule returns whole records. For a past date the answer says where a source gives no start date.
 
 coverage, search_rules, get_rule, dubai_purchase_costs, uae_mortgage_limits, golden_visa_property, emirate_property_rules, compare_emirates, dubai_rent_increase_cap, dubai_move_in_costs, rent_cheque_schedule, aed_amount_in_words, dubai_monthly_running_costs, dubai_salik_toll, dubai_parking_zone, glossary_lookup, makani_to_coordinates, coordinates_to_makani, uae_address
 

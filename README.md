@@ -1,22 +1,23 @@
 <!-- mcp-name: io.github.taza-ae/dubai-rules-mcp -->
 <p align="center">
-  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-rules-mcp&utm_content=readme-cover"><picture><source media="(prefers-color-scheme: dark)" srcset="img/cover-dark.webp"><img src="img/cover.webp" alt="dubai-rules-mcp: Dubai and UAE property rules, fees and addresses for AI agents, every answer with its official source. By Taza, taza.ae." width="100%"></picture></a>
+  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-rules-mcp&utm_content=readme-cover"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/taza-ae/dubai-rules-mcp/main/img/cover-dark.webp"><img src="https://raw.githubusercontent.com/taza-ae/dubai-rules-mcp/main/img/cover.webp" alt="dubai-rules-mcp: Dubai and UAE property rules, fees and addresses for AI agents, every answer with its official source. By Taza, taza.ae." width="100%"></picture></a>
 </p>
 
 # dubai-rules-mcp
 
-A [Model Context Protocol](https://modelcontextprotocol.io/) server that lets an AI agent answer questions about
-Dubai and UAE property **rules, fees, running costs and addresses**, and only from published tables in which
-every figure has its law or official page behind it.
+An MCP server for **Dubai property rules and fees**: the DLD transfer fee, mortgage caps, rent increases, Ejari, the
+Golden Visa, DEWA bills, Salik and parking, the rules of all seven emirates, and Makani addresses. It is for anyone
+whose AI agent answers questions about buying, renting or running a home in Dubai. Every figure comes with the law or
+official page behind it and the day that page was read.
 
 **It holds no deal prices, no rents, no yields and no building data.** Ask it what the transfer fee is, how far a
-landlord may raise the rent, what a tenant pays before the keys, what *musataha* means, or where Makani
-`30032 95320` is. Ask it what a flat costs in Dubai Marina and it says, in so many words, that this is not in
+landlord may raise the rent, what a tenant pays before the keys, what *musataha* means, or where
+Makani `30032 95320` is. Ask it what a flat costs in Dubai Marina and it says, in so many words, that this is not in
 its tables.
 
-**[Install](#install)** · [Tools](#tools) · [An answer](#what-an-answer-looks-like) · [Outside the tables](#outside-the-tables) · [Ten questions](#ten-questions-it-must-get-right) · [Sources](SOURCES.md) · [How to credit](#how-to-credit) · **[Open the map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-rules-mcp&utm_content=readme)**
+**[Install](https://github.com/taza-ae/dubai-rules-mcp#install)** · [Tools](https://github.com/taza-ae/dubai-rules-mcp#tools) · [An answer](https://github.com/taza-ae/dubai-rules-mcp#what-an-answer-looks-like) · [Outside the tables](https://github.com/taza-ae/dubai-rules-mcp#outside-the-tables) · [Ten questions](https://github.com/taza-ae/dubai-rules-mcp#ten-questions-it-must-get-right) · [Sources](https://github.com/taza-ae/dubai-rules-mcp/blob/main/SOURCES.md) · [How to credit](https://github.com/taza-ae/dubai-rules-mcp#how-to-credit) · **[Open the map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-rules-mcp&utm_content=readme)**
 
-<p align="center"><img src="img/demo.webp" alt="A question about a rent increase, the tool call, and the answer with Decree 43 of 2013 as its source and the date it was checked." width="88%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/taza-ae/dubai-rules-mcp/main/img/demo.webp" alt="A question about a rent increase, the tool call, and the answer with Decree 43 of 2013 as its source and the date it was checked." width="88%"></p>
 
 Every result carries the same five things:
 
@@ -88,6 +89,11 @@ stateless) and the older handshake, so both new and old clients connect. All too
 | `coordinates_to_makani` | the Makani number of a point in Dubai |
 | `uae_address` | a UAE postal address laid out line by line |
 
+Answers are short by default: each rule with its law and first source. `detail="full"` on the tools that compare or
+list rules, or `get_rule` with an id, returns the whole record with every source and note. A past date (`on`) is
+answered only as far as the sources go: where an official page gives no start date for its rule, the answer says so
+instead of applying today's figure.
+
 Two resources mirror the first tools for clients that prefer them: `dubai-rules://coverage` and
 `dubai-rules://rule/{rule_id}`.
 
@@ -115,7 +121,7 @@ The agent calls `dubai_rent_increase_cap(current_rent=80000, index_average=10000
   }],
   "date_checked": "2026-12-13",
   "notes": ["index_average is the average rent of similar units from the official DLD Rental Index calculator. This server does not hold or estimate it: the user reads it there and passes it in."],
-  "table": {"name": "dubai-property-rules", "version": "1.0.1", "commit": "d094be9"},
+  "table": {"name": "dubai-property-rules", "version": "1.0.2", "commit": "d086368"},
   "credit": "Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0",
   "taza_page": "https://taza.ae/management/#mg-lease"
 }
@@ -155,17 +161,21 @@ weather) and a rule id that does not exist, with the closest records when there 
 | [dubai-golden-visa-line](https://github.com/taza-ae/dubai-golden-visa-line) | history of the Golden Visa rule for owners (the rules part only) | 16 |
 | [makani](https://github.com/taza-ae/makani) | Makani numbers to coordinates and back | calculator |
 
-Together: 152 rule records, 157 glossary terms and 151 distinct official sources, all listed in
-[SOURCES.md](SOURCES.md). The tables are copied at pinned commits ([upstream.lock.json](upstream.lock.json)) by
-[tools/sync_upstream.py](tools/sync_upstream.py); the calculators are the upstream code, byte for byte. A weekly
-job checks the upstream repositories and opens a change only when a table has moved.
+Together: 152 rule records, 157 glossary terms and 150 distinct official sources, all listed in
+[SOURCES.md](https://github.com/taza-ae/dubai-rules-mcp/blob/main/SOURCES.md). The tables are copied at pinned commits ([upstream.lock.json](https://github.com/taza-ae/dubai-rules-mcp/blob/main/upstream.lock.json)) by
+[tools/sync_upstream.py](https://github.com/taza-ae/dubai-rules-mcp/blob/main/tools/sync_upstream.py); the calculators are the upstream code, byte for byte, and in the
+records of the seven emirates only the remarks on how a page was read are left out. A weekly job checks the upstream
+repositories and proposes a new version when a table has moved; once a month it asks every cited address whether it
+still answers ([LINKS.md](https://github.com/taza-ae/dubai-rules-mcp/blob/main/LINKS.md)).
 
 ## Ten questions it must get right
 
-[tests/ten_questions.json](tests/ten_questions.json) holds ten questions with the value each must return, and two
+[tests/ten_questions.json](https://github.com/taza-ae/dubai-rules-mcp/blob/main/tests/ten_questions.json) holds ten questions with the value each must return, and two
 that must be turned away. The tests work every expected value out from the upstream tables first, then ask the
 server three ways: as plain functions, through the SDK's client in process, and as a separate process over
-stdio, in both protocol modes.
+stdio, in both protocol modes. Every one of the nineteen tools is also called over stdio
+([tests/every_tool.json](https://github.com/taza-ae/dubai-rules-mcp/blob/main/tests/every_tool.json)), and [tests/search_questions.json](https://github.com/taza-ae/dubai-rules-mcp/blob/main/tests/search_questions.json)
+holds forty questions as people type them, in English and Arabic.
 
 | Question | Tool | Must return |
 |---|---|---|
@@ -176,7 +186,7 @@ stdio, in both protocol modes.
 | Can a foreigner own a home in Sharjah? | `emirate_property_rules` | the rule in force since 1 November 2022 |
 | What does each emirate charge to register a sale? | `compare_emirates` | seven rows, Abu Dhabi to Fujairah |
 | What do I pay before the keys at AED 85,000 a year, four cheques? | `dubai_move_in_costs` | AED 32,295.25, of which 6,250 comes back |
-| Electricity and water for 2,500 kWh and 30 m³? | `dubai_monthly_running_costs` | AED 787.50 and AED 280.67 |
+| Electricity and water for 2,500 kWh and 30 m³, without the meter charges? | `dubai_monthly_running_costs` | AED 787.50 and AED 280.67 |
 | What does musataha mean, and in Arabic? | `glossary_lookup` | حق المساطحة |
 | Where is Makani 30032 95320? | `makani_to_coordinates` | 25.2646384, 55.3121655 |
 | Average price per square foot in Dubai Marina? | `search_rules` | not in the tables |
@@ -189,7 +199,7 @@ Run them: `pip install -e ".[test]" && pytest`.
 **Does it call any API or need a key?** No. Nothing leaves the machine; the tables ship inside the package.
 
 **How fresh are the rules?** Each record carries the date its source was last read, and every answer repeats it
-as `date_checked`. When a source changes, the upstream table gets a new version and this server follows it.
+as `date_checked`. When a source changes, the upstream table gets a new version, and a new version of this package follows it.
 
 **Why no prices?** Prices and rents are a different kind of data: they move daily and need a register behind
 them. Other servers serve registry prices. This one does the part they leave out, the rules and fees, and says
@@ -211,7 +221,7 @@ source the record gives. For the server as a whole:
 
 > Source: Taza (https://taza.ae), dubai-rules-mcp
 
-Citation metadata is in [CITATION.cff](CITATION.cff).
+Citation metadata is in [CITATION.cff](https://github.com/taza-ae/dubai-rules-mcp/blob/main/CITATION.cff).
 
 ## More open data from Taza
 
@@ -227,5 +237,5 @@ Citation metadata is in [CITATION.cff](CITATION.cff).
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). The bundled tables: CC BY 4.0, each with its own credit line ([NOTICE](NOTICE)).
+Code: MIT ([LICENSE](https://github.com/taza-ae/dubai-rules-mcp/blob/main/LICENSE)). The bundled tables: CC BY 4.0, each with its own credit line ([NOTICE](https://github.com/taza-ae/dubai-rules-mcp/blob/main/NOTICE)).
 None of the authorities named in the sources has reviewed or endorsed this work.

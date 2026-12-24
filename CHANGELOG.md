@@ -1,5 +1,16 @@
 # Changes
 
+## 0.1.1
+
+- `rent_cheque_schedule` works: in 0.1.0 it refused every rent, because a number sent as JSON reached the calculator as a float.
+- Tables brought to the current commits of their repositories. The dead u.ae address behind the Sharjah rule is replaced, and the records no longer carry remarks on how a page was read.
+- `golden_visa_property` with a past date no longer applies today's threshold to it: the official pages give no start date, so the answer is the history of the rule. Other tools name the rules whose start date is not stated when asked about the past. `dubai_salik_toll` gives no time-of-day toll for days before 31 January 2025.
+- Search: "DLD fee", "رسوم نقل الملكية" and other everyday names in English and Arabic lead to the rule itself; the service charge of a building and taxes the tables do not hold are turned away with the right reason.
+- `dubai_parking_zone` reads zone letters alone (`AP`) as well as a full code, and says since when the fares include VAT.
+- Shorter answers by default for `compare_emirates` (from about 30 KB to under 8 KB), `emirate_property_rules`, `golden_visa_property` and `uae_mortgage_limits`; `detail="full"` returns whole records.
+- A loan larger than the price is pointed out.
+- Every tool is now tested over stdio, every record is searched for workshop words, and `tools/check_links.py` asks every cited address whether it still answers (`LINKS.md`).
+
 ## 0.1.0
 
 First version.
