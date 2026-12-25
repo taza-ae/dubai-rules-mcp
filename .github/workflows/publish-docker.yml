@@ -1,0 +1,75 @@
+name: Publish to Docker Hub
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional version tag override (defaults to version in pyproject.toml)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine image metadata
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          SECRET_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          VERSION="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          TAG="${INPUT_TAG:-$VERSION}"
+          USER_NAME="${SECRET_USER:-tazaae}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "repo=${USER_NAME}/dubai-rules-mcp" >> "$GITHUB_OUTPUT"
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t "${{ steps.meta.outputs.repo }}:${{ steps.meta.outputs.tag }}" \
+            -t "${{ steps.meta.outputs.repo }}:latest" \
+            .
+
+      - name: Smoke-test container entrypoint
+        run: |
+          docker run --rm --entrypoint python3 "${{ steps.meta.outputs.repo }}:latest" \
+            -c "import dubai_rules_mcp; from dubai_rules_mcp import core; assert core.makani_to_coordinates('26132 87899')['found']; print('Container smoke test OK')"
+
+      - name: Push to Docker Hub and sync README
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          IMAGE_REPO: ${{ steps.meta.outputs.repo }}
+          IMAGE_TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          if [ -z "$DOCKERHUB_USERNAME" ] || [ -z "$DOCKERHUB_TOKEN" ]; then
+            echo "Notice: DOCKERHUB_USERNAME or DOCKERHUB_TOKEN secret is not configured yet. Skipping Docker Hub push cleanly."
+            echo "Add DOCKERHUB_USERNAME and DOCKERHUB_TOKEN in Settings -> Secrets and variables -> Actions to push."
+            exit 0
+          fi
+
+          printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          docker push "${IMAGE_REPO}:${IMAGE_TAG}"
+          docker push "${IMAGE_REPO}:latest"
+
+          JWT="$(curl -sS -X POST "https://hub.docker.com/v2/users/login" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg u "$DOCKERHUB_USERNAME" --arg p "$DOCKERHUB_TOKEN" '{username:$u,password:$p}')" \
+            | jq -r '.token // empty')"
+
+          if [ -n "$JWT" ] && [ -f README.md ]; then
+            curl -sS -f -X PATCH "https://hub.docker.com/v2/repositories/${IMAGE_REPO}/" \
+              -H "Authorization: JWT ${JWT}" \
+              -H "Content-Type: application/json" \
+              -d "$(jq -Rs '{full_description: ., description: "Model Context Protocol server for Dubai and UAE property rules, fees, and offline Makani coordinates."}' README.md)" >/dev/null
+            echo "Docker Hub README synced."
+          else
+            echo "Warning: could not obtain Docker Hub JWT for README sync."
+          fi
