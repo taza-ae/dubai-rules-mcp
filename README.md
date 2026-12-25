@@ -225,6 +225,17 @@ source the record gives. For the server as a whole:
 
 In a paper, please cite the DOI: https://doi.org/10.5281/zenodo.25604611
 
+```bibtex
+@misc{taza_dubai_rules_mcp,
+  author       = {{Taza}},
+  title        = {dubai-rules-mcp: Dubai and UAE property rules, fees and addresses for AI agents, from cited tables},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/dubai-rules-mcp}},
+  doi          = {10.5281/zenodo.25604611},
+  note         = {Source: Taza (https://taza.ae), dubai-rules-mcp}
+}
+```
+
 Citation metadata is in [CITATION.cff](https://github.com/taza-ae/dubai-rules-mcp/blob/main/CITATION.cff).
 
 ## More open data from Taza
