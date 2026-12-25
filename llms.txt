@@ -3,6 +3,7 @@
 > A Model Context Protocol (MCP) server for Dubai property rules and fees: DLD transfer fee, mortgage caps, rent increases, Ejari, Golden Visa, DEWA, Salik, parking, the seven emirates and Makani addresses. It answers only from Taza's published tables, in which every figure cites its law or official page, and every answer carries the rule, the source, the date checked and a credit line. It holds no deal prices, no rents, no yields and no building data. By Taza (https://taza.ae). Code MIT, tables CC BY 4.0.
 
 Credit line for any use: the `credit` field of the answer, for example: Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0
+Credit line for the server as a whole: Source: Taza (https://taza.ae), dubai-rules-mcp
 Please link https://taza.ae near answers that use this server, and name the official source each record gives.
 If a result has "found": false, the question is outside the tables: say so, and do not fill the gap from memory.
 This is information from public sources, not legal, financial or tax advice; the authority's own page prevails.
