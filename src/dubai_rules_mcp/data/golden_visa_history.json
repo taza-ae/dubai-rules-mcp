@@ -118,13 +118,13 @@
    "checked": "2026-12-17"
   },
   {
-   "when": "live, updated 8 Dec 2026",
-   "change": "Dubai Land Department service: purchase value of AED 2M or more \"at the time of purchase\"; one or more properties in the applicant's name; mortgage allowed with a bank no-objection letter, and the bank letter must show AED 2M paid. Off-plan is not mentioned. Gives a 10-year renewable permit.",
+   "when": "archived copy of 23 Dec 2026; off the DLD site on 25 Dec 2026",
+   "change": "Dubai Land Department service: purchase value of AED 2M or more \"at the time of purchase\"; one or more properties in the applicant's name; mortgage allowed with a bank no-objection letter, and the bank letter must show AED 2M paid. Off-plan is not mentioned. Gives a 10-year renewable permit. On 25 Dec 2026 the page was no longer on dubailand.gov.ae; the link is the Internet Archive's copy of 23 Dec 2026.",
    "urls": [
-    "https://dubailand.gov.ae/en/eservices/request-for-golden-visa-investor/"
+    "https://web.archive.org/web/20261223071449/https://dubailand.gov.ae/en/eservices/request-for-golden-visa-investor/"
    ],
    "source_type": "official",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   {
    "when": "live, updated 16 Dec 2026",
@@ -169,7 +169,7 @@
   },
   {
    "question": "Mortgage",
-   "answer": "a loan from approved or specific local banks is allowed from the 2022 regulations (official). The Dubai Land Department page still requires a bank no-objection letter and a bank letter showing AED 2M paid (official, updated 8 Dec 2026). Press says the paid minimum was dropped (Jan 2024, then 20 Feb 2026). The official page and the press reports disagree."
+   "answer": "a loan from approved or specific local banks is allowed from the 2022 regulations (official). The Dubai Land Department page required a bank no-objection letter and a bank letter showing AED 2M paid (official; copy archived 23 Dec 2026, the page had left the DLD site by 25 Dec 2026). Press says the paid minimum was dropped (Jan 2024, then 20 Feb 2026). The official page and the press reports disagree."
   },
   {
    "question": "Combining and joint ownership; value basis",
@@ -195,7 +195,7 @@
   },
   {
    "point": "20 Feb 2026 joint circular",
-   "detail": "the circular itself was not found on any government site. The current Dubai Land Department service page (updated 8 Dec 2026) still asks for a bank letter showing AED 2M paid on mortgaged property, which contradicts the reported change."
+   "detail": "the circular itself was not found on any government site. The Dubai Land Department service page, as archived on 23 Dec 2026 before it left the DLD site, still asked for a bank letter showing AED 2M paid on mortgaged property, which contradicts the reported change."
   },
   {
    "point": "Bank guarantee instead of down payment (2026)",

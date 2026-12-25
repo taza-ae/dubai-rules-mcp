@@ -125,7 +125,7 @@ The agent calls `dubai_rent_increase_cap(current_rent=80000, index_average=10000
   }],
   "date_checked": "2026-12-13",
   "notes": ["index_average is the average rent of similar units from the official DLD Rental Index calculator. This server does not hold or estimate it: the user reads it there and passes it in."],
-  "table": {"name": "dubai-property-rules", "version": "1.0.2", "commit": "d086368"},
+  "table": {"name": "dubai-property-rules", "version": "1.0.4", "commit": "70715bf"},
   "credit": "Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0",
   "taza_page": "https://taza.ae/management/#mg-lease"
 }

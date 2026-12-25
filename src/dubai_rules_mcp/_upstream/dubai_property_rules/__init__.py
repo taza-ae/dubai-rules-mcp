@@ -8,7 +8,7 @@ import json as _json
 import math as _math
 import os as _os
 
-__version__ = "1.0.1"
+__version__ = "1.0.4"
 __all__ = ["data", "rule", "source", "purchase_costs", "max_loan", "max_rent_increase",
            "ejari_fee", "golden_visa_eligible", "early_settlement_fee"]
 

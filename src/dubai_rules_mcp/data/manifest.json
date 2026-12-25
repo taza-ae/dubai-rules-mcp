@@ -3,10 +3,10 @@
   {
    "repository": "taza-ae/dubai-golden-visa-line",
    "url": "https://github.com/taza-ae/dubai-golden-visa-line",
-   "version": "1.0.2",
-   "released": "2026-12-17",
-   "commit": "56055cf6ed3af30c5cb7c7b477273ec99165dfa6",
-   "commit_date": "2026-12-23"
+   "version": "1.1.2",
+   "released": "2026-12-25",
+   "commit": "334d84f4e1c3349dd88ab29b14044de1247ff100",
+   "commit_date": "2026-12-25"
   },
   {
    "repository": "taza-ae/dubai-home-running-costs",
@@ -27,18 +27,18 @@
   {
    "repository": "taza-ae/dubai-property-glossary",
    "url": "https://github.com/taza-ae/dubai-property-glossary",
-   "version": "1.0.1",
-   "released": "2026-12-17",
-   "commit": "08252f701bdc9608f6374f85971be43ae1c46d13",
-   "commit_date": "2026-12-24"
+   "version": "1.0.2",
+   "released": "2026-12-25",
+   "commit": "5b38a9e1aed89eb5bcab8580b4986d2fbb4b07ce",
+   "commit_date": "2026-12-25"
   },
   {
    "repository": "taza-ae/dubai-property-rules",
    "url": "https://github.com/taza-ae/dubai-property-rules",
-   "version": "1.0.2",
-   "released": "2026-12-17",
-   "commit": "d086368009b263b94965967581e048d8c09e67ee",
-   "commit_date": "2026-12-24"
+   "version": "1.0.4",
+   "released": "2026-12-25",
+   "commit": "70715bf314aefafb98fc03f1c2358756fb06b92b",
+   "commit_date": "2026-12-25"
   },
   {
    "repository": "taza-ae/dubai-rent-cheques",

@@ -1,5 +1,12 @@
 # Changes
 
+## Not yet released
+
+- Tables brought to dubai-property-rules 1.0.4, dubai-property-glossary 1.0.2 and dubai-golden-visa-line 1.1.2. The
+  Dubai Land Department took its Golden Visa service page off dubailand.gov.ae (seen on 25 December 2026): the Golden
+  Visa answers now name GDRFA Dubai's live page first and the Internet Archive's copy of the DLD page of 23 December
+  2026, and the Arabic term is cited from GDRFA's page. No figure changed. The package on PyPI is still 0.1.2.
+
 ## 0.1.2
 
 The rules and the tools are those of 0.1.1. The weekly check against the source repositories acts on changed tables only.
