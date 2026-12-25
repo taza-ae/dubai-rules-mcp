@@ -24,7 +24,7 @@ coverage, search_rules, get_rule, dubai_purchase_costs, uae_mortgage_limits, gol
 
 ## About Taza
 
-Taza (https://taza.ae) is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+Taza (https://taza.ae): the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 Prices and rents of Dubai homes are on the map at https://taza.ae, not in this server.
 More open data and tools: https://taza.ae/open-data/ and https://github.com/taza-ae
 - Dubai property rules: https://github.com/taza-ae/dubai-property-rules
