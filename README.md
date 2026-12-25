@@ -7,6 +7,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604611.svg)](https://doi.org/10.5281/zenodo.25604611)
 
+**Also on:** [PyPI](https://pypi.org/project/dubai-rules-mcp/) · [Zenodo](https://doi.org/10.5281/zenodo.25604611)
+
 An MCP server for **Dubai property rules and fees**: the DLD transfer fee, mortgage caps, rent increases, Ejari, the
 Golden Visa, DEWA bills, Salik and parking, the rules of all seven emirates, and Makani addresses. It is for anyone
 whose AI agent answers questions about buying, renting or running a home in Dubai. Every figure comes with the law or
