@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           version="$(jq -r '.packages[0].version' server.json)"
-          curl -fsS --retry 20 --retry-delay 15 --retry-all-errors -o /dev/null \
+          curl -fsS --connect-timeout 8 --max-time 20 --retry 40 --retry-delay 15 --retry-max-time 630 --retry-all-errors -o /dev/null \
             "https://pypi.org/pypi/dubai-rules-mcp/${version}/json"
       - run: ./mcp-publisher login github-oidc
       - run: ./mcp-publisher publish
